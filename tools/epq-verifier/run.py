@@ -47,7 +47,7 @@ DEFAULT_DOCS = "content/lt/epq/projects"
 # allowed to leave out. Those pages are always there, so they are read
 # unconditionally: there is nothing to configure.
 PACK_PAGES = (
-    "content/lt/epq/prerequisites/_content.md",   # kit, ethics, hours, board rules
+    "content/lt/epq/projects/_prerequisites.md",  # kit, ethics, hours, board rules
     "content/lt/epq/projects/_content.md",        # the collection's own page
 )
 DEFAULT_RULES = "tools/epq-verifier/rules.toml"
@@ -686,7 +686,8 @@ def main() -> None:
         log(f"  selected: {slug}")
     pack_paths = [pathlib.Path(f) for f in PACK_PAGES]
     pack_pages = [
-        (p.parent.name if p.name == "_content.md" else p.name, p.read_text(encoding="utf8"))
+        (p.parent.name if p.name == "_content.md" else p.stem.lstrip("_"),
+         p.read_text(encoding="utf8"))
         for p in pack_paths
         if p.exists()
     ]

@@ -15,9 +15,11 @@
    pages cannot drift apart; the facts live beside the page they are true of.
    `python = true` in the table colours the rule.
 
-   The link is site-absolute, as in _header.html: a filter applied inside an
+   The link is relative to this file's own directory (projects/), which is what
+   makes it right for every page that includes it: a filter applied inside an
    included template resolves against that template's directory, not the
-   page's. #}
+   page's, so this one href serves the projects index and the six outlines
+   alike. #}
 <aside class="needs{% if needs.python %} python{% endif %}">
   <p class="needs-title">Project dependencies</p>
   <dl>
@@ -26,6 +28,6 @@
     <dt>Software</dt><dd>{{ needs.software }}</dd>
     <dt>Downloads</dt><dd>{{ needs.downloads }}</dd>
   </dl>
-  <p class="needs-more"><a href="/lt/epq/prerequisites/">Prerequisites</a>
+  <p class="needs-more"><a href="{{ 'prerequisites.html' | rel_to_abs_path }}">Prerequisites</a>
   describes the kit in general, and the permissions that take time to arrange.</p>
 </aside>
