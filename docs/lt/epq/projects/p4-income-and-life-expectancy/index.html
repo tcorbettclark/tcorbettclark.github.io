@@ -16,7 +16,7 @@
   </head>
   <body>
     <header class="sitebar">
-      <a class="sitebar-back" href="/lt/epq/">← EPQ</a> <span class="sitebar-title">EPQ on AI</span> <span class=
+      <a class="sitebar-back" href="/lt/epq/projects">← Example AI EPQ Projects</a> <span class=
       "sitebar-draft">Draft</span>
     </header>
     <main>
@@ -51,8 +51,8 @@
           </dd>
         </dl>
         <p class="needs-more">
-          <a href="/lt/epq/prerequisites/">Prerequisites</a> describes the kit in general, and the permissions that
-          take time to arrange.
+          <a href="/lt/epq/projects/prerequisites.html">Prerequisites</a> describes the kit in general, and the
+          permissions that take time to arrange.
         </p>
       </aside>
       <h1 id="can-a-country-s-income-explain-how-long-its-people-live-and-what-do-the-exceptions-tell-us">
@@ -69,11 +69,6 @@
         above or below the trend. You would consider which countries live much longer or much shorter than their income
         predicts, and what else might explain the gap: schooling, child mortality, health spending, geography,
         inequality or conflict.
-      </p>
-      <p>
-        A high R² is not necessary. A simple model will explain much of the variation, and the exceptions are what it
-        leaves to explain. You would learn to read a scatter plot, fit and interpret a regression, inspect residuals,
-        add a second indicator without fooling yourself, and separate correlation from causation.
       </p>
       <p>
         You could produce the workflow, a scatter plot with the fitted line, a residual table naming the biggest
@@ -119,22 +114,18 @@
         Comparing sources is part of the investigation.
       </p>
       <p>
-        You would need to decide which countries and years to include. A single recent year with good coverage gives
-        you one row per country and a clean cross-section. A panel of several decades lets you ask whether the
-        relationship changes over time, but it makes the data preparation harder. Country borders change, some states
-        are very small, and many indicators have missing values. Write down your inclusion rules before you start.
-      </p>
-      <p>
-        Income is heavily skewed: a few countries are far richer than the rest. Plotting income on a logarithmic scale
-        usually makes the relationship closer to a straight line, and it changes which countries look like outliers.
-        You could add a log-transformed column in a spreadsheet, or use <strong>Feature Constructor</strong> in Orange
-        to create one. Record the choice, because it affects the model and the interpretation.
-      </p>
-      <p>
-        The data is aggregate national statistics, so there are no personal-data issues. There is an interpretation
-        issue: a country average does not describe the people inside it. A country can have a high average income and a
+        You would need to decide which countries and years to include. A country can have a high average income and a
         low life expectancy because of inequality, or a low average income and a high life expectancy because of strong
-        public health. Keep that distinction visible in your writing.
+        public health.
+      </p>
+      <p>
+        Income is heavily skewed, and a few countries are far richer than the rest. Plotting income on a logarithmic
+        scale may be useful, and change which countries look like outliers. You could add a log-transformed column in a
+        spreadsheet, or use <strong>Feature Constructor</strong> in Orange to create one.
+      </p>
+      <p>
+        The data is aggregate national statistics. You may wish to think about whether there are any personal-data
+        issues.
       </p>
       <h2 id="example-research-questions-or-hypothesis">
         Example research questions or hypothesis
