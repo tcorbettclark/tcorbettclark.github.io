@@ -8,6 +8,6 @@
 [project_p3]
 programming = "None. The model is loaded by an Orange widget."
 machine = "An Apple silicon Mac (M-series) with 16 GB of memory."
-software = "Orange Data Mining with the orange3-ai-suite add-on and its lora extra, plus mlx-lm."
+software = "Orange Data Mining with the orange3-ai-suite add-on and its lora extra."
 downloads = "BritLLM: about 5 GB for the full model, or 1–2 GB for a quantised version."
 python = false

@@ -12,11 +12,6 @@ countries live much longer or much shorter than their income predicts, and what
 else might explain the gap: schooling, child mortality, health spending,
 geography, inequality or conflict.
 
-A high R² is not necessary. A simple model will explain much of the variation,
-and the exceptions are what it leaves to explain. You would learn to read a
-scatter plot, fit and interpret a regression, inspect residuals, add a second
-indicator without fooling yourself, and separate correlation from causation.
-
 You could produce the workflow, a scatter plot with the fitted line,
 a residual table naming the biggest exceptions, a comparison of two or three
 models, and a short case study of one over-performing and one under-performing
@@ -51,26 +46,15 @@ rates) and is a useful second source. The definitions are not identical:
 and "life expectancy" is an estimate rather than a count. Comparing sources is
 part of the investigation.
 
-You would need to decide which countries and years to include. A single recent
-year with good coverage gives you one row per country and a clean cross-section.
-A panel of several decades lets you ask whether the relationship changes over
-time, but it makes the data preparation harder. Country borders change, some
-states are very small, and many indicators have missing values. Write down your
-inclusion rules before you start.
+You would need to decide which countries and years to include. A country can have a high average income and a low life expectancy because of inequality, or a low average income and a high life expectancy because of strong public health.
 
-Income is heavily skewed: a few countries are far richer than the rest. Plotting
-income on a logarithmic scale usually makes the relationship closer to a
-straight line, and it changes which countries look like outliers. You could add a
-log-transformed column in a spreadsheet, or use **Feature Constructor** in
-Orange to create one. Record the choice, because it affects the model and the
-interpretation.
+Income is heavily skewed, and a few countries are far richer than the rest. Plotting
+income on a logarithmic scale may be useful, and change which countries look like outliers.
+You could add a log-transformed column in a spreadsheet, or use **Feature Constructor** in
+Orange to create one.
 
-The data is aggregate national statistics, so there are no personal-data
-issues. There is an interpretation issue: a country average does not describe
-the people inside it. A country can have a high average income and a low life
-expectancy because of inequality, or a low average income and a high life
-expectancy because of strong public health. Keep that distinction visible in
-your writing.
+The data is aggregate national statistics. You may wish to think about whether there are
+any personal-data issues.
 
 ## Example research questions or hypothesis
 

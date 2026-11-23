@@ -6,15 +6,14 @@ You could investigate whether a computer can identify cloud genera from
 photographs, and whether a model trained on professionally curated images still
 works on ordinary phone photos of the sky. You would build the classifier in
 **Orange Data Mining**, using the **Image Features** widget to turn each
-photograph into 36 human-readable measurements of brightness, profile, spatial
+photograph into human-readable measurements of brightness, profile, spatial
 mass, texture, topology and symmetry. An optional seventh group adds four
 colour measurements. The model learns from those numbers, and **Test & Score**,
 **Confusion Matrix** and **Column Statistics** show where it succeeds and where
 it fails.
 
-The second half of the project is a field test. The training corpus comes from
-the [WMO International Cloud Atlas](https://cloudatlas.wmo.int/): five genera,
-191 photographs, chosen to illustrate the classification. Those images are
+The second half of the project is a field test. The training corpus could be
+the [WMO International Cloud Atlas](https://cloudatlas.wmo.int/). Those images are
 often dramatic and well framed. Your own sky photos may include flat light,
 horizons, buildings and mixed cloud. Your project would investigate how well a
 model trained on the first kind of image performs on the second. A model that
@@ -32,37 +31,19 @@ The [`orange3-ai-suite`](https://github.com/tcorbettclark/orange3-ai-suite)
 add-on's repository includes a fetcher that downloads a curated corpus of five
 genera: cirrus (43 images), altocumulus (40), stratocumulus (26), cumulonimbus
 (39) and cumulus (43). That is 191 images in total, written to one folder per
-genus, which is the layout **Import Images** expects. If you do not have the repository, download images from the Atlas
-galleries yourself and arrange them the same way. The images remain the
-property of their photographers. They are provided for personal,
-non-commercial teaching use under the Atlas copyright terms and are not covered
-by the add-on's code licence. The fetcher also writes a credits file listing the
-photographer, location, date and Atlas image ID for every image, so you can cite
-them properly and remove any image you do not want to use.
+genus, which is the layout **Import Images** expects.
 
 The Atlas is the reference standard for cloud classification. Its definitions
-and photographs are the authority for what each genus is, and its images are
-chosen to be clear examples. They are useful for training, but they are not a
-representative sample of everyday sky photographs.
+and photographs are chosen to be clear examples. They are useful for training, but
+they are not a representative sample of everyday sky photographs.
 
-Your own photographs are the second dataset. Aim for 20–40 images per genus,
+Your own photographs are the second dataset. Aim for at least 50 images per genus,
 taken over several weeks and in different weather. Include dull, overcast days
 as well as spectacular ones. Label each photo against the Atlas definitions and
 record the date, time and location. If a photo shows several genera, decide
 whether to label the dominant one or exclude it, and apply that rule
 consistently. Keep the images sky-only where possible; avoid identifiable
 people, houses or car number plates.
-
-Photograph within your centre's rules: note where and when you went, who knew,
-and what you would do in bad weather — that is your risk assessment.
-
-You could also use a public cloud dataset, but only one you can name, date and
-cite: check its licence and the climate it was taken in. Images from another
-country may not match UK skies. If you use one, keep it as a separate
-experiment rather than mixing it into your main corpus without recording the
-change. The Atlas has no "clear sky" gallery because it classifies clouds; if
-you want a clear-sky class, collect it yourself, and note that "is there a
-cloud?" is a different question from "which genus is this?".
 
 ## Example research questions or hypothesis
 
@@ -80,13 +61,7 @@ set improves the field test.
 
 You could test whether colour looks helpful in cross-validation because it
 separates blue sky from grey cloud, but does not help distinguish genera once
-the sky is overcast. You could test that by comparing
-group G on and off, and by looking at whether the model's errors are cases
-where the colour cue is absent.
-
-The same approach works on any labelled image collection: cloud genera in
-another region, cloud type against time of day, or a teaching set for a
-different subject.
+the sky is overcast.
 
 ## Key data science, statistical and machine learning concepts
 
@@ -148,7 +123,7 @@ The limitations you could consider include:
 - The Atlas licence permits personal, non-commercial teaching use, so the images
   should not be redistributed or used in a public product, and the credits file
   should stay with the data.
-- - otographing the sky raises few ethical issues, but identifiable people,
+- Photographing the sky raises few ethical issues, but identifiable people,
   houses and car number plates should be avoided. If you ask classmates for
   photos, think about what you need to ask them first, and what your centre
   needs to agree to.

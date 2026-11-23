@@ -129,15 +129,7 @@ Your project could involve:
 - contamination and benchmark leakage
 - verbal confidence and its limits
 
-The central idea is calibration. A model is calibrated if, among all the
-questions where it says it is 80% confident, it is right about 80% of the time.
-Perfect calibration is rare. The useful question is how far from calibrated the
-model is, and whether the gap is stable enough to support a decision.
-
 ## Example approaches to data preparation, analysis and modelling
-
-One quantisation and a pilot question set would show you what the measurement
-involves; more questions and models can follow.
 
 You could begin by building the question set in a spreadsheet or a CSV file.
 You would keep the prompt, the correct answer, the distractors, the category,

@@ -8,6 +8,6 @@
 [project_p1]
 programming = "None. The classifier is built from Orange widgets."
 machine = "Any laptop that runs Orange Data Mining."
-software = "Orange Data Mining with the orange3-ai-suite add-on and its image extra (OpenCV)."
+software = "Orange Data Mining with the orange3-ai-suite add-on."
 downloads = "A prepared MNIST subset (tens of MB), or the full MNIST dataset."
 python = false

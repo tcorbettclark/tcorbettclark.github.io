@@ -121,8 +121,7 @@ Your project could involve:
 
 You would need to report the resource measurements as carefully as the quality
 measurements. A model that is 20% smaller but 5% less accurate may be a good
-trade for a phone and a bad trade for a server. Your project would make that
-trade explicit.
+trade for a phone and a bad trade for a server.
 
 ## Example approaches to data preparation, analysis and modelling
 

@@ -7,7 +7,7 @@ a small set of human-readable image measurements, rather than from raw pixels.
 You would build the classifier in **Orange Data Mining**, using the **Image
 Features** widget from the
 [`orange3-ai-suite`](https://github.com/tcorbettclark/orange3-ai-suite) add-on.
-The widget turns each image into 36 numbers describing brightness, row and
+The widget turns each image into a set of features describing brightness, row and
 column profiles, spatial mass, texture, enclosed holes, stroke crossings and
 symmetry. Each feature has a one-sentence definition, so you can inspect it
 before you trust it. A **Neural Network** learns from those numbers, and the

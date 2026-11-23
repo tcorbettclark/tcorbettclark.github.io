@@ -14,8 +14,8 @@ If your school provides the computers, you may need to obtain permission to inst
 
 | Route | You install |
 |---|---|
-| Orange | [Orange Data Mining](https://orangedatamining.com/) and, for some outlines, the [`orange3-ai-suite`](https://github.com/tcorbettclark/orange3-ai-suite) add-on with one of its extras (`lora`) |
-| Python | Python 3.11 or later, and [`edu-ai-suite`](https://github.com/tcorbettclark/edu-ai-suite) |
+| Orange | [Orange Data Mining](https://orangedatamining.com/) and the [`orange3-ai-suite`](https://github.com/tcorbettclark/orange3-ai-suite) |
+| Python | Python 3.11 or later, and the [`edu-ai-suite`](https://github.com/tcorbettclark/edu-ai-suite) package |
 
 Everything runs locally once installed. Nothing here needs an account, a subscription, or a cloud service.
 
