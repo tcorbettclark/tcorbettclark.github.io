@@ -36,13 +36,15 @@ For this exercise, we will use face images collected from three public-domain fa
 
 The training dataset is shown below with the manually-annotated facial expressions overlaid. Do you agree with the annotations?
 
-<div class="row" role="tablist">
-  <button id="tabTrain" aria-pressed="true">Training set (115)</button>
-  <button id="tabTest" aria-pressed="false"
-          title="The test set stays hidden until Step 5 — click to find out why">
-    <span aria-hidden="true">🔒</span> Test set (114)</button>
+<div class="widget widget--flush">
+  <div class="row" role="tablist">
+    <button id="tabTrain" aria-pressed="true">Training set (115)</button>
+    <button id="tabTest" aria-pressed="false"
+            title="The test set stays hidden until Step 5 — click to find out why">
+      <span aria-hidden="true">🔒</span> Test set (114)</button>
+  </div>
+  <div class="scroller"><div id="montageData" class="montage"></div></div>
 </div>
-<div class="scroller"><div id="montageData" class="montage"></div></div>
 
 ## Step 1 — Feature selection
 
@@ -67,11 +69,13 @@ Select a set of rectangles for the features: each rectangle should identify a fa
 - **Click and drag** on either face to draw a rectangle.
 - Repeat for the second slot. You can change an existing rectangle by re-drawing with the same feature slot selected.
 
-<div class="scroller"><canvas id="selCanvas" tabindex="0" aria-label="Feature selection canvas: mean neutral and mean smiling faces"></canvas></div>
-<div class="row" id="chips"></div>
-<div class="row">
-  <button id="loadRef">Load reference rectangles</button>
-  <button id="clearAll">Clear all</button>
+<div class="widget">
+  <div class="scroller"><canvas id="selCanvas" tabindex="0" aria-label="Feature selection canvas: mean neutral and mean smiling faces"></canvas></div>
+  <div class="row" id="chips"></div>
+  <div class="row">
+    <button id="loadRef">Load reference rectangles</button>
+    <button id="clearAll">Clear all</button>
+  </div>
 </div>
 
 ## Step 2 — Feature visualisation
@@ -81,7 +85,7 @@ By selecting rectangles and calculating the average pixel value in each rectangl
 The original greyscale image $X$ consisted of $128 \times 128 = 16{,}384$ pixels. From these 16,384 numbers we want to produce a single 1 or 0 output (Yes or No) that tells us whether the image contains a smiling face. By calculating a small number of features, we have dramatically simplified this problem. Transforming each image $X$ into $N = 2$ features is particularly helpful: we can visualise the entire training set of images on a scatter plot, where each image is a single point $(x_1, x_2)$ in a 2-D plot, coloured by whether it is smiling or neutral:
 
 <div id="scatterEmptyP" class="placeholder centred">Select rectangles (or load the reference set) to see the feature space here.</div>
-<div id="scatterWidget" hidden>
+<div id="scatterWidget" class="widget" hidden>
   <div class="legend">
     <span><span class="mark" style="color:var(--c-neutral)">+</span> neutral (training)</span>
     <span><span class="mark" style="color:var(--c-smiling)">×</span> smiling (training)</span>
@@ -115,7 +119,7 @@ Move the sliders to change $w_1$, $w_2$ and $b$, and try to find the line that c
 - What is the best accuracy you can reach by hand?
 
 <div id="manualEmpty" class="placeholder centred">Select two rectangles in Step 1 to plot the feature space here.</div>
-<div id="manualWidget" hidden>
+<div id="manualWidget" class="widget" hidden>
   <div class="row sliders">
     <label>w₁ <input type="range" id="mw0" min="-20" max="20" step="0.1" value="5"><span class="slval" id="mw0v"></span></label>
     <label>w₂ <input type="range" id="mw1" min="-20" max="20" step="0.1" value="5"><span class="slval" id="mw1v"></span></label>
@@ -397,7 +401,7 @@ We now go back to the facial expression classifier, start with small random weig
 Press Train and watch the error fall as the classifier is fitted. How does the final accuracy compare with your hand-tuned line from Step 3? What happens if you change the learning rate $\eta$? (Try making it 10x smaller or larger.)
 
 <div id="trainEmpty" class="placeholder centred">Select two rectangles in Step 1 to begin training.</div>
-<div id="trainWidget" hidden>
+<div id="trainWidget" class="widget" hidden>
   <div class="row">
     <label>learning rate η <input id="eta" type="number" step="0.01" min="0.001" value="0.15"></label>
     <label>iterations <input id="iters" type="number" step="100" min="100" value="300"></label>

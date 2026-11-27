@@ -254,7 +254,7 @@ h1, h2, h3, h4 {
   color: var(--ink);
   letter-spacing: -0.01em;
 }
-h1, h2, h3, h4, p, li, footer, details, .placeholder, .stale, table.mat,
+h1, h2, h3, h4, p, li, footer, details, .placeholder, .widget, .stale, table.mat,
 .eqline, blockquote, pre {
   max-width: var(--measure);
 }
@@ -425,13 +425,30 @@ label {
 .cols .col { flex: 1 1 420px; min-width: 320px; }
 .scroller { overflow-x: auto; padding-bottom: 0.5rem; }
 
-.placeholder {
-  color: var(--muted);
+.placeholder,
+.widget {
   background: var(--surface-2);
-  border: 1px dashed var(--border);
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
 }
+
+.placeholder {
+  color: var(--muted);
+  border: 1px dashed var(--border);
+}
+
+.widget {
+  border: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+.widget > :first-child { margin-top: 0; }
+.widget > :last-child { margin-bottom: 0; }
+
+/* The face montage is exactly one measure wide, so let it use the full box
+ * width while the tab row keeps the usual inset. */
+.widget--flush { padding-inline: 0; }
+.widget--flush > .row { padding-inline: 1.25rem; }
 
 .placeholder.centred {
   margin: 1.5rem 0;
