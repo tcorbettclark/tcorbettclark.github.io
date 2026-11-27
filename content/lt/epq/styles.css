@@ -176,7 +176,24 @@ html {
   line-height: 1.4;
 }
 
-@media (max-width: 1150px) {
+@media (max-width: 1280px) {
+  .page-toc {
+    width: 190px;
+    right: 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 1120px) {
+  .page-toc {
+    width: 170px;
+    right: 0.75rem;
+    padding: 0.75rem 0.8rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 1020px) {
   .page-toc { display: none; }
 }
 

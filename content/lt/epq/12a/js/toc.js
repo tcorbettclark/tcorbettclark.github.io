@@ -9,7 +9,17 @@
     const content = document.querySelector('main');
     if (!content) return [];
     return Array.from(content.querySelectorAll('h2, h3'))
-      .filter(h => h.id && !h.closest('details'));
+      .filter(h => !h.closest('details'))
+      .map(h => {
+        // The build normally supplies ids; this keeps the TOC working if a
+        // heading ever arrives without one.
+        if (!h.id) {
+          h.id = h.textContent.trim().toLowerCase()
+            .replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '');
+        }
+        return h;
+      })
+      .filter(h => h.id);
   }
 
   function buildList(headings) {
