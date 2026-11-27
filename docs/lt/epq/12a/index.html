@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="generator" content="HTML Tidy for HTML5 for Linux version 5.8.0">
+    <meta charset="utf-8"><!-- Relative URLs (markdown images) resolve against this page's own
+     directory, whatever URL the page was fetched at. AWG computes the
+     absolute path at build time. -->
+    <base href="/lt/epq/12a/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Image analysis and deep learning
+    </title>
+    <link rel="canonical" href="https://corbettclark.com/lt/epq/12a/">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css" integrity=
+    "sha384-vlBdW0r3AcZO/HboRPznQNowvexd3fY8qHOWkBi5q7KGgqJ+F48+DceybYmrVbmB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/lt/epq/styles.css" integrity=
+    "sha384-XHzptFOZe11AGUfbVDItVjwGDsFu0ptJpWXdbIw2EowQ93JcNTZBMEB0/LfxZDQ1">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.js" integrity=
+    "sha384-AtrdNsnxl/75rvBneBVH7DtOvCxSVahR2zWqle1coBKd8DEmLoviqNeJSx64gNAs" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header class="sitebar">
+      <a class="sitebar-back" href="/lt/epq/">← EPQ</a> <span class="sitebar-title">EPQ on AI</span> <span class=
+      "sitebar-draft">Draft</span>
+    </header>
+    <main>
+      <h1 id="image-analysis-and-deep-learning">
+        Image analysis and deep learning
+      </h1>
+      <h2 id="recap-from-unit-8">
+        Recap from Unit 8
+      </h2>
+      <p>
+        For linear regression model with features <span class="math inline">x_1, x_2, \ldots, x_m</span>, the output
+        prediction is given by:
+      </p>
+      <div class="math block">
+        \text{predicted output} = \hat{y} = b + w_1 x_1 + w_2 x_2 + \cdots + w_m x_m
+      </div>
+      <p>
+        The concept of adjusting the weights <span class="math inline">w</span> to minimise some measure of error is
+        the key concept in machine learning models.
+      </p>
+      <p>
+        This is what is meant when you say a model is learning from the training data, or you are training the model.
+      </p>
+      <p>
+        Linear regression is one of the simplest machine learning models. Because it is so simple, there is <strong>no
+        need to adjust the weights and bias step by step</strong>. The optimal values of the weights can be calculated
+        directly from the training data with a mathematical formula (see below).
+      </p>
+      <p>
+        However, for more complex machine learning models, such as multi-layer neural networks, the weights cannot be
+        calculated directly like this. Instead, all the weights are initially set to random values and gradually
+        adjusted, with the following steps: use the current values of the weights and the input data to make output
+        predictions, measure the error between the predicted value and the actual (or target) value, adjust the weights
+        slightly to reduce the error, and repeat the whole cycle, often thousands of times.
+      </p>
+      <p>
+        Training a machine learning model means finding the weights that make the error on the training data as small
+        as possible. Many models measure that error with the sum of squared errors, as linear regression does. Others
+        use a different measure, chosen to suit the task.
+      </p>
+      <h2 id="classifying-facial-expressions-using-machine-learning">
+        Classifying Facial Expressions using machine learning
+      </h2>
+      <p>
+        How can we teach a computer to see? In this exercise, we will take a small step towards this ambitious goal, by
+        building a <strong>linear classification model</strong> that can identify whether someone is smiling from an
+        image.
+      </p>
+      <p>
+        There is only one minor difference between linear regression and linear classification: the output from a
+        regression model can take on any values (from 0 to 100, for the <span class=
+        "math inline">\mathit{Health\_Score}</span> of Unit 8) whereas the output of a two-class classifier can only be
+        0 or 1 (or sometimes -1 and 1).
+      </p>
+      <p>
+        In a computer, an image is usually stored using a fixed rectangular grid of pixels, where each grid element
+        stores three ‘RGB’ values, which measure how much Red, Green and Blue each pixel contains. For greyscale
+        images, storing images is simpler; each grid element simply measures how bright the pixel is, e.g. 0 for black,
+        and 1 for white.
+      </p>
+      <p>
+        <img src="images/pixel-grids.png" alt=
+        "Left: a colour pixel-art smiley where each pixel stores three numbers (R, G, B). Right: a greyscale image of a handwritten 7 storing one number per pixel — a background pixel holds 0.00, a pixel on the edge of the stroke holds 0.52, and a bright stroke pixel holds 1.00.">
+      </p>
+      <p>
+        In this exercise, we will solely work with greyscale images that have a fixed width of 128 pixels and a height
+        of 128 pixels. We will use the notation <span class="math inline">X</span> to refer to the grid of pixel
+        values; <span class="math inline">X</span> is a <span class="math inline">128 \times 128</span> grid of real
+        numbers.
+      </p>
+      <p>
+        <strong>Objective:</strong> Build a system that classifies face images as either <em>smiling</em> or
+        <em>neutral</em>. The goal is to build a classifier that takes the image matrix <span class=
+        "math inline">X</span> and produces an output <span class="math inline">y = 1</span> (‘Yes’) if the image
+        contains a person smiling, and <span class="math inline">y = 0</span> (‘No’) otherwise.
+      </p>
+      <h2 id="data">
+        Data
+      </h2>
+      <p>
+        For this exercise, we will use face images collected from three public-domain face databases: the AR Face
+        Database (Aleix Martinez, Purdue), the Yale database, and the Stirling database. To develop and evaluate our
+        model, the images have been randomly divided into a training set (115 images) and a test set (114 images). The
+        faces were prepared by manually selecting four points (eyes and mouth corners) and estimating a similarity
+        transformation to warp the images onto a mean image.
+      </p>
+      <p>
+        The training dataset is shown below with the manually-annotated facial expressions overlaid. Do you agree with
+        the annotations?
+      </p>
+      <div class="widget widget--flush">
+        <div class="row" role="tablist">
+          <button id="tabTrain" aria-pressed="true">Training set (115)</button> <button id="tabTest" aria-pressed=
+          "false" title="The test set stays hidden until Step 5 — click to find out why"><span aria-hidden=
+          "true">🔒</span> Test set (114)</button>
+        </div>
+        <div class="scroller">
+          <div id="montageData" class="montage"></div>
+        </div>
+      </div>
+      <h2 id="step-1-feature-selection">
+        Step 1 — Feature selection
+      </h2>
+      <p>
+        It is first useful to think about the <strong>features</strong> we rely on to recognise a smile as humans. In
+        the examples above, common features of smiling include:
+      </p>
+      <ul>
+        <li>Lips curved upwards.
+        </li>
+        <li>Raised eyebrows.
+        </li>
+        <li>Indented cheeks.
+        </li>
+        <li>Teeth on show.
+        </li>
+      </ul>
+      <p>
+        These features are clearer in the images below, which show the <strong>average neutral</strong> (left) and
+        <strong>average smiling</strong> (right) images. Each pixel in these images is an average calculated over the
+        training set. For example, the bottom-left pixel of the average neutral image is calculated by taking the
+        average over all bottom-left pixels from images containing neutral expressions.
+      </p>
+      <p>
+        It is easy for us to look at an image and identify features such as whether teeth are on show, but how can we
+        calculate this mathematically from a computer image?
+      </p>
+      <p>
+        We will use a simple method to calculate features of an image that are correlated with smiling. To do this, we
+        will select different rectangles within the image, and use the average pixel value within each rectangle as a
+        feature to our model.
+      </p>
+      <h4>
+        Task
+      </h4>
+      <p>
+        Select a set of rectangles for the features: each rectangle should identify a face region which
+        <em>differs</em> between the two classes. The feature computed from each rectangle is its <strong>mean grey
+        level</strong>.
+      </p>
+      <ul>
+        <li>Choose a feature slot: 1–2, below.
+        </li>
+        <li>
+          <strong>Click and drag</strong> on either face to draw a rectangle.
+        </li>
+        <li>Repeat for the second slot. You can change an existing rectangle by re-drawing with the same feature slot
+        selected.
+        </li>
+      </ul>
+      <div class="widget">
+        <div class="scroller">
+          <canvas id="selCanvas" tabindex="0" aria-label=
+          "Feature selection canvas: mean neutral and mean smiling faces"></canvas>
+        </div>
+        <div class="row" id="chips"></div>
+        <div class="row">
+          <button id="loadRef">Load reference rectangles</button> <button id="clearAll">Clear all</button>
+        </div>
+      </div>
+      <h2 id="step-2-feature-visualisation">
+        Step 2 — Feature visualisation
+      </h2>
+      <p>
+        By selecting rectangles and calculating the average pixel value in each rectangle, we have transformed each
+        image into a set of <strong>features</strong>. We will use <span class="math inline">x_1</span> and
+        <span class="math inline">x_2</span> to refer, as before, to the two feature values calculated from the pixels
+        within the two rectangles.
+      </p>
+      <p>
+        The original greyscale image <span class="math inline">X</span> consisted of <span class="math inline">128
+        \times 128 = 16{,}384</span> pixels. From these 16,384 numbers we want to produce a single 1 or 0 output (Yes
+        or No) that tells us whether the image contains a smiling face. By calculating a small number of features, we
+        have dramatically simplified this problem. Transforming each image <span class="math inline">X</span> into
+        <span class="math inline">N = 2</span> features is particularly helpful: we can visualise the entire training
+        set of images on a scatter plot, where each image is a single point <span class="math inline">(x_1, x_2)</span>
+        in a 2-D plot, coloured by whether it is smiling or neutral:
+      </p>
+      <div id="scatterEmptyP" class="placeholder centred">
+        Select rectangles (or load the reference set) to see the feature space here.
+      </div>
+      <div id="scatterWidget" class="widget" hidden="">
+        <div class="legend">
+          <span><span class="mark" style="color:var(--c-neutral)">+</span> neutral (training)</span> <span><span class=
+          "mark" style="color:var(--c-smiling)">×</span> smiling (training)</span>
+        </div>
+        <div id="scatter" class="panelgrid"></div>
+      </div>
+      <p>
+        Go back to Step 1 and watch how the separation changes as you vary the features. Which rectangles are most
+        helpful to separate neutral and smiling expressions? Are any surprising?
+      </p>
+      <p>
+        The number of values needed to describe an input is called its <em>dimensionality</em>: the dimensionality of
+        the image <span class="math inline">X</span> is 16,384, while the feature dimensionality is just <span class=
+        "math inline">2</span>. In machine learning, if the dimensionality of the input is much larger than the number
+        of labelled examples (we have only 115 training images with correct descriptions, smiling or neutral in this
+        case, usually known as the “labels”), then a model trained on the data is often at risk of
+        <strong>overfitting</strong>: performing well on the training data but poorly on unseen test data. By
+        transforming the 16,384-dimensional image into a small set of features, we greatly reduce this risk. This
+        process of using human knowledge to perform dimensionality reduction is known as <strong>feature
+        engineering</strong> in the machine learning literature, as you saw in the earlier Units.
+      </p>
+      <h2 id="step-3-fit-a-classifier-by-hand">
+        Step 3 — Fit a classifier by hand
+      </h2>
+      <p>
+        How can a computer decide which class a point belongs to? We will use a simple linear classifier to do this.
+        With two inputs, <span class="math inline">x_1</span> and <span class="math inline">x_2</span>, a linear
+        classifier works by defining a <strong>straight line</strong> through feature space (as we saw in the linear
+        regression Units 2 and 8): points on one side of the line are classified as smiling, points on the other side
+        as neutral.
+      </p>
+      <p>
+        To build the linear classifier, as with linear regression, we choose two <em>weights</em> <span class=
+        "math inline">w_1, w_2</span> and a <em>bias</em> <span class="math inline">b</span>, and for each point
+        compute the value of <span class="math inline">w_1 x_1 + w_2 x_2 + b</span>. The classifier’s output
+        <span class="math inline">\hat{y}</span> depends on the <strong>sign</strong> of this value:
+      </p>
+      <div class="math block">
+        \hat{y} = \begin{cases} 1 \; \text{(smiling)} & \text{if } w_1 x_1 + w_2 x_2 + b &gt; 0 \\ 0 \;
+        \text{(neutral)} & \text{if } w_1 x_1 + w_2 x_2 + b \le 0 \end{cases}
+      </div>
+      <p>
+        Here we use the notation <span class="math inline">\hat{y}</span> for the classifier output, which is an
+        estimate of the ground-truth label <span class="math inline">y</span>. The <strong>line</strong> drawn in the
+        plot below is where this expression is exactly <strong>zero</strong>:
+      </p>
+      <div class="math block">
+        w_1 x_1 + w_2 x_2 + b = 0
+      </div>
+      <p>
+        This line is called the <em>decision boundary</em>, because it is where the classification flips from one class
+        to the other. On one side of the line the expression is positive (the red arrow), on the other side it is
+        negative (the blue arrow).
+      </p>
+      <h4>
+        Task
+      </h4>
+      <p>
+        Move the sliders to change <span class="math inline">w_1</span>, <span class="math inline">w_2</span> and
+        <span class="math inline">b</span>, and try to find the line that classifies as much of the training set
+        correctly as possible.
+      </p>
+      <ul>
+        <li>How does each slider change the line?
+        </li>
+        <li>What is the best accuracy you can reach by hand?
+        </li>
+      </ul>
+      <div id="manualEmpty" class="placeholder centred">
+        Select two rectangles in Step 1 to plot the feature space here.
+      </div>
+      <div id="manualWidget" class="widget" hidden="">
+        <div class="row sliders">
+          <label>w₁ <input type="range" id="mw0" min="-20" max="20" step="0.1" value="5"><span class="slval" id=
+          "mw0v"></span></label> <label>w₂ <input type="range" id="mw1" min="-20" max="20" step="0.1" value=
+          "5"><span class="slval" id="mw1v"></span></label> <label>b <input type="range" id="mb" min="-20" max="20"
+          step="0.1" value="-5"><span class="slval" id="mbv"></span></label>
+        </div>
+        <div id="manualOut" class="panelgrid"></div>
+      </div>
+      <p>
+        What you now have is a simple mathematical formula for automatically identifying smiling faces from two
+        features extracted from the images, albeit a much less accurate one than you have in your own brain!
+      </p>
+      <h2 id="step-4-how-to-find-the-optimal-values-of-w₁-and-w₂">
+        Step 4 — How to find the optimal values of w₁ and w₂
+      </h2>
+      <p>
+        Assume that we have <span class="math inline">n</span> examples (115 in the facial expressions classification
+        problem). Each one has two inputs, <span class="math inline">x_1</span> and <span class=
+        "math inline">x_2</span>, and a true output <span class="math inline">y</span>. For any choice of <span class=
+        "math inline">b</span>, <span class="math inline">w_1</span> and <span class="math inline">w_2</span>, the
+        linear classification model makes a prediction:
+      </p>
+      <div class="math block">
+        \hat{y} = b + w_1 x_1 + w_2 x_2
+      </div>
+      <p>
+        The <strong>error</strong> for each example is how far the prediction is from the truth: <span class=
+        "math inline">y - \hat{y}</span>.
+      </p>
+      <p>
+        Remember that for linear regression <span class="math inline">y</span> can take on any value (0 to 100 for the
+        <span class="math inline">\mathit{Health\_Score}</span> of Unit 8) but for linear classification with 2 classes
+        (binary classification) <span class="math inline">y</span> can only be 0 or 1.
+      </p>
+      <p>
+        Remember, from Unit 8, that the error criterion which we use is called the <strong>sum of squared
+        errors</strong>, <span class="math inline">E</span>:
+      </p>
+      <div class="math block">
+        E = (\text{error}_1)^2 + (\text{error}_2)^2 + \cdots + (\text{error}_n)^2
+      </div>
+      <p>
+        We write this more briefly using the symbol <span class="math inline">\Sigma</span> (“sigma”), which just means
+        “add this up over every data point”:
+      </p>
+      <div class="math block">
+        E = \sum (y - b - w_1 x_1 - w_2 x_2)^2
+      </div>
+      <p>
+        <strong>The optimal model is the one with the smallest possible <span class="math inline">E</span>.</strong>
+        This is called the <em>least squares</em> method. The aim is to find the exact values of <span class=
+        "math inline">b</span>, <span class="math inline">w_1</span> and <span class="math inline">w_2</span> that make
+        <span class="math inline">E</span> as small as it can be. For those of you who are interested, steps (i) to
+        (iv) below will give you a mathematical explanation which only requires knowledge of GCSE Maths.
+      </p>
+      <details>
+        <summary>
+          Further reading: deriving the exact solution (GCSE Maths)
+        </summary>
+        <h3 id="i-the-key-tool-the-smallest-value-of-a-quadratic">
+          (i) The key tool: the smallest value of a quadratic
+        </h3>
+        <p>
+          Suppose <span class="math inline">E</span> depended on only one number, <span class="math inline">w</span>.
+          If <span class="math inline">E</span> has the form
+        </p>
+        <div class="math block">
+          E = Aw^2 - 2Bw + C \qquad \text{(where } A \text{ is positive)}
+        </div>
+        <p>
+          we can complete the square:
+        </p>
+        <div class="math block">
+          E = A\left(w - \frac{B}{A}\right)^2 + \left(C - \frac{B^2}{A}\right)
+        </div>
+        <p>
+          The bracket squared can never be negative. So <span class="math inline">E</span> is smallest when the bracket
+          is zero, which happens when:
+        </p>
+        <div class="math block">
+          w = \frac{B}{A}, \quad \text{or put another way,} \quad Aw = B
+        </div>
+        <p>
+          We’ll now use this three times.
+        </p>
+        <h3 id="ii-finding-b">
+          (ii) Finding b
+        </h3>
+        <p>
+          Imagine <span class="math inline">w_1</span> and <span class="math inline">w_2</span> are fixed, so only
+          <span class="math inline">b</span> can change.
+        </p>
+        <p>
+          For each data point, let <span class="math inline">r = y - w_1 x_1 - w_2 x_2</span>. Then
+        </p>
+        <div class="math block">
+          E = \sum (r - b)^2 = nb^2 - 2b \sum r + \sum r^2
+        </div>
+        <p>
+          This is a quadratic in <span class="math inline">b</span> with <span class="math inline">A = n</span> (the
+          number of training examples) and <span class="math inline">B = \sum r</span>. So the best <span class=
+          "math inline">b</span> is <span class="math inline">\sum r \div n</span>, which is the mean of <span class=
+          "math inline">r</span>:
+        </p>
+        <div class="math block">
+          b = \bar{y} - w_1 \bar{x}_1 - w_2 \bar{x}_2
+        </div>
+        <p>
+          (<span class="math inline">\bar{y}</span>, <span class="math inline">\bar{x}_1</span> and <span class=
+          "math inline">\bar{x}_2</span> are the means of <span class="math inline">y</span>, <span class=
+          "math inline">x_1</span> and <span class="math inline">x_2</span>.)
+        </p>
+        <h3 id="iii-a-simplification-centre-the-data">
+          (iii) A simplification: centre the data
+        </h3>
+        <p>
+          Because of step (ii), we can subtract the mean from every column of data so that each column has a mean of 0.
+          This is called <strong>centring</strong> the data. After centring, <span class="math inline">b</span> becomes
+          0 and drops out, so we only have to find <span class="math inline">w_1</span> and <span class=
+          "math inline">w_2</span>. We put <span class="math inline">b</span> back at the end using the formula above.
+        </p>
+        <p>
+          From now on, <span class="math inline">x_1</span>, <span class="math inline">x_2</span> and <span class=
+          "math inline">y</span> stand for the centred values.
+        </p>
+        <h3 id="iv-finding-w₁-and-w₂">
+          (iv) Finding w₁ and w₂
+        </h3>
+        <p>
+          Now
+        </p>
+        <div class="math block">
+          E = \sum (y - w_1 x_1 - w_2 x_2)^2.
+        </div>
+        <p>
+          <strong>Fix <span class="math inline">w_2</span> and let only <span class="math inline">w_1</span>
+          change.</strong> If you expand the brackets, you get a quadratic in <span class="math inline">w_1</span>:
+        </p>
+        <div class="math block">
+          E = w_1^2 \sum x_1^2 - 2w_1 \left(\sum x_1 y - w_2 \sum x_1 x_2\right) + (\text{terms without } w_1)
+        </div>
+        <p>
+          By step (i), the smallest <span class="math inline">E</span> happens when
+        </p>
+        <div class="math block">
+          w_1 \sum x_1^2 = \sum x_1 y - w_2 \sum x_1 x_2
+        </div>
+        <p>
+          <strong>Now fix <span class="math inline">w_1</span> and let only <span class="math inline">w_2</span>
+          change.</strong> By exactly the same argument:
+        </p>
+        <div class="math block">
+          w_2 \sum x_2^2 = \sum x_2 y - w_1 \sum x_1 x_2
+        </div>
+        <p>
+          At the true minimum, neither weight can be changed to make <span class="math inline">E</span> any smaller, so
+          <strong>both conditions must hold together</strong>. To make them easier to read, use short names for the
+          five totals, which you can work out from the data:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>
+                Name
+              </th>
+              <th>
+                Meaning
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="math inline">A = \sum x_1^2</span>
+              </td>
+              <td>
+                add up <span class="math inline">x_1</span> squared
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="math inline">B = \sum x_1 x_2</span>
+              </td>
+              <td>
+                add up <span class="math inline">x_1</span> times <span class="math inline">x_2</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="math inline">C = \sum x_2^2</span>
+              </td>
+              <td>
+                add up <span class="math inline">x_2</span> squared
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="math inline">P = \sum x_1 y</span>
+              </td>
+              <td>
+                add up <span class="math inline">x_1</span> times <span class="math inline">y</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="math inline">Q = \sum x_2 y</span>
+              </td>
+              <td>
+                add up <span class="math inline">x_2</span> times <span class="math inline">y</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          This gives a pair of <strong>simultaneous equations</strong>:
+        </p>
+        <div class="math block">
+          \begin{aligned} Aw_1 + Bw_2 &amp;= P \\ Bw_1 + Cw_2 &amp;= Q \end{aligned}
+        </div>
+        <p>
+          You can solve them by elimination, just as at GCSE. Doing that gives a formula that always works:
+        </p>
+        <div class="math block">
+          w_1 = \frac{CP - BQ}{AC - B^2} \qquad \text{[Equation 1]}
+        </div>
+        <div class="math block">
+          w_2 = \frac{AQ - BP}{AC - B^2} \qquad \text{[Equation 2]}
+        </div>
+      </details>
+      <p>
+        The answer for the optimal values of <span class="math inline">w_1</span> and <span class=
+        "math inline">w_2</span> comes from a mathematical formula and is called an <strong>exact</strong> solution.
+      </p>
+      <p>
+        You do not need to have followed the derivation of the exact solution (it is there for the more
+        mathematically-minded) but you should know that there is an exact solution to give the best fit to the data for
+        linear regression or the best line in 2-D to separate the two classes in linear classification.
+      </p>
+      <p>
+        To apply the exact solution, first calculate five totals from the centred data:
+      </p>
+      <div class="math block">
+        A = \sum x_1^2, \qquad B = \sum x_1 x_2, \qquad C = \sum x_2^2, \qquad P = \sum x_1 y, \qquad Q = \sum x_2 y,
+      </div>
+      <p>
+        where each sum runs over all training examples. Then substitute them into
+      </p>
+      <div class="math block">
+        w_1 = \frac{CP - BQ}{AC - B^2}, \qquad w_2 = \frac{AQ - BP}{AC - B^2}.
+      </div>
+      <p>
+        You should attempt the worked example below, however, using the totals and formulas above to derive the optimal
+        weights.
+      </p>
+      <h3 id="worked-example-linear-regression">
+        Worked example (linear regression)
+      </h3>
+      <p>
+        A teacher records five students’ test scores (<span class="math inline">y</span>) along with hours of revision
+        (<span class="math inline">x_1</span>) and number of practice papers done (<span class=
+        "math inline">x_2</span>):
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              Student
+            </th>
+            <th>
+              <span class="math inline">x_1</span>
+            </th>
+            <th>
+              <span class="math inline">x_2</span>
+            </th>
+            <th>
+              <span class="math inline">y</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              1
+            </td>
+            <td>
+              1
+            </td>
+            <td>
+              2
+            </td>
+            <td>
+              4
+            </td>
+          </tr>
+          <tr>
+            <td>
+              2
+            </td>
+            <td>
+              2
+            </td>
+            <td>
+              1
+            </td>
+            <td>
+              7
+            </td>
+          </tr>
+          <tr>
+            <td>
+              3
+            </td>
+            <td>
+              3
+            </td>
+            <td>
+              4
+            </td>
+            <td>
+              12
+            </td>
+          </tr>
+          <tr>
+            <td>
+              4
+            </td>
+            <td>
+              4
+            </td>
+            <td>
+              3
+            </td>
+            <td>
+              11
+            </td>
+          </tr>
+          <tr>
+            <td>
+              5
+            </td>
+            <td>
+              5
+            </td>
+            <td>
+              5
+            </td>
+            <td>
+              16
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Compute the means</strong> for the two inputs <span class="math inline">x_1</span> and <span class=
+        "math inline">x_2</span> and the output (test score) <span class="math inline">y</span>.
+      </p>
+      <details>
+        <summary>
+          Show answer
+        </summary>
+        <p>
+          <span class="math inline">\bar{x}_1 = 3</span>, <span class="math inline">\bar{x}_2 = 3</span>, <span class=
+          "math inline">\bar{y} = 10</span>
+        </p>
+      </details>
+      <p>
+        <strong>Centre the data</strong> (i.e. subtract each mean) and put the centred numbers back in the table.
+      </p>
+      <details>
+        <summary>
+          Show answer
+        </summary>
+        <table>
+          <thead>
+            <tr>
+              <th>
+                <span class="math inline">x_1</span>
+              </th>
+              <th>
+                <span class="math inline">x_2</span>
+              </th>
+              <th>
+                <span class="math inline">y</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="math inline">-2</span>
+              </td>
+              <td>
+                <span class="math inline">-1</span>
+              </td>
+              <td>
+                <span class="math inline">-6</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="math inline">-1</span>
+              </td>
+              <td>
+                <span class="math inline">-2</span>
+              </td>
+              <td>
+                <span class="math inline">-3</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="math inline">0</span>
+              </td>
+              <td>
+                <span class="math inline">1</span>
+              </td>
+              <td>
+                <span class="math inline">2</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="math inline">1</span>
+              </td>
+              <td>
+                <span class="math inline">0</span>
+              </td>
+              <td>
+                <span class="math inline">1</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="math inline">2</span>
+              </td>
+              <td>
+                <span class="math inline">2</span>
+              </td>
+              <td>
+                <span class="math inline">6</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+      <p>
+        <strong>Now compute the totals</strong> <span class="math inline">A</span>, <span class="math inline">B</span>,
+        <span class="math inline">C</span>, <span class="math inline">P</span> and <span class="math inline">Q</span>.
+      </p>
+      <details>
+        <summary>
+          Show answer
+        </summary>
+        <div class="math block">
+          \begin{aligned} A &amp;= \sum x_1^2 = 4 + 1 + 0 + 1 + 4 = \mathbf{10} \\ B &amp;= \sum x_1 x_2 = 2 + 2 + 0 +
+          0 + 4 = \mathbf{8} \\ C &amp;= \sum x_2^2 = 1 + 4 + 1 + 0 + 4 = \mathbf{10} \\ P &amp;= \sum x_1 y = 12 + 3 +
+          0 + 1 + 12 = \mathbf{28} \\ Q &amp;= \sum x_2 y = 6 + 6 + 2 + 0 + 12 = \mathbf{26} \end{aligned}
+        </div>
+      </details>
+      <p>
+        <strong>Solve the two simultaneous equations:</strong>
+      </p>
+      <div class="math block">
+        \begin{aligned} Aw_1 + Bw_2 &amp;= P \\ Bw_1 + Cw_2 &amp;= Q \end{aligned}
+      </div>
+      <details>
+        <summary>
+          Show answer
+        </summary>
+        <div class="math block">
+          \begin{aligned} 10w_1 + 8w_2 &amp;= 28 \\ 8w_1 + 10w_2 &amp;= 26 \end{aligned}
+        </div>
+        <p>
+          Subtracting the second from the first gives <span class="math inline">2w_1 - 2w_2 = 2</span>, so <span class=
+          "math inline">w_1 - w_2 = 1</span>.
+        </p>
+        <p>
+          Adding them gives <span class="math inline">18w_1 + 18w_2 = 54</span>, so <span class="math inline">w_1 + w_2
+          = 3</span>.
+        </p>
+        <p>
+          So <span class="math inline">w_1 = 2</span> and <span class="math inline">w_2 = 1</span>.
+        </p>
+        <p>
+          <strong>Bias:</strong> <span class="math inline">b = \bar{y} - w_1 \bar{x}_1 - w_2 \bar{x}_2 = 10 - 2 \times
+          3 - 1 \times 3 = 1</span>
+        </p>
+      </details>
+      <p>
+        <strong>Final model equation:</strong> <span class="math inline">\hat{y} = 1 + 2x_1 + x_2</span>
+      </p>
+      <p>
+        <strong>Check:</strong> the predictions are 5, 6, 11, 12, 16, so the errors are <span class=
+        "math inline">-1</span>, 1, 1, <span class="math inline">-1</span>, 0, and <span class="math inline">E =
+        4</span>. You can try changing <span class="math inline">w_1</span> or <span class="math inline">w_2</span>
+        slightly and recalculating <span class="math inline">E</span>; it will always come out bigger than 4.
+      </p>
+      <p>
+        So, the above equation is the best linear model to predict the test score of any student based on their hours
+        of revision (<span class="math inline">x_1</span>) and the number of practice papers done (<span class=
+        "math inline">x_2</span>).
+      </p>
+      <h2 id="extending-to-more-than-2-features">
+        Extending to more than 2 features
+      </h2>
+      <p>
+        With <span class="math inline">M</span> <strong>features</strong> (remember that the first linear regression
+        exercise in Unit 8 had <span class="math inline">M = 33</span> features), the output of a linear regression
+        model or linear classifier is given by:
+      </p>
+      <div class="math block">
+        y = b + w_1 x_1 + w_2 x_2 + \cdots + w_M x_M
+      </div>
+      <p>
+        where <span class="math inline">M</span> is the number of features.
+      </p>
+      <p>
+        The optimal set of weights, given the data, can again be found using the same method. We still choose the
+        weights to make the sum of squared errors as small as possible. As before, the bias works out as <span class=
+        "math inline">b = \bar{y} - w_1 \bar{x}_1 - w_2 \bar{x}_2 - \cdots - w_M \bar{x}_M</span>. For each weight, we
+        hold all the others fixed and complete the square, which gives one equation per weight. That means <span class=
+        "math inline">M</span> simultaneous equations to solve for <span class="math inline">M</span> unknowns, all
+        following the same pattern as the two we solved by hand. Solving 33 simultaneous equations by elimination would
+        take far too long and this is in practice done using matrices.
+      </p>
+      <h2 id="finding-the-weights-step-by-step-the-lms-algorithm">
+        Finding the weights step by step: the LMS algorithm
+      </h2>
+      <p>
+        There is another way to find the optimal weights that is closer to how most of AI works. You <strong>start with
+        small random values for the weights and improve them gradually, a small amount of time at a time</strong>. The
+        method is called the <strong>Least-Mean-Squares (LMS) algorithm</strong>.
+      </p>
+      <h3 id="getting-started">
+        Getting started
+      </h3>
+      <ul>
+        <li>Set <span class="math inline">b</span>, <span class="math inline">w_1</span> and <span class="math inline">
+          w_2</span> to <strong>small random numbers</strong>, for example <span class="math inline">b = 0.1</span>,
+          <span class="math inline">w_1 = 0.2</span>, <span class="math inline">w_2 = -0.1</span>.
+        </li>
+        <li>Choose a small positive number <strong><span class="math inline">\eta</span></strong> (the Greek letter
+        “eta”), called the <strong>learning rate</strong>, for example <span class="math inline">\eta = 0.02</span>. It
+        controls how big each step is.
+        </li>
+      </ul>
+      <h3 id="what-happens-for-each-input-pattern">
+        What happens for each input pattern
+      </h3>
+      <p>
+        For each input pattern <span class="math inline">(x_1, x_2, y)</span> in the training set, do the following:
+      </p>
+      <p>
+        <strong>Step 1. Predict:</strong> <span class="math inline">\hat{y} = b + w_1 x_1 + w_2 x_2</span>
+      </p>
+      <p>
+        <strong>Step 2. Find the error:</strong> <span class="math inline">e = y - \hat{y}</span>
+      </p>
+      <p>
+        <strong>Step 3. Update the weights:</strong>
+      </p>
+      <div class="math block">
+        \begin{aligned} b &amp;\leftarrow b + \eta \times e \\ w_1 &amp;\leftarrow w_1 + \eta \times e \times x_1 \\
+        w_2 &amp;\leftarrow w_2 + \eta \times e \times x_2 \end{aligned}
+      </div>
+      <p>
+        (The arrow “<span class="math inline">\leftarrow</span>” means “replace the old value with this new one”.)
+      </p>
+      <p>
+        i.e. each weight is updated by a small amount controlled by the learning rate according to the size of the
+        error (the difference between the actual value and the correct value) multiplied by the value of the input to
+        that weight, often written generically as:
+      </p>
+      <div class="math block">
+        w_{t+1} = w_t + \eta (y - \hat{y}) x
+      </div>
+      <h3 id="why-the-update-rule-makes-sense">
+        Why the update rule makes sense
+      </h3>
+      <ul>
+        <li>If the prediction was <strong>too low</strong> (<span class="math inline">e</span> is positive), the rule
+        increases <span class="math inline">b</span>. It also increases the weights of the positive inputs, so next
+        time the prediction will be higher.
+        </li>
+        <li>If the prediction was <strong>too high</strong> (<span class="math inline">e</span> is negative),
+        everything moves the other way.
+        </li>
+        <li>If the prediction was <strong>exactly right</strong> (<span class="math inline">e = 0</span>), nothing
+        changes.
+        </li>
+        <li>
+          <strong>Bigger errors produce bigger corrections.</strong> Each weight moves in proportion to its own input,
+          so the inputs that contributed most to the mistake are corrected most.
+        </li>
+      </ul>
+      <h3 id="two-ways-to-update-after-every-pattern-or-after-all-n-patterns">
+        Two ways to update: after every pattern, or after all n patterns
+      </h3>
+      <p>
+        One complete pass through all <span class="math inline">n</span> input patterns is called an
+        <strong>epoch</strong>. Training usually takes many epochs.
+      </p>
+      <p>
+        <strong>Option 1: Update after every pattern</strong> (often called <em>online</em>, <em>sequential</em> or
+        <em>stochastic</em> LMS)
+      </p>
+      <ul>
+        <li>For each data point in turn, do steps 1–3 and change the weights straight away.
+        </li>
+        <li>The next output is predicted using the weights just updated.
+        </li>
+        <li>One epoch gives <strong><span class="math inline">n</span> small updates</strong>.
+        </li>
+      </ul>
+      <p>
+        <strong>Option 2: Update after all <span class="math inline">n</span> patterns</strong> (called <em>batch</em>
+        learning)
+      </p>
+      <ul>
+        <li>
+          <p>
+            Go through all <span class="math inline">n</span> data points with the weights <strong>held fixed</strong>,
+            working out the error <span class="math inline">e</span> for each one.
+          </p>
+        </li>
+        <li>
+          <p>
+            Then make <strong>one update</strong> that uses all the errors at once:
+          </p>
+          <div class="math block">
+            \begin{aligned} b &amp;\leftarrow b + (\eta/n) \times \sum e \\ w_1 &amp;\leftarrow w_1 + (\eta/n) \times
+            \sum (e \times x_1) \\ w_2 &amp;\leftarrow w_2 + (\eta/n) \times \sum (e \times x_2) \end{aligned}
+          </div>
+        </li>
+        <li>
+          <p>
+            One epoch gives <strong>one larger, averaged update</strong>.
+          </p>
+        </li>
+      </ul>
+      <h4>
+        How do they compare?
+      </h4>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>
+              After every pattern
+            </th>
+            <th>
+              After all <span class="math inline">n</span> patterns
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              Updates per epoch
+            </td>
+            <td>
+              <span class="math inline">n</span>
+            </td>
+            <td>
+              1
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Each step based on
+            </td>
+            <td>
+              one data point
+            </td>
+            <td>
+              all the data
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Path towards the answer
+            </td>
+            <td>
+              quick but jittery, because each point pulls in a slightly different direction
+            </td>
+            <td>
+              slower but smooth and steady
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Where it ends up (with a fixed <span class="math inline">\eta</span>)
+            </td>
+            <td>
+              hovers near the best weights
+            </td>
+            <td>
+              settles exactly on the best weights
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Good for
+            </td>
+            <td>
+              huge datasets, or data that keeps arriving
+            </td>
+            <td>
+              small datasets that fit in memory
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The step-by-step concept outlined above works for <strong>neural networks with millions or billions of weights,
+        where no mathematical formula exists</strong> to obtain an exact solution. The LMS algorithm is the simplest
+        example of <strong>gradient descent</strong>, the method used to train most modern AI.
+      </p>
+      <h2 id="step-by-step-training-of-the-facial-expression-classifier">
+        Step-by-step training of the facial expression classifier
+      </h2>
+      <p>
+        We now go back to the facial expression classifier, start with small random weights and apply the learning rule
+        (using batch learning). This enables us to update the weights gradually and improve the classification score
+        (the percentage of images in the training set correctly classified as ‘smiling’ or ‘neutral’) with every
+        iteration.
+      </p>
+      <p>
+        Press Train and watch the error fall as the classifier is fitted. How does the final accuracy compare with your
+        hand-tuned line from Step 3? What happens if you change the learning rate <span class=
+        "math inline">\eta</span>? (Try making it 10x smaller or larger.)
+      </p>
+      <div id="trainEmpty" class="placeholder centred">
+        Select two rectangles in Step 1 to begin training.
+      </div>
+      <div id="trainWidget" class="widget" hidden="">
+        <div class="row">
+          <label>learning rate η <input id="eta" type="number" step="0.01" min="0.001" value="0.15"></label>
+          <label>iterations <input id="iters" type="number" step="100" min="100" value="300"></label> <button id=
+          "trainBtn" class="primary">Train</button> <button id="stopBtn" disabled>Stop</button> <button id=
+          "resetBtn">Reset</button>
+        </div>
+        <p id="trainNote" class="small muted"></p>
+        <div id="trainOut"></div>
+      </div>
+      <h2 id="step-5-test-the-classifier">
+        Step 5 — Test the classifier
+      </h2>
+      <p>
+        The unseen test images are classified with the trained model. Rows of the confusion matrix are the
+        <em>desired</em> class; the diagonal counts correct classifications. For each image, the predicted labels are
+        shown above each image and are <span style="color:#0ca30c">✓</span> green when correct and <span style=
+        "color:#d03b3b">✗</span> red when wrong. Examine the misclassified images and try to understand why your
+        features missed them.
+      </p>
+      <div id="testEmpty" class="placeholder centred">
+        Train the classifier to see test results here.
+      </div>
+      <div id="testWidget" class="widget widget--flush" hidden="">
+        <div id="testOut"></div>
+      </div>
+      <h2 id="from-feature-engineering-to-deep-learning">
+        From feature engineering to deep learning
+      </h2>
+      <p>
+        A deep network can classify facial expressions from the raw pixels by learning its own features, instead of
+        relying on rectangles a human “expert” has chosen.
+      </p>
+      <p>
+        In the facial expressions exercise, each image is a grid of <span class="math inline">128 \times 128 =
+        16{,}384</span> pixels. We did not use all 16,384 numbers as inputs to the classifier. Instead, we drew
+        rectangles around useful regions, such as the mouth, and used the average brightness inside each rectangle as a
+        feature (<span class="math inline">x_1</span> and <span class="math inline">x_2</span>). A linear classifier
+        then drew a straight line to separate smiling faces from neutral ones.
+      </p>
+      <p>
+        That approach has two weaknesses:
+      </p>
+      <ul>
+        <li>
+          <strong>A human “expert” has to choose the features.</strong> The classifier can only be as good as our
+          rectangles.
+        </li>
+        <li>
+          <strong>The decision boundary is always straight.</strong> If the smiling and neutral faces cannot be
+          separated by a straight line, the classifier can never get them all right.
+        </li>
+      </ul>
+      <p>
+        Deep learning removes both limits. The image itself is the input, and <strong>the network learns its own
+        features from the training data.</strong>
+      </p>
+      <h3 id="the-building-block-an-artificial-neuron">
+        The building block: an artificial neuron
+      </h3>
+      <p>
+        A neuron does almost exactly what our classifier did. It takes <span class="math inline">m</span> inputs,
+        <span class="math inline">x_1, x_2, \ldots, x_m</span>, multiplies each by a weight and adds them up with a
+        bias. It then passes the result through a <strong>non-linearity</strong> (also called an <strong>activation
+        function</strong>) <span class="math inline">g</span> to give the neuron’s output <span class=
+        "math inline">h</span>:
+      </p>
+      <div class="math block">
+        a = b + w_1 x_1 + w_2 x_2 + \cdots + w_m x_m \quad \text{and} \quad h = g(a)
+      </div>
+      <p>
+        Two common non-linearities are:
+      </p>
+      <ul>
+        <li>
+          <strong>ReLU</strong> (rectified linear unit): <span class="math inline">g(a) = \max(0, a)</span>. If
+          <span class="math inline">a</span> is negative the output is 0, otherwise the output is <span class=
+          "math inline">a</span>. It acts like a switch that is either off or passes the signal through.
+        </li>
+        <li>
+          <strong>Sigmoid</strong>: <span class="math inline">g(a) = \dfrac{1}{1 + e^{-a}}</span>. This squashes any
+          number into the range 0 to 1, so it is useful for an output that represents a probability.
+        </li>
+      </ul>
+      <p>
+        The classifier in the facial expressions exercise effectively used a non-linearity: the step “output 1 if
+        positive, otherwise 0”. Neural networks use smooth versions like the sigmoid instead.
+      </p>
+      <h3 id="layers">
+        Layers
+      </h3>
+      <p>
+        A <strong>layer</strong> is a set of neurons side by side. They all receive the same inputs, but each neuron
+        has its own weights and bias, so each neuron in the layer computes a different function. The outputs of one
+        layer become the inputs to the next. Information flows in one direction only, from the image to the answer, so
+        this is called a <strong>feedforward</strong> network. A network with many layers is called
+        <strong>deep</strong>, which is where the name <em>deep learning</em> comes from.
+      </p>
+      <h3 id="why-the-non-linearities-matter">
+        Why the non-linearities matter
+      </h3>
+      <p>
+        Suppose we left out <span class="math inline">g</span> and just stacked the linear equations. Take one input
+        <span class="math inline">x</span> and two layers: layer 1 computes <span class="math inline">h = 2x +
+        1</span>, and layer 2 computes <span class="math inline">\hat{y} = 3h - 2</span>. Substituting the first into
+        the second gives <span class="math inline">\hat{y} = 3(2x + 1) - 2 = \mathbf{6x + 1}</span>, which is just
+        another straight-line equation. However many linear layers we stack, they always collapse into <strong>a single
+        linear equation</strong>, so the decision boundary stays straight and the extra layers achieve nothing.
+      </p>
+      <p>
+        The non-linearity stops this collapse. Each ReLU puts a “bend” into the function. For example, suppose the
+        smiling faces lie in a band between two lines in feature space, with neutral faces on both sides. No single
+        straight line can separate them. But two hidden neurons (so called because they are in a layer neither
+        connected to the input or output) can each draw one line, and an output neuron can combine them into the rule
+        “between line A and line B”. With enough neurons, the bends can build up boundaries of almost any shape.
+        <strong>The non-linearities give a deep network the power to compute complicated functions.</strong>
+      </p>
+      <h3 id="convolution-neurons-that-scan-the-image">
+        Convolution: neurons that scan the image
+      </h3>
+      <p>
+        Why not connect all 16,384 pixels straight to a layer of neurons? Each neuron would need 16,385 weights, and a
+        layer of 100 neurons would have over 1.6 million weights, with only 115 training images. A model with that many
+        weights would simply memorise the training set. It would also have to learn “smile” separately for every
+        position in the image.
+      </p>
+      <p>
+        <strong>Convolution</strong> solves both problems. A convolutional neuron, also called a
+        <strong>filter</strong>, looks at only a small patch of the image at a time, for example <span class=
+        "math inline">5 \times 5</span> pixels. That gives 25 weights plus a bias. The <em>same</em> filter, with the
+        <em>same</em> weights, slides across the whole image. At every position it computes <span class="math inline">b
+        + w_1 x_1 + \cdots + w_{25} x_{25}</span> and applies ReLU. The results form a new image called a
+        <strong>feature map</strong>, which shows where in the picture the filter found its pattern.
+      </p>
+      <p>
+        If we return for a moment to the linear classifier of facial expressions, the average brightness inside one of
+        your rectangles was effectively a neuron in which every weight was equal (<span class="math inline">1 \div
+        \text{the number of pixels}</span>), applied at one location in the image. A convolutional network performs a
+        similar function, but it <strong>learns</strong> the weights and checks every position. The weights can be
+        positive or negative, so a filter can detect contrasts such as “bright teeth next to dark lips”, not just
+        average brightness.
+      </p>
+      <p>
+        A convolutional layer has many filters, say 16, so it produces 16 feature maps. After a convolutional layer
+        there is usually a <strong>pooling</strong> step, which shrinks each feature map, for example by keeping only
+        the largest value in each <span class="math inline">2 \times 2</span> block. That halves the width and height.
+        Then comes another convolutional layer, whose filters look across all the feature maps of the layer before. The
+        layers build on each other:
+      </p>
+      <ul>
+        <li>
+          <strong>Early layers</strong> detect simple features, such as edges and blobs of light or dark.
+        </li>
+        <li>
+          <strong>Middle layers</strong> combine those into shapes, such as curves and corners.
+        </li>
+        <li>
+          <strong>Deeper layers</strong> respond to facial parts, such as an upturned mouth corner, visible teeth or
+          creased cheeks.
+        </li>
+      </ul>
+      <p>
+        There is no command to tell the neural network to look for teeth. It discovers during the learning process
+        whatever features help it get the answer right.
+      </p>
+      <h3 id="the-multi-layer-perceptron-at-the-output">
+        The multi-layer perceptron at the output
+      </h3>
+      <p>
+        After the last convolutional layer, all the values in the feature maps are laid out in one long list
+        (<strong>flattened</strong>). This list goes into a few ordinary layers in which every neuron is connected to
+        every input. This part is called a <strong>multi-layer perceptron</strong> (MLP). Its hidden layer (middle
+        layer between input and output) uses ReLU as its non-linearity. The final layer is a single neuron with a
+        sigmoid, which gives <span class="math inline">\hat{y}</span> between 0 and 1, the network’s estimate of the
+        probability that the face is smiling. If <span class="math inline">\hat{y} &gt; 0.5</span>, the output
+        classification is “smiling”.
+      </p>
+      <p>
+        That last neuron is exactly the linear classifier from the exercise. The difference is that its inputs are
+        features the neural network has learned from the images in the training dataset, not the average intensities
+        within the rectangles we had hand-crafted as the two input features.
+      </p>
+      <p>
+        <img src="images/feedforward-network.png" alt=
+        "Feedforward network for smile classification: image, Conv 1, Conv 2, a hidden layer of 64 ReLU neurons, and a sigmoid output neuron, with the error sent backwards to update every weight.">
+      </p>
+      <p>
+        <strong>Feedforward network for smile classification · 5 layers</strong>
+      </p>
+      <p>
+        Every box in the above figure is a layer of neurons computing the same kind of equation, <span class=
+        "math inline">b + w_1 x_1 + \cdots + w_m x_m</span> followed by a non-linearity. The layers differ only in how
+        many inputs each neuron sees and how many neurons there are within the layer.
+      </p>
+      <p>
+        For the sake of argument, let us assume that the multi-layer perceptron receives 100 inputs from the Conv 2
+        layer. Its architecture will therefore look like this:
+      </p>
+      <p>
+        <img src="images/mlp-architecture.png" alt=
+        "Multi-layer perceptron with 100 inputs connected to 64 ReLU hidden neurons, then one sigmoid output neuron: 6,529 weights and biases to learn.">
+      </p>
+      <h3 id="training-the-network-error-back-propagation">
+        Training the network: error back-propagation
+      </h3>
+      <p>
+        The network starts with small random weights, just as with the LMS algorithm, and learns by repeating three
+        steps:
+      </p>
+      <ul>
+        <li>
+          <strong>Forward pass.</strong> Feed in an input image from the training dataset and let every layer compute
+          its outputs in turn until the network produces <span class="math inline">\hat{y}</span>.
+        </li>
+        <li>
+          <strong>Find the error.</strong> Compare <span class="math inline">\hat{y}</span> with the true answer
+          <span class="math inline">y</span> (sometimes known as the “label”): <span class="math inline">e = y -
+          \hat{y}</span>.
+        </li>
+        <li>
+          <strong>Backward pass and update.</strong> Adjust every weight by a small amount so that the error gets
+          smaller.
+        </li>
+      </ul>
+      <p>
+        For the <strong>output neuron</strong>, step 3 is almost exactly the same as for LMS algorithm. Each weight
+        changes by <span class="math inline">\eta \times (\text{error}) \times (\text{the input arriving on that
+        weight})</span>. The sigmoid adds one small adjustment for how steep it is at that point.
+      </p>
+      <p>
+        But the <strong>hidden neurons</strong> have no target value of their own, because it is not known what the
+        “right” output of a neuron deep inside the network should be. <strong>Back-propagation</strong> solves this by
+        passing the error backwards through the network to share out the blame (or credit):
+      </p>
+      <ul>
+        <li>A hidden neuron connected to the output by a <strong>large weight</strong> had a big influence on the
+        error, so it receives a <strong>large share</strong> of the error.
+        </li>
+        <li>A neuron connected by a <strong>small weight</strong> receives only a small share.
+        </li>
+        <li>A neuron whose ReLU was switched <strong>off</strong> (output 0) for this image played no part, so it
+        receives <strong>no</strong> blame.
+        </li>
+      </ul>
+      <p>
+        Once each hidden neuron has its share of the error, its weights are updated with the same LMS-style rule:
+        <span class="math inline">\eta \times (\text{its share of the error}) \times (\text{its input})</span>. The
+        blame is then passed back again, layer by layer, all the way to the convolutional filters at the start. So
+        <strong>back-propagation is LMS extended to many layers</strong>. The difference is that the error is worked
+        out at the output and then sent backwards to the layers that have no target of their own.
+      </p>
+      <p>
+        Working out how much credit or blame each weight deserves for the network’s answer is known as the
+        <strong>credit assignment problem</strong>. For a single layer it is easy, because the error is known right at
+        the output. For hidden layers it was a major obstacle, and back-propagation was the breakthrough that solved it
+        for multi-layer networks (back in 1986). (The full mathematical derivation of the algorithm requires knowledge
+        of partial derivatives and the chain rule - topics usually covered in the first year at University on a science
+        or maths degree course.)
+      </p>
+      <p>
+        The choice from Part 3 about when to update still applies. You can update after every image, or after the whole
+        training set. In practice people usually do something in between: they update after a
+        <strong>mini-batch</strong> of, say, 32 images. This is smoother than updating after every image and much
+        faster than waiting for the whole dataset.
+      </p>
+      <h3 id="deep-learning-in-practice">
+        Deep learning in practice
+      </h3>
+      <p>
+        The neural network for classifying facial expressions directly from input images has many thousands of weights,
+        so it needs far more than 115 training images. In practice we would either (a) collect many more labelled
+        faces, (b) create extra training images by flipping, shifting or brightening the ones we have (<strong>data
+        augmentation</strong>), or © start from a network already trained on millions of everyday photos and fine-tune
+        only its last layers on the smile data (<strong>transfer learning</strong>).
+      </p>
+    </main>
+    <aside class="page-toc" id="toc" aria-label="Table of contents"></aside>
+    <script src="/lt/epq/12a/js/data.js" integrity=
+    "sha384-gv/BbZ551S148Pt57f94+o5t/GTVI2/tYOBnuFm3xPyigBa2fbf/8fetDW7TsMO1"></script> 
+    <script src="/lt/epq/12a/js/core.js" integrity=
+    "sha384-EnfRvnChCEaTsIARdD3EMYfkLgymWsRGH36VehMev7qjgJmgy7HhkcjJ6aQZxtSc"></script> 
+    <script src="/lt/epq/12a/js/montage.js" integrity=
+    "sha384-TZgm+e9RkzddRAGqwQsYktQYiscKsUmEbcn22YfyaCt/cMPv9HYb543S8dl3wkal"></script> 
+    <script src="/lt/epq/12a/js/data-tabs.js" integrity=
+    "sha384-sU7WatJIsZEKnqwCp0pCXlMNF3UNBd/K1wHNDD9W2EpeXZmvSc9OJvv43e/3NcYZ"></script> 
+    <script src="/lt/epq/12a/js/feature-selector.js" integrity=
+    "sha384-+mkuTD4KMv/3U3+g5/7C8fdQ53vdRw2pktBcWo1I2Rj4yxXpxB1Bc+QQe8kXhXku"></script> 
+    <script src="/lt/epq/12a/js/features.js" integrity=
+    "sha384-zf5v9pmjoB0vdHknUV1/60rTSxDtIHKMNkiBC/FHax8Hs3CKhQI077tn5PQ0mSDN"></script> 
+    <script src="/lt/epq/12a/js/scatter.js" integrity=
+    "sha384-kQzwliUtXbaF6RjICmQauLc3yeZhUbijYEQKO4t5iQa9V3VuTdxsTszJNumfIwXT"></script> 
+    <script src="/lt/epq/12a/js/decision-boundary.js" integrity=
+    "sha384-+ujYuoOTGQdwEfD6xt8J7rBlzKNuy95u1x+vRH2gR8PHqUaPvzXAPF72usnV5ngH"></script> 
+    <script src="/lt/epq/12a/js/feature-space.js" integrity=
+    "sha384-0+eafTSlRMOxO4JrGrz7Qx2/G/uaAI3hfdN0+TC8Wm3l8wPPucvsWA9NzuiGzF+e"></script> 
+    <script src="/lt/epq/12a/js/manual-classifier.js" integrity=
+    "sha384-TpQZIYRGrYzf+gZf8qEujos1nFbnaHQqgCPB9RNk8B14pQ65l+pfezAGAaJ0pbMn"></script> 
+    <script src="/lt/epq/12a/js/training.js" integrity=
+    "sha384-SCTd3f737apHyFF+CO73IUfbT3LZpbAUUxAFR4WIrKQS5ZTzpfDZnOUCoFLPi09y"></script> 
+    <script src="/lt/epq/12a/js/test-results.js" integrity=
+    "sha384-MP8xbn4vqIsT0pR6uM68FNoslAlLKkJURG6YYjHSmhoV+Eo0d1pO7lTcFZ2YtCP6"></script> 
+    <script src="/lt/epq/12a/js/toc.js" integrity=
+    "sha384-Nzk81c/JGrwSP8TPcHOLf9VzwcyVBRSCtxtFVXdncy9ZxdVX/eLrQh8HRYso9LPP"></script> 
+    <script src="/lt/epq/12a/js/render-maths.js" integrity=
+    "sha384-/B3Io+Jc0ArchjMBvcxHPhSUKZ++RIYCL2aV89W2E11UunrsDB9+wnXTOhQnwCn0"></script>
+  </body>
+</html>
