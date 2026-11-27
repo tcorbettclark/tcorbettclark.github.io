@@ -1115,7 +1115,7 @@
         Suppose we left out <span class="math inline">g</span> and just stacked the linear equations. Take one input
         <span class="math inline">x</span> and two layers: layer 1 computes <span class="math inline">h = 2x +
         1</span>, and layer 2 computes <span class="math inline">\hat{y} = 3h - 2</span>. Substituting the first into
-        the second gives <span class="math inline">\hat{y} = 3(2x + 1) - 2 = \mathbf{6x + 1}</span>, which is just
+        the second gives <span class="math inline">\hat{y} = 3(2x + 1) - 2 = \boldsymbol{6x + 1}</span>, which is just
         another straight-line equation. However many linear layers we stack, they always collapse into <strong>a single
         linear equation</strong>, so the decision boundary stays straight and the extra layers achieve nothing.
       </p>
@@ -1280,11 +1280,18 @@
       </h3>
       <p>
         The neural network for classifying facial expressions directly from input images has many thousands of weights,
-        so it needs far more than 115 training images. In practice we would either (a) collect many more labelled
-        faces, (b) create extra training images by flipping, shifting or brightening the ones we have (<strong>data
-        augmentation</strong>), or © start from a network already trained on millions of everyday photos and fine-tune
-        only its last layers on the smile data (<strong>transfer learning</strong>).
+        so it needs far more than 115 training images. In practice we would choose one of three approaches:
       </p>
+      <ol>
+        <li>Collect many more labelled faces.
+        </li>
+        <li>Create extra training images by flipping, shifting or brightening the ones we have (<strong>data
+        augmentation</strong>).
+        </li>
+        <li>Start from a network already trained on millions of everyday photos and fine-tune only its last layers on
+        the smile data (<strong>transfer learning</strong>).
+        </li>
+      </ol>
     </main>
     <aside class="page-toc" id="toc" aria-label="Table of contents"></aside>
     <script src="/lt/epq/12a/js/data.js" integrity=
