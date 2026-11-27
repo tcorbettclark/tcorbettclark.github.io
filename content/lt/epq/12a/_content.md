@@ -146,6 +146,9 @@ $$E = \sum (y - b - w_1 x_1 - w_2 x_2)^2$$
 
 **The optimal model is the one with the smallest possible $E$.** This is called the *least squares* method. The aim is to find the exact values of $b$, $w_1$ and $w_2$ that make $E$ as small as it can be. For those of you who are interested, steps (i) to (iv) below will give you a mathematical explanation which only requires knowledge of GCSE Maths.
 
+<details>
+<summary>Further reading: deriving the exact solution (GCSE Maths)</summary>
+
 ### (i) The key tool: the smallest value of a quadratic
 
 Suppose $E$ depended on only one number, $w$. If $E$ has the form
@@ -220,11 +223,21 @@ $$w_1 = \frac{CP - BQ}{AC - B^2} \qquad \text{[Equation 1]}$$
 
 $$w_2 = \frac{AQ - BP}{AC - B^2} \qquad \text{[Equation 2]}$$
 
+</details>
+
 The answer for the optimal values of $w_1$ and $w_2$ comes from a mathematical formula and is called an **exact** solution.
 
 You do not need to have followed the derivation of the exact solution (it is there for the more mathematically-minded) but you should know that there is an exact solution to give the best fit to the data for linear regression or the best line in 2-D to separate the two classes in linear classification.
 
-You should attempt the worked example below, however, using the above table to work out $A$, $B$, $C$, $P$ and $Q$ and Equations 1 and 2 to derive the optimal weights.
+To apply the exact solution, first calculate five totals from the centred data:
+
+$$A = \sum x_1^2, \qquad B = \sum x_1 x_2, \qquad C = \sum x_2^2, \qquad P = \sum x_1 y, \qquad Q = \sum x_2 y,$$
+
+where each sum runs over all training examples. Then substitute them into
+
+$$w_1 = \frac{CP - BQ}{AC - B^2}, \qquad w_2 = \frac{AQ - BP}{AC - B^2}.$$
+
+You should attempt the worked example below, however, using the totals and formulas above to derive the optimal weights.
 
 ### Worked example (linear regression)
 
