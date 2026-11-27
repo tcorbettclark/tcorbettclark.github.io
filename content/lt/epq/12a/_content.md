@@ -514,4 +514,8 @@ The choice from Part 3 about when to update still applies. You can update after 
 
 ### Deep learning in practice
 
-The neural network for classifying facial expressions directly from input images has many thousands of weights, so it needs far more than 115 training images. In practice we would either (a) collect many more labelled faces, (b) create extra training images by flipping, shifting or brightening the ones we have (**data augmentation**), or (c) start from a network already trained on millions of everyday photos and fine-tune only its last layers on the smile data (**transfer learning**).
+The neural network for classifying facial expressions directly from input images has many thousands of weights, so it needs far more than 115 training images. In practice we would choose one of three approaches:
+
+1. Collect many more labelled faces.
+2. Create extra training images by flipping, shifting or brightening the ones we have (**data augmentation**).
+3. Start from a network already trained on millions of everyday photos and fine-tune only its last layers on the smile data (**transfer learning**).
