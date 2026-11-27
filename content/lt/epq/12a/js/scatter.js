@@ -85,5 +85,5 @@
     return svg;
   }
 
-  global.Scatter = { render, svgEl };
+  global.Scatter = { render, svgEl, niceTicks };
 })(window);

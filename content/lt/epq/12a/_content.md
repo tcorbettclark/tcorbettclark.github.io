@@ -394,11 +394,20 @@ The step-by-step concept outlined above works for **neural networks with million
 
 We now go back to the facial expression classifier, start with small random weights and apply the learning rule (using batch learning). This enables us to update the weights gradually and improve the classification score (the percentage of images in the training set correctly classified as ‘smiling’ or ‘neutral’) with every iteration.
 
-<p style="color:#ee0000">TODO6: Press Train and watch the error fall as the classifier is fitted. How does the final accuracy compare with your hand-tuned line from Step 3? What happens if you change the learning rate η? (Try making it 10x smaller or larger)</p>
+Press Train and watch the error fall as the classifier is fitted. How does the final accuracy compare with your hand-tuned line from Step 3? What happens if you change the learning rate $\eta$? (Try making it 10x smaller or larger.)
 
-<p style="color:#ee0000">learning rate η &nbsp;&nbsp; iterations &nbsp;&nbsp; Train<br>Select features in Step 1 first.</p>
-
-<p style="color:#ee0000">Select rectangles (or load the reference set) to see the feature space here.</p>
+<div id="trainEmpty" class="placeholder centred">Select two rectangles in Step 1 to begin training.</div>
+<div id="trainWidget" hidden>
+  <div class="row">
+    <label>learning rate η <input id="eta" type="number" step="0.01" min="0.001" value="0.15"></label>
+    <label>iterations <input id="iters" type="number" step="100" min="100" value="300"></label>
+    <button id="trainBtn" class="primary">Train</button>
+    <button id="stopBtn" disabled>Stop</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+  <p id="trainNote" class="small muted"></p>
+  <div id="trainOut"></div>
+</div>
 
 ## Step 5 — Test the classifier
 
