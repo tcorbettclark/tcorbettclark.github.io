@@ -448,7 +448,8 @@ label {
 /* The face montage is exactly one measure wide, so let it use the full box
  * width while the tab row keeps the usual inset. */
 .widget--flush { padding-inline: 0; }
-.widget--flush > .row { padding-inline: 1.25rem; }
+.widget--flush > .row,
+.widget--flush .widget-inset { padding-inline: 1.25rem; }
 
 .placeholder.centred {
   margin: 1.5rem 0;

@@ -4,11 +4,16 @@
  * LMS/sigmoid update in core.js, animates the training error and decision
  * boundary, and reports the training-set accuracy.
  */
-(function () {
+(function (global) {
   const ANIM_RATE = 10;          // gradient steps per second
 
+  const listeners = [];
   let X = null;
   let model = null;
+
+  function notify() {
+    for (const fn of listeners) fn(model, X);
+  }
 
   function randn() {
     let u = 0, v = 0;
@@ -118,11 +123,15 @@
     widget.hidden = !X;
     if (!X) {
       out.innerHTML = '';
+      notify();
       return;
     }
 
     const m = model;
-    if (!m) return;
+    if (!m) {
+      notify();
+      return;
+    }
 
     const busy = m.status === 'training';
     trainBtn.disabled = busy;
@@ -159,6 +168,7 @@
     stat.innerHTML = `<div class="big">${(100 * correct / total).toFixed(1)}%</div>
       <div class="sub">of the training set correctly classified — ${correct} of ${total} images</div>`;
     out.appendChild(stat);
+    notify();
   }
 
   function stopTraining() {
@@ -238,9 +248,16 @@
     });
   }
 
+  global.Training = {
+    onChange(fn) {
+      listeners.push(fn);
+      fn(model, X);
+    },
+  };
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
   }
-})();
+})(window);

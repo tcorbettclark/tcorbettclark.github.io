@@ -1,14 +1,17 @@
 /* Shared feature pipeline for the 12a unit.
  *
- * Decodes the training spritesheet once, recomputes the mean-grey-level
- * features whenever the selected rectangles change, and notifies subscribers.
- * Features.get() returns null until two rectangles have been selected.
+ * Decodes the training and test spritesheets once, recomputes the
+ * mean-grey-level features whenever the selected rectangles change, and
+ * notifies subscribers. Features.get()/getTest() return null until two
+ * rectangles have been selected.
  */
 (function (global) {
   const listeners = [];
-  let gray = null;
+  let grayTrain = null;
+  let grayTest = null;
   let rects = [];
-  let current = null;
+  let currentTrain = null;
+  let currentTest = null;
 
   function loadImage(url) {
     return new Promise((resolve, reject) => {
@@ -31,15 +34,16 @@
     return g;
   }
 
-  function compute() {
+  function compute(gray, n) {
     if (!gray || rects.length < 2) return null;
-    return rectFeats(gray, DATA.cols * DATA.size, DATA.nTrain,
+    return rectFeats(gray, DATA.cols * DATA.size, n,
                      DATA.cols, DATA.size, rects);
   }
 
   function publish() {
-    current = compute();
-    for (const fn of listeners) fn(current);
+    currentTrain = compute(grayTrain, DATA.nTrain);
+    currentTest = compute(grayTest, DATA.nTest);
+    for (const fn of listeners) fn(currentTrain, currentTest);
   }
 
   function onFeaturesChange(ev) {
@@ -49,19 +53,27 @@
 
   function onChange(fn) {
     listeners.push(fn);
-    fn(current);
+    fn(currentTrain, currentTest);
   }
 
   async function init() {
     document.addEventListener('featureschange', onFeaturesChange);
     rects = global.FeatureSelector ? global.FeatureSelector.getRects() : [];
 
-    const train = await loadImage('images/train-sheet.png');
-    gray = toGray(train);
+    const [train, test] = await Promise.all([
+      loadImage('images/train-sheet.png'),
+      loadImage('images/test-sheet.png'),
+    ]);
+    grayTrain = toGray(train);
+    grayTest = toGray(test);
     publish();
   }
 
-  global.Features = { get: () => current, onChange };
+  global.Features = {
+    get: () => currentTrain,
+    getTest: () => currentTest,
+    onChange,
+  };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

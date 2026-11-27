@@ -9,20 +9,22 @@
   const TILE = 64;
 
   function render(el, options) {
-    const { n, cols, classes, sheet, labels = DEFAULT_LABELS } = options;
+    const { n, cols, classes, sheet, labels = DEFAULT_LABELS,
+            texts, cssClasses } = options;
     const rows = Math.ceil(n / cols);
     el.innerHTML = '';
 
     for (let k = 0; k < n; k++) {
       const r = Math.floor(k / cols);
       const c = k % cols;
-      const label = labels[classes[k]];
+      const label = texts ? texts[k] : labels[classes[k]];
+      const cssClass = cssClasses ? cssClasses[k] : label;
 
       const tile = document.createElement('div');
       tile.className = 'tile';
 
       const lbl = document.createElement('div');
-      lbl.className = `lbl ${label}`;
+      lbl.className = `lbl ${cssClass}`;
       lbl.textContent = label;
 
       const img = document.createElement('div');

@@ -417,7 +417,10 @@ Press Train and watch the error fall as the classifier is fitted. How does the f
 
 The unseen test images are classified with the trained model. Rows of the confusion matrix are the *desired* class; the diagonal counts correct classifications. For each image, the predicted labels are shown above each image and are <span style="color:#0ca30c">✓</span> green when correct and <span style="color:#d03b3b">✗</span> red when wrong. Examine the misclassified images and try to understand why your features missed them.
 
-<p style="color:#ee0000">TODO7: Train the classifier to see test results here.</p>
+<div id="testEmpty" class="placeholder centred">Train the classifier to see test results here.</div>
+<div id="testWidget" class="widget widget--flush" hidden>
+  <div id="testOut"></div>
+</div>
 
 ## From feature engineering to deep learning
 
