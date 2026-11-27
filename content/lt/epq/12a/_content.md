@@ -81,11 +81,13 @@ By selecting rectangles and calculating the average pixel value in each rectangl
 The original greyscale image $X$ consisted of $128 \times 128 = 16{,}384$ pixels. From these 16,384 numbers we want to produce a single 1 or 0 output (Yes or No) that tells us whether the image contains a smiling face. By calculating a small number of features, we have dramatically simplified this problem. Transforming each image $X$ into $N = 2$ features is particularly helpful: we can visualise the entire training set of images on a scatter plot, where each image is a single point $(x_1, x_2)$ in a 2-D plot, coloured by whether it is smiling or neutral:
 
 <div id="scatterEmptyP" class="placeholder centred">Select rectangles (or load the reference set) to see the feature space here.</div>
-<div class="legend" id="scatterLegend" hidden>
-  <span><span class="mark" style="color:var(--c-neutral)">+</span> neutral (training)</span>
-  <span><span class="mark" style="color:var(--c-smiling)">×</span> smiling (training)</span>
+<div id="scatterWidget" hidden>
+  <div class="legend">
+    <span><span class="mark" style="color:var(--c-neutral)">+</span> neutral (training)</span>
+    <span><span class="mark" style="color:var(--c-smiling)">×</span> smiling (training)</span>
+  </div>
+  <div id="scatter" class="panelgrid"></div>
 </div>
-<div id="scatter" class="panelgrid"></div>
 
 Go back to Step 1 and watch how the separation changes as you vary the features. Which rectangles are most helpful to separate neutral and smiling expressions? Are any surprising?
 
@@ -112,9 +114,15 @@ Move the sliders to change $w_1$, $w_2$ and $b$, and try to find the line that c
 - How does each slider change the line?
 - What is the best accuracy you can reach by hand?
 
-<p style="color:#ee0000">TODO4: w₁ 5.0 w₂ 5.0 b -5.0</p>
-
-<p style="color:#ee0000">Select two rectangles in Step 1 to plot the feature space here.</p>
+<div id="manualEmpty" class="placeholder centred">Select two rectangles in Step 1 to plot the feature space here.</div>
+<div id="manualWidget" hidden>
+  <div class="row sliders">
+    <label>w₁ <input type="range" id="mw0" min="-20" max="20" step="0.1" value="5"><span class="slval" id="mw0v"></span></label>
+    <label>w₂ <input type="range" id="mw1" min="-20" max="20" step="0.1" value="5"><span class="slval" id="mw1v"></span></label>
+    <label>b <input type="range" id="mb" min="-20" max="20" step="0.1" value="-5"><span class="slval" id="mbv"></span></label>
+  </div>
+  <div id="manualOut" class="panelgrid"></div>
+</div>
 
 What you now have is a simple mathematical formula for automatically identifying smiling faces from two features extracted from the images, albeit a much less accurate one than you have in your own brain!
 
