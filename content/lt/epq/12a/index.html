@@ -27,18 +27,6 @@
 <script src="{{ 'js/scatter.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/scatter.js' | sha }}"></script>
 <script src="{{ 'js/feature-space.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/feature-space.js' | sha }}"></script>
 <script src="{{ 'js/manual-classifier.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/manual-classifier.js' | sha }}"></script>
-<script>
-  // Render the $...$/$$...$$ maths produced by awg's markdown filter.
-  // (Same pattern as the site-wide /render-maths.js, inlined so that this
-  // page stays self-contained. Fires after the deferred KaTeX script above.)
-  document.addEventListener("DOMContentLoaded", (event) => {
-    for (var node of document.getElementsByClassName("math")) {
-      katex.render(node.textContent, node, {
-        displayMode: node.classList.contains("block"), // otherwise assume it is "inline"
-        throwOnError: false,
-      });
-    }
-  });
-</script>
+<script src="{{ 'js/render-maths.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/render-maths.js' | sha }}"></script>
 </body>
 </html>
