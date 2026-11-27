@@ -280,11 +280,13 @@ $\bar{x}_1 = 3$, $\bar{x}_2 = 3$, $\bar{y} = 10$
 <details>
 <summary>Show answer</summary>
 
-- $A = \sum x_1^2 = 4 + 1 + 0 + 1 + 4 = \mathbf{10}$
-- $B = \sum x_1 x_2 = 2 + 2 + 0 + 0 + 4 = \mathbf{8}$
-- $C = \sum x_2^2 = 1 + 4 + 1 + 0 + 4 = \mathbf{10}$
-- $P = \sum x_1 y = 12 + 3 + 0 + 1 + 12 = \mathbf{28}$
-- $Q = \sum x_2 y = 6 + 6 + 2 + 0 + 12 = \mathbf{26}$
+$$\begin{aligned}
+A &= \sum x_1^2 = 4 + 1 + 0 + 1 + 4 = \mathbf{10} \\
+B &= \sum x_1 x_2 = 2 + 2 + 0 + 0 + 4 = \mathbf{8} \\
+C &= \sum x_2^2 = 1 + 4 + 1 + 0 + 4 = \mathbf{10} \\
+P &= \sum x_1 y = 12 + 3 + 0 + 1 + 12 = \mathbf{28} \\
+Q &= \sum x_2 y = 6 + 6 + 2 + 0 + 12 = \mathbf{26}
+\end{aligned}$$
 
 </details>
 
