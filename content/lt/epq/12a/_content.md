@@ -39,7 +39,7 @@ The training dataset is shown below with the manually-annotated facial expressio
 <div class="row" role="tablist">
   <button id="tabTrain" aria-pressed="true">Training set (115)</button>
   <button id="tabTest" aria-pressed="false"
-          title="The test set stays hidden until Step 6 — click to find out why">
+          title="The test set stays hidden until Step 5 — click to find out why">
     <span aria-hidden="true">🔒</span> Test set (114)</button>
 </div>
 <div class="scroller"><div id="montageData" class="montage"></div></div>
@@ -126,7 +126,7 @@ Move the sliders to change $w_1$, $w_2$ and $b$, and try to find the line that c
 
 What you now have is a simple mathematical formula for automatically identifying smiling faces from two features extracted from the images, albeit a much less accurate one than you have in your own brain!
 
-## Step 5 — How to find the optimal values of w₁ and w₂
+## Step 4 — How to find the optimal values of w₁ and w₂
 
 Assume that we have $n$ examples (115 in the facial expressions classification problem). Each one has two inputs, $x_1$ and $x_2$, and a true output $y$. For any choice of $b$, $w_1$ and $w_2$, the linear classification model makes a prediction:
 
@@ -365,13 +365,13 @@ The step-by-step concept outlined above works for **neural networks with million
 
 We now go back to the facial expression classifier, start with small random weights and apply the learning rule (using batch learning). This enables us to update the weights gradually and improve the classification score (the percentage of images in the training set correctly classified as ‘smiling’ or ‘neutral’) with every iteration.
 
-<p style="color:#ee0000">TODO6: Press Train and watch the error fall as the classifier is fitted. How does the final accuracy compare with your hand-tuned plane from Step 4? What happens if you change the learning rate η? (Try making it 10x smaller or larger)</p>
+<p style="color:#ee0000">TODO6: Press Train and watch the error fall as the classifier is fitted. How does the final accuracy compare with your hand-tuned line from Step 3? What happens if you change the learning rate η? (Try making it 10x smaller or larger)</p>
 
 <p style="color:#ee0000">learning rate η &nbsp;&nbsp; iterations &nbsp;&nbsp; Train<br>Select features in Step 1 first.</p>
 
 <p style="color:#ee0000">Select rectangles (or load the reference set) to see the feature space here.</p>
 
-## Step 6 — Test the classifier
+## Step 5 — Test the classifier
 
 The unseen test images are classified with the trained model. Rows of the confusion matrix are the *desired* class; the diagonal counts correct classifications. For each image, the predicted labels are shown above each image and are <span style="color:#0ca30c">✓</span> green when correct and <span style="color:#d03b3b">✗</span> red when wrong. Examine the misclassified images and try to understand why your features missed them.
 
