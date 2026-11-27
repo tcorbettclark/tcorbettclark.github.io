@@ -9,8 +9,8 @@
  *
  * cTrain / cTest are the class labels: 0 = neutral, 1 = smiling.
  *
- * Only the training spritesheet is used so far; the other image files will
- * be added as their sections of the practical are built.
+ * Only the training spritesheet and the two mean faces are in place so far;
+ * the test spritesheet will be added when the testing section is built.
  */
 const DATA = {
   nTrain: 115,

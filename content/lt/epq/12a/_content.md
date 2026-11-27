@@ -67,9 +67,12 @@ Select a set of rectangles for the features: each rectangle should identify a fa
 - **Click and drag** on either face to draw a rectangle.
 - Repeat for the second slot. You can change an existing rectangle by re-drawing with the same feature slot selected.
 
-<p style="color:#ee0000">TODO2: Two average faces should appear here.</p>
-
-<p style="color:#ee0000">1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>Load reference rectangles &nbsp;&nbsp;&nbsp; Clear all</p>
+<div class="scroller"><canvas id="selCanvas" tabindex="0" aria-label="Feature selection canvas: mean neutral and mean smiling faces"></canvas></div>
+<div class="row" id="chips"></div>
+<div class="row">
+  <button id="loadRef">Load reference rectangles</button>
+  <button id="clearAll">Clear all</button>
+</div>
 
 ## Step 2 — Feature visualisation
 
