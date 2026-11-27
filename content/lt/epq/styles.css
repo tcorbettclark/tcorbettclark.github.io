@@ -548,6 +548,7 @@ table.mat td.diag { font-weight: 600; color: var(--accent); }
 
 .stat {
   display: inline-block;
+  align-self: flex-start;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
