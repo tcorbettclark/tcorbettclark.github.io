@@ -31,13 +31,19 @@
     return Math.max(10, parseInt(document.getElementById('iters').value, 10) || 300);
   }
 
-  function weightEq(w, nf) {
-    let s = '';
-    for (let i = 0; i <= nf; i++) {
-      s += (w[i] < 0 ? ' − ' : (i ? ' + ' : '')) + Math.abs(w[i]).toFixed(2) +
-           (i < nf ? ` x<sub>${i + 1}</sub>` : '');
+  function equation(w, nf) {
+    let lhs = 'ŷ = b';
+    for (let i = 0; i < nf; i++) {
+      lhs += ` + w<sub>${i + 1}</sub>x<sub>${i + 1}</sub>`;
     }
-    return s;
+
+    let rhs = w[nf].toFixed(2);
+    for (let i = 0; i < nf; i++) {
+      rhs += (w[i] < 0 ? ' − ' : ' + ') + Math.abs(w[i]).toFixed(2) +
+             ` x<sub>${i + 1}</sub>`;
+    }
+
+    return `${lhs} = ${rhs}`;
   }
 
   function sseChart(history, xMax) {
@@ -144,7 +150,7 @@
 
     const eq = document.createElement('p');
     eq.className = 'eqline';
-    eq.innerHTML = `w<sup>T</sup>x + b &nbsp;=&nbsp; ${weightEq(m.w, m.nf)}`;
+    eq.innerHTML = equation(m.w, m.nf);
     out.appendChild(eq);
 
     const { correct, total } = trainingAccuracy(m.w);
