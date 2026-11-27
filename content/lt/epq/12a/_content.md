@@ -36,7 +36,13 @@ For this exercise, we will use face images collected from three public-domain fa
 
 The training dataset is shown below with the manually-annotated facial expressions overlaid. Do you agree with the annotations?
 
-<p style="color:#ee0000">TODO1: Reproduce Jonathan Carter’s Training Set (115) and 🔒 Test set (114) – with the ability to select all the faces in either for display</p>
+<div class="row" role="tablist">
+  <button id="tabTrain" aria-pressed="true">Training set (115)</button>
+  <button id="tabTest" aria-pressed="false"
+          title="The test set stays hidden until Step 6 — click to find out why">
+    <span aria-hidden="true">🔒</span> Test set (114)</button>
+</div>
+<div class="scroller"><div id="montageData" class="montage"></div></div>
 
 ## Step 1 — Feature selection
 
