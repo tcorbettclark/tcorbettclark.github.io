@@ -454,7 +454,7 @@ A **layer** is a set of neurons side by side. They all receive the same inputs, 
 
 ### Why the non-linearities matter
 
-Suppose we left out $g$ and just stacked the linear equations. Take one input $x$ and two layers: layer 1 computes $h = 2x + 1$, and layer 2 computes $\hat{y} = 3h - 2$. Substituting the first into the second gives $\hat{y} = 3(2x + 1) - 2 = \mathbf{6x + 1}$, which is just another straight-line equation. However many linear layers we stack, they always collapse into **a single linear equation**, so the decision boundary stays straight and the extra layers achieve nothing.
+Suppose we left out $g$ and just stacked the linear equations. Take one input $x$ and two layers: layer 1 computes $h = 2x + 1$, and layer 2 computes $\hat{y} = 3h - 2$. Substituting the first into the second gives $\hat{y} = 3(2x + 1) - 2 = \boldsymbol{6x + 1}$, which is just another straight-line equation. However many linear layers we stack, they always collapse into **a single linear equation**, so the decision boundary stays straight and the extra layers achieve nothing.
 
 The non-linearity stops this collapse. Each ReLU puts a "bend" into the function. For example, suppose the smiling faces lie in a band between two lines in feature space, with neutral faces on both sides. No single straight line can separate them. But two hidden neurons (so called because they are in a layer neither connected to the input or output) can each draw one line, and an output neuron can combine them into the rule "between line A and line B". With enough neurons, the bends can build up boundaries of almost any shape. **The non-linearities give a deep network the power to compute complicated functions.**
 
