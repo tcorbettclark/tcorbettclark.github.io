@@ -494,9 +494,9 @@ For the sake of argument, let us assume that the multi-layer perceptron receives
 
 The network starts with small random weights, just as with the LMS algorithm, and learns by repeating three steps:
 
-- **Forward pass.** Feed in an input image from the training dataset and let every layer compute its outputs in turn until the network produces $\hat{y}$.
-- **Find the error.** Compare $\hat{y}$ with the true answer $y$ (sometimes known as the “label”): $e = y - \hat{y}$.
-- **Backward pass and update.** Adjust every weight by a small amount so that the error gets smaller.
+1. **Forward pass.** Feed in an input image from the training dataset and let every layer compute its outputs in turn until the network produces $\hat{y}$.
+2. **Find the error.** Compare $\hat{y}$ with the true answer $y$ (sometimes known as the “label”): $e = y - \hat{y}$.
+3. **Backward pass and update.** Adjust every weight by a small amount so that the error gets smaller.
 
 For the **output neuron**, step 3 is almost exactly the same as for LMS algorithm. Each weight changes by $\eta \times (\text{error}) \times (\text{the input arriving on that weight})$. The sigmoid adds one small adjustment for how steep it is at that point.
 

@@ -1219,7 +1219,7 @@
         The network starts with small random weights, just as with the LMS algorithm, and learns by repeating three
         steps:
       </p>
-      <ul>
+      <ol>
         <li>
           <strong>Forward pass.</strong> Feed in an input image from the training dataset and let every layer compute
           its outputs in turn until the network produces <span class="math inline">\hat{y}</span>.
@@ -1233,7 +1233,7 @@
           <strong>Backward pass and update.</strong> Adjust every weight by a small amount so that the error gets
           smaller.
         </li>
-      </ul>
+      </ol>
       <p>
         For the <strong>output neuron</strong>, step 3 is almost exactly the same as for LMS algorithm. Each weight
         changes by <span class="math inline">\eta \times (\text{error}) \times (\text{the input arriving on that
