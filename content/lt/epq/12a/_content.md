@@ -80,9 +80,12 @@ By selecting rectangles and calculating the average pixel value in each rectangl
 
 The original greyscale image $X$ consisted of $128 \times 128 = 16{,}384$ pixels. From these 16,384 numbers we want to produce a single 1 or 0 output (Yes or No) that tells us whether the image contains a smiling face. By calculating a small number of features, we have dramatically simplified this problem. Transforming each image $X$ into $N = 2$ features is particularly helpful: we can visualise the entire training set of images on a scatter plot, where each image is a single point $(x_1, x_2)$ in a 2-D plot, coloured by whether it is smiling or neutral:
 
-<p style="color:#ee0000">TODO3: Select rectangles (or load the reference set) to see the feature space here.</p>
-
-<p style="color:#ee0000"><strong>+</strong> neutral (training) &nbsp;&nbsp; <strong>×</strong> smiling (training)</p>
+<div id="scatterEmptyP" class="placeholder centred">Select rectangles (or load the reference set) to see the feature space here.</div>
+<div class="legend" id="scatterLegend" hidden>
+  <span><span class="mark" style="color:var(--c-neutral)">+</span> neutral (training)</span>
+  <span><span class="mark" style="color:var(--c-smiling)">×</span> smiling (training)</span>
+</div>
+<div id="scatter" class="panelgrid"></div>
 
 Go back to Step 1 and watch how the separation changes as you vary the features. Which rectangles are most helpful to separate neutral and smiling expressions? Are any surprising?
 
