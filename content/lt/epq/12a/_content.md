@@ -253,11 +253,17 @@ A teacher records five students' test scores ($y$) along with hours of revision 
 
 **Compute the means** for the two inputs $x_1$ and $x_2$ and the output (test score) $y$.
 
-(Answers: $\bar{x}_1 = 3$, $\bar{x}_2 = 3$, $\bar{y} = 10$)
+<details>
+<summary>Show answer</summary>
+
+$\bar{x}_1 = 3$, $\bar{x}_2 = 3$, $\bar{y} = 10$
+
+</details>
 
 **Centre the data** (i.e. subtract each mean) and put the centred numbers back in the table.
 
-(Answer:
+<details>
+<summary>Show answer</summary>
 
 | $x_1$ | $x_2$ | $y$ |
 | --- | --- | --- |
@@ -267,21 +273,27 @@ A teacher records five students' test scores ($y$) along with hours of revision 
 | $1$ | $0$ | $1$ |
 | $2$ | $2$ | $6$ |
 
+</details>
+
 **Now compute the totals** $A$, $B$, $C$, $P$ and $Q$.
 
-(Answer:
+<details>
+<summary>Show answer</summary>
 
 - $A = \sum x_1^2 = 4 + 1 + 0 + 1 + 4 = \mathbf{10}$
 - $B = \sum x_1 x_2 = 2 + 2 + 0 + 0 + 4 = \mathbf{8}$
 - $C = \sum x_2^2 = 1 + 4 + 1 + 0 + 4 = \mathbf{10}$
 - $P = \sum x_1 y = 12 + 3 + 0 + 1 + 12 = \mathbf{28}$
-- $Q = \sum x_2 y = 6 + 6 + 2 + 0 + 12 = \mathbf{26}$)
+- $Q = \sum x_2 y = 6 + 6 + 2 + 0 + 12 = \mathbf{26}$
+
+</details>
 
 **Solve the two simultaneous equations:**
 
 $$\begin{aligned} Aw_1 + Bw_2 &= P \\ Bw_1 + Cw_2 &= Q \end{aligned}$$
 
-(Answer:
+<details>
+<summary>Show answer</summary>
 
 $$\begin{aligned} 10w_1 + 8w_2 &= 28 \\ 8w_1 + 10w_2 &= 26 \end{aligned}$$
 
@@ -291,7 +303,9 @@ Adding them gives $18w_1 + 18w_2 = 54$, so $w_1 + w_2 = 3$.
 
 So $w_1 = 2$ and $w_2 = 1$.
 
-**Bias:** $b = \bar{y} - w_1 \bar{x}_1 - w_2 \bar{x}_2 = 10 - 2 \times 3 - 1 \times 3 = 1$)
+**Bias:** $b = \bar{y} - w_1 \bar{x}_1 - w_2 \bar{x}_2 = 10 - 2 \times 3 - 1 \times 3 = 1$
+
+</details>
 
 **Final model equation:** $\hat{y} = 1 + 2x_1 + x_2$
 
