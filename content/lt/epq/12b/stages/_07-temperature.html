@@ -1,0 +1,39 @@
+<div class="widget stage-widget" id="stage-7">
+  <fieldset>
+    <legend>Temperature</legend>
+    <div class="row">
+      <input id="s7-temperature" type="range" min="0" max="1.5" step="0.05" value="0.7">
+      <span id="s7-value">0.70</span>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Starting text</legend>
+    <div class="window"><span class="inside" id="s7-prompt">Once upon a time</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Text</legend>
+    <div class="row">
+      <button id="s7-sample" type="button">Sample next</button>
+      <button id="s7-undo" class="secondary" type="button">Undo</button>
+      <button id="s7-reset" class="secondary" type="button">Reset</button>
+      <span id="s7-status" class="status"></span>
+    </div>
+    <output id="s7-output"></output>
+  </fieldset>
+  <fieldset>
+    <legend>What the model sees</legend>
+    <div id="s7-window" class="window"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Next-token weighting</legend>
+    <div class="viewbar">
+      <span class="viewlabel">View as</span>
+      <span class="toggle">
+        <button id="s7-treemap" type="button" aria-pressed="true">treemap</button>
+        <button id="s7-bars" type="button" aria-pressed="false">bars</button>
+      </span>
+    </div>
+    <div id="s7-view"></div>
+    <p id="s7-readout" class="readout"></p>
+  </fieldset>
+</div>

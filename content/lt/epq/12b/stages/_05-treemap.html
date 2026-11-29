@@ -1,0 +1,31 @@
+<div class="widget stage-widget" id="stage-5">
+  <fieldset>
+    <legend>Starting text</legend>
+    <textarea id="s5-prompt">Once upon a time</textarea>
+  </fieldset>
+  <fieldset>
+    <legend>Text</legend>
+    <div class="row">
+      <button id="s5-sample" type="button">Sample next</button>
+      <button id="s5-undo" class="secondary" type="button">Undo</button>
+      <button id="s5-reset" class="secondary" type="button">Reset</button>
+      <span id="s5-status" class="status"></span>
+    </div>
+    <output id="s5-output"></output>
+  </fieldset>
+  <fieldset>
+    <legend>What the model sees</legend>
+    <div id="s5-window" class="window"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Next-token weighting</legend>
+    <div class="viewbar">
+      <span class="viewlabel">View as</span>
+      <span class="toggle">
+        <button id="s5-treemap" type="button" aria-pressed="true">treemap</button>
+        <button id="s5-bars" type="button" aria-pressed="false">bars</button>
+      </span>
+    </div>
+    <div id="s5-view"></div>
+  </fieldset>
+</div>

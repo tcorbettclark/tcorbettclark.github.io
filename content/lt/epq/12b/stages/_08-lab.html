@@ -1,0 +1,56 @@
+<div class="widget stage-widget" id="stage-8">
+  <fieldset>
+    <legend>Tokenizer</legend>
+    <div class="row">
+      <label><input type="radio" name="s8-model" value="char" checked> character</label>
+      <label><input type="radio" name="s8-model" value="word"> word</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Training loss</legend>
+    <div id="s8-chart"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Temperature</legend>
+    <div class="row">
+      <input id="s8-temperature" type="range" min="0" max="1.5" step="0.05" value="0.7">
+      <span id="s8-value">0.70</span>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Starting text</legend>
+    <textarea id="s8-prompt">Once upon a ti</textarea>
+  </fieldset>
+  <fieldset>
+    <legend>Text</legend>
+    <div class="row">
+      <button id="s8-sample" type="button">Sample next</button>
+      <button id="s8-undo" class="secondary" type="button">Undo</button>
+      <button id="s8-reset" class="secondary" type="button">Reset</button>
+      <span id="s8-status" class="status"></span>
+    </div>
+    <output id="s8-output"></output>
+  </fieldset>
+  <fieldset>
+    <legend>What the model sees</legend>
+    <div id="s8-window" class="window"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Next-token weighting</legend>
+    <div class="viewbar">
+      <span class="viewlabel">View as</span>
+      <span class="toggle">
+        <button id="s8-treemap" type="button" aria-pressed="true">treemap</button>
+        <button id="s8-bars" type="button" aria-pressed="false">bars</button>
+      </span>
+    </div>
+    <div id="s8-view"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Whole sentences</legend>
+    <div class="row">
+      <button id="s8-new" type="button">New sentence</button>
+    </div>
+    <ul id="s8-sentences" class="sentences"></ul>
+  </fieldset>
+</div>

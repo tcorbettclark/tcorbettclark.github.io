@@ -139,7 +139,118 @@ With limited text to work with, BabyGPT does not benefit much from further train
 
 Larger language models use more data and computing power to mimic language more convincingly.
 
-<p style="color:#ee0000">TODO1: Interactive exercise on training a next-letter prediction neural network, modelled on BabyGPT (JC to create).</p>
+## Try it: a tiny next-token model
+
+The model below is not BabyGPT. It is a much smaller LSTM — not a transformer — trained
+on 500 TinyStories. The mechanism is the same one described above: at each step the
+model produces a distribution over the next token, and the text comes from drawing from
+that distribution.
+
+### 1. A model does not write text
+
+At each step the model produces one number per token: how likely that token is next.
+Text comes from drawing one token from that weighting, adding it to the input, and
+doing it again. These weights are random, so the text is gibberish — that is the point.
+Only the machinery is showing.
+
+> **Try this.** Press Sample next a few times. Then press Undo: what exactly did it
+> remove?
+
+{% include "stages/_01-sampling.html" %}
+
+With random weights every character is about equally likely: 75 choices, so a flat
+picture and a perplexity of 75. Nothing has been learned yet.
+
+### 2. Training changes the weighting
+
+Same widget, same buttons. The only difference from the section above is that these
+weights were trained on TinyStories for 60 epochs.
+
+> **Try this.** Compare the bars with section 1. How many characters now carry almost
+> all of the probability?
+
+{% include "stages/_02-trained.html" %}
+
+The same sample button now draws from a distribution that is mostly concentrated on a
+handful of characters.
+
+### 3. It only sees the last 24 characters
+
+The model takes a fixed window of characters. Text that has slid out of the window is
+not remembered, summarised, or hidden — it is simply not there.
+
+> **Try this.** Keep pressing Sample next. Watch the struck-through text at the left
+> grow. Does the weighting react to anything in it?
+
+{% include "stages/_03-window.html" %}
+
+Highlighted text is inside the 24-character window; struck-through text has fallen out
+of it.
+
+### 4. A token is a word
+
+The same machine at a coarser granularity: one step is now a whole word. The choices are
+3,729 instead of 75, and the window is 12 words instead of 24 characters.
+
+> **Try this.** Press Sample next a few times. How many words does one press now add,
+> compared with section 3?
+
+{% include "stages/_04-words.html" %}
+
+The bars show the twelve most likely words.
+
+### 5. The same numbers, drawn by area
+
+A treemap draws the same probabilities as the bars, but as area, so every candidate fits
+in one picture: the tiles are the words big enough to label, and the rest are gathered
+into one grey tile that counts them.
+
+> **Try this.** Before you switch: which covers more of the board, the single most likely
+> word or everything else together? Then switch to bars and add the rest up.
+
+{% include "stages/_05-treemap.html" %}
+
+### 6. The last checkpoint is not the best
+
+Two losses are recorded each epoch: how well the model fits the text it trained on, and
+how well it does on text it never saw. Only the second tells you whether it is getting
+better. The chart is now the control.
+
+> **Try this.** Click the last checkpoint, then the one with the lowest validation loss.
+> Which writes better text, and what does the curve say about the difference?
+
+{% include "stages/_06-checkpoints.html" %}
+
+### 7. Temperature changes the dice, not the model
+
+Low temperature sharpens the weighting toward the favourite; high temperature flattens
+it toward everything being equally likely. The weights never move. Frozen molecules at
+one end of the slider, a hot gas at the other.
+
+> **Try this.** Predict which setting repeats itself. Then press Sample next at each end
+> of the slider.
+
+{% include "stages/_07-temperature.html" %}
+
+The prompt and checkpoint are fixed; only the temperature changes.
+
+### 8. The lab
+
+Everything at once, both tokenizations. Click a tile or a bar to force that token instead
+of sampling it — the model has no plan to protect, so the rest of the sentence simply
+continues from wherever you put it.
+
+> **Try this.** Press “New sentence” five times without changing anything. Why are the
+> five sentences different?
+
+{% include "stages/_08-lab.html" %}
+
+Each press starts again from the opening, so only the draws differ.
+
+The model is a tiny LSTM trained on a fixed 500-story subset of
+[TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) (Eldan & Li, 2023),
+released under CDLA-Sharing-1.0. The character model has 128 units; the word model has
+48. Both were trained for 60 epochs, with checkpoints at 0, 15, 30, 45 and 60.
 
 With self-supervised learning and next-word prediction as well as the whole of the internet used for (pre-)training, an LLM learns to capture all the statistics of the English language, including its grammar and syntax. It cannot be said to understand the English language; it is **as if** it has learnt the rules of the English language, grammar and dialogue, based on what it has seen in its massive training dataset.
 
