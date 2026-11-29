@@ -1,0 +1,159 @@
+/* Styling for the stage widgets in the 12b next-token exercise.
+ *
+ * Scoped to .stage-widget so the page keeps the shared EPQ typography and
+ * controls, while the widget's fieldsets, outputs, bars, treemap and window
+ * get the layout they need.
+ */
+
+.stage-widget fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.25rem 0.75rem 0.75rem;
+  margin: 0 0 0.75rem;
+  min-width: 0;
+}
+.stage-widget legend {
+  padding: 0 0.4rem;
+  margin-left: 0.15rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.stage-widget fieldset > .row { margin-bottom: 0; }
+.stage-widget fieldset > .row + * { margin-top: 0.65rem; }
+
+/* The action button is filled; the secondary buttons stay as outlines. */
+.stage-widget .row > button:not(.secondary) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.stage-widget .row > button:not(.secondary):hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.stage-widget textarea {
+  width: 100%;
+  min-height: 3.6rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+.stage-widget textarea:focus { border-color: var(--accent); }
+
+.stage-widget output {
+  display: block;
+  white-space: pre-wrap;
+  min-height: 3.2em;
+  padding: 0.65rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}
+
+.stage-widget .readout,
+.stage-widget .caption,
+.stage-widget .status {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+}
+.stage-widget .bars { display: grid; gap: 0.25rem; }
+.stage-widget .bar {
+  display: grid;
+  grid-template-columns: 9em 1fr 3.4em;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.stage-widget .bar:hover .track { outline: 2px solid var(--accent-pale); }
+.stage-widget .bar .track {
+  display: block;
+  height: 0.9rem;
+  background: var(--surface-2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.stage-widget .bar .fill { display: block; height: 100%; background: var(--accent); }
+.stage-widget .bar .label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stage-widget .bar .pct { text-align: right; color: var(--muted); }
+
+.stage-widget svg.treemap {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.stage-widget .band:focus { outline: none; }
+
+.stage-widget .window {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.stage-widget .window .outside {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.stage-widget .window .inside {
+  background: var(--accent-pale);
+  border-radius: 3px;
+  padding: 0 0.15rem;
+}
+.stage-widget .window .nothing { color: var(--muted); }
+
+.stage-widget .viewbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.4rem 0 0.65rem;
+}
+.stage-widget .viewlabel { font-size: 0.9rem; color: var(--muted); }
+.stage-widget .toggle {
+  display: inline-flex;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.stage-widget .toggle button {
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--accent);
+  padding: 0.35em 0.9em;
+}
+.stage-widget .toggle button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.stage-widget .sentences {
+  list-style: none;
+  padding: 0;
+  margin: 0.65rem 0 0;
+}
+.stage-widget .sentences li {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.4rem 0.5rem;
+  border-top: 1px solid var(--border-soft);
+  color: var(--ink-2);
+}

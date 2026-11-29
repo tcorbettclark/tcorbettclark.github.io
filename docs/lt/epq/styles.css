@@ -1,10 +1,9 @@
-/* Styling shared by the EPQ practical pages (Classifying Facial Expressions,
- * Generative AI, Experimenting with LLMs).
+/* Styling shared by the EPQ practical pages and unit pages.
  *
  * Visual language inspired by adacomputerscience.org: Poppins typography on a
  * light grey page, a white content sheet, deep magenta (#870d5a) for actions,
- * pill-shaped buttons with a heavy border, pale-yellow callouts, mint/teal
- * focus rings, and thin grey card borders.
+ * pill-shaped buttons with a heavy border, mint/teal focus rings, and thin
+ * grey card borders.
  *
  * The fonts are pulled from jsDelivr (the same CDN the page already uses for
  * KaTeX), so they remain within the CDN allowed by the site's CSP.
@@ -29,8 +28,6 @@
   --accent-dark: #6c0a48;
   --accent-pale: #ffd2f0;
   --teal: #00a8a6;
-  --callout: #fff596;
-  --callout-ink: #000000;
   --on-accent: #ffffff;
 
   --c-neutral: #0b63a8;
@@ -41,6 +38,7 @@
 
   --font: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --radius: 4px;
   /* One content width for prose, figures, maths and expanders. It is exactly
    * as wide as the 11-tile face montage, so nothing overhangs. */
@@ -66,8 +64,6 @@
     --accent-dark: #ff9fe0;
     --accent-pale: #43102f;
     --teal: #05ffe7;
-    --callout: #45400f;
-    --callout-ink: #fff596;
     --on-accent: #161616;
 
     --c-neutral: #6fb0e6;
@@ -92,8 +88,6 @@
   --accent-dark: #ff9fe0;
   --accent-pale: #43102f;
   --teal: #05ffe7;
-  --callout: #45400f;
-  --callout-ink: #fff596;
   --on-accent: #161616;
 
   --c-neutral: #6fb0e6;
@@ -254,7 +248,7 @@ h1, h2, h3, h4 {
   color: var(--ink);
   letter-spacing: -0.01em;
 }
-h1, h2, h3, h4, p, li, footer, details, .placeholder, .widget, .stale, table.mat,
+h1, h2, h3, h4, p, li, footer, details, .placeholder, .widget, table.mat,
 .eqline, blockquote, pre {
   max-width: var(--measure);
 }
@@ -299,7 +293,6 @@ a:hover { color: var(--accent); }
 .muted { color: var(--muted); }
 .small { font-size: 0.85rem; }
 
-math { font-size: 1.06em; }
 /* Display equations: left-aligned with a fixed indent (LaTeX "fleqn" style),
  * ending on the same right edge as the prose. */
 .katex-display {
@@ -314,7 +307,7 @@ code, kbd {
   border-radius: var(--radius);
   padding: 0.05em 0.35em;
   font-size: 0.85em;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
 /* Terminal transcripts and ASCII diagrams from the markdown. */
@@ -326,7 +319,7 @@ pre {
   overflow-x: auto;
   font-size: 0.85rem;
   line-height: 1.45;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 pre code {
   background: none;
@@ -361,12 +354,14 @@ button:hover {
   background: var(--accent);
   color: var(--on-accent);
 }
-button.primary {
+button.primary,
+button[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
 }
-button.primary:hover {
+button.primary:hover,
+button[aria-pressed="true"]:hover {
   background: var(--accent-dark);
   border-color: var(--accent-dark);
 }
@@ -375,15 +370,6 @@ button:disabled {
   background: var(--surface);
   border-color: var(--border);
   cursor: not-allowed;
-}
-button[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-button[aria-pressed="true"]:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
 }
 
 input[type=number] {
@@ -416,13 +402,6 @@ label {
   align-items: center;
   margin: 1rem 0;
 }
-.cols {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: flex-start;
-}
-.cols .col { flex: 1 1 420px; min-width: 320px; }
 .scroller { overflow-x: auto; padding-bottom: 0.5rem; }
 
 .placeholder,
@@ -455,16 +434,6 @@ label {
   margin: 1.5rem 0;
   text-align: center;
   font-style: italic;
-}
-
-/* Pale-yellow callout, as used for notices on the Ada site. */
-.stale {
-  background: var(--callout);
-  color: var(--callout-ink);
-  border-left: 4px solid var(--accent);
-  padding: 0.85rem 1.15rem;
-  font-size: 0.9rem;
-  border-radius: 0 var(--radius) var(--radius) 0;
 }
 
 /* The "what this project needs" block at the top of an outline: machine,
@@ -549,14 +518,6 @@ canvas[id^="selCanvas"] {
 .chip .clear { margin-left: 0.1em; opacity: 0.6; }
 .chip .clear:hover { opacity: 1; }
 .chip.empty .sw { opacity: 0.3; }
-.chip.locked {
-  opacity: 1;
-  color: var(--muted);
-  border-color: var(--border);
-  background: var(--surface-2);
-  cursor: not-allowed;
-}
-
 .eqline {
   font-variant-numeric: tabular-nums;
   font-size: 0.95rem;
@@ -576,26 +537,6 @@ canvas[id^="selCanvas"] {
   text-align: right;
   font-weight: 600;
   color: var(--ink);
-}
-
-/* ---------- try-your-own-photo ---------- */
-#uploadCanvas, #warpCanvas {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  display: block;
-}
-#uploadCanvas { cursor: crosshair; touch-action: none; }
-
-/* ---------- 3-D feature view ---------- */
-#scatter3d, #scatter3d2 {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  cursor: grab;
-  touch-action: none;
-  display: block;
-  margin-top: 0.3rem;
 }
 
 /* ---------- charts ---------- */
@@ -625,22 +566,12 @@ svg .boundary { stroke: var(--boundary); stroke-width: 1.6; }
 .legend .mark { font-weight: 700; }
 
 /* ---------- tables & statistics ---------- */
-table.mat {
-  border-collapse: collapse;
-  margin: 0.75rem 0;
-}
+table.mat { margin: 0.75rem 0; }
 table.mat th, table.mat td {
-  border: 1px solid var(--border);
   padding: 0.45em 1em;
   text-align: right;
 }
-table.mat th {
-  background: var(--surface-2);
-  font-weight: 600;
-  text-align: center;
-  color: var(--ink-2);
-  font-size: 0.85rem;
-}
+table.mat th { text-align: center; color: var(--ink-2); font-size: 0.85rem; }
 table.mat td.diag { font-weight: 600; color: var(--accent); }
 
 .stat {
@@ -709,7 +640,7 @@ details img {
  * the comment was anchored. Where there is room (a wide window) the note is
  * floated out into the right margin beside the sentence it refers to, in the
  * manner of a Tufte sidenote; in a narrow window it falls back to an inline
- * callout so that nothing is hidden. Tracked changes arrive as <ins>/<del>.
+ * callout so that nothing is hidden.
  */
 .sidenote {
   display: block;
@@ -743,10 +674,6 @@ details img {
     font-size: 0.8rem;
   }
 }
-
-ins { text-decoration: none; background: #e4f5e8; }
-del { background: #fbe6e8; color: var(--muted); }
-ins, del { border-radius: 2px; padding: 0 0.1em; }
 
 /* Nothing may push the sheet sideways: an image never exceeds its container.
  * This is the only rule that reaches an <img> inside a table cell. */
