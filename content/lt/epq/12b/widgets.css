@@ -37,7 +37,6 @@
 .stage-widget textarea {
   width: 100%;
   min-height: 3.6rem;
-  box-sizing: border-box;
   font: inherit;
   color: var(--ink);
   background: var(--surface);
@@ -55,7 +54,7 @@
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 6px;
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--font-mono);
   line-height: 1.5;
 }
 
@@ -66,12 +65,6 @@
   color: var(--muted);
   margin: 0.5rem 0 0;
 }
-.stage-widget .note {
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin: 0.65rem 0 0;
-}
-
 .stage-widget .bars { display: grid; gap: 0.25rem; }
 .stage-widget .bar {
   display: grid;
@@ -107,7 +100,7 @@
 .stage-widget .band:focus { outline: none; }
 
 .stage-widget .window {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.6;
   padding: 0.5rem 0.65rem;
@@ -158,7 +151,7 @@
   margin: 0.65rem 0 0;
 }
 .stage-widget .sentences li {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   padding: 0.4rem 0.5rem;
   border-top: 1px solid var(--border-soft);
