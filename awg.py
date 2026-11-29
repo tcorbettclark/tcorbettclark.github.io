@@ -277,12 +277,7 @@ class Builder:
             env.globals.update(data)
 
     def _add_markdown_filter(self, env):
-        @jinja2.pass_context
-        def convert_markdown(context, value):
-            # Always relative to template file.
-            markdown_filename = (
-                self.working_dir / pathlib.Path(context.name).parent / value
-            )
+        def render_markdown(source):
             md = markdown_it.MarkdownIt(
                 "commonmark",
                 {"typographer": True},
@@ -299,11 +294,32 @@ class Builder:
             md.use(markdown_attrs_block_plugin)
             md.use(markdown_deflist_plugin)
             md.enable(["replacements", "smartquotes", "table"])
+            return md.render(source)
+
+        @jinja2.pass_context
+        def convert_markdown(context, value):
+            # Always relative to template file.
+            markdown_filename = (
+                self.working_dir / pathlib.Path(context.name).parent / value
+            )
             self._log("Converted markdown from: {}", markdown_filename)
             with markdown_filename.open() as f:
-                return md.render(f.read())
+                return render_markdown(f.read())
+
+        @jinja2.pass_context
+        def convert_markdown_with_jinja(context, value):
+            # Render the Markdown as a Jinja template first, so includes resolve
+            # relative to the Markdown file, then convert the result to HTML.
+            markdown_filename = (
+                self.working_dir / pathlib.Path(context.name).parent / value
+            )
+            template_name = (pathlib.Path(context.name).parent / value).as_posix()
+            self._log("Converted markdown with Jinja from: {}", markdown_filename)
+            template = context.environment.get_template(template_name)
+            return render_markdown(template.render(context.get_all()))
 
         env.filters["markdown"] = convert_markdown
+        env.filters["markdown_with_jinja"] = convert_markdown_with_jinja
 
     def _add_sha_filter(self, env):
         algorithms = {
