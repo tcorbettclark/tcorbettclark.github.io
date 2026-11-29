@@ -1,4 +1,4 @@
-/* Dynamic floating table of contents for the 12a unit.
+/* Dynamic floating table of contents for the EPQ pages.
  *
  * Builds a contents list from the h2/h3 headings that already have ids, then
  * highlights the section currently at the top of the viewport. Headings inside
