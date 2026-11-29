@@ -51,6 +51,7 @@
       onSelect: (next) => {
         index = next;
         renderChart();
+        widget.render();
       },
       caption: "Click a checkpoint to run it. The curves are every training epoch.",
     });
@@ -94,35 +95,35 @@
     });
   }
 
-  el("s8-new").onclick = () => {
-    addSentence(drawSentence());
-  };
-
-  el("s8-bars").onclick = () => {
-    viewMode = "bars";
-    el("s8-bars").setAttribute("aria-pressed", "true");
-    el("s8-treemap").setAttribute("aria-pressed", "false");
-    widget.render();
-  };
-  el("s8-treemap").onclick = () => {
-    viewMode = "treemap";
-    el("s8-bars").setAttribute("aria-pressed", "false");
-    el("s8-treemap").setAttribute("aria-pressed", "true");
-    widget.render();
-  };
-  slider.addEventListener("input", () => widget.render());
-
-  document.querySelectorAll("input[name='s8-model']").forEach((radio) => {
-    radio.addEventListener("change", (event) => {
-      el("s8-temperature").value = "0.7";
-      build(event.target.value);
-    });
-  });
-
   Promise.all([Models.loadModel("char"), Models.loadModel("word")])
     .then(([char, word]) => {
       models = { char, word };
       build("char");
+
+      el("s8-new").onclick = () => {
+        addSentence(drawSentence());
+      };
+
+      el("s8-bars").onclick = () => {
+        viewMode = "bars";
+        el("s8-bars").setAttribute("aria-pressed", "true");
+        el("s8-treemap").setAttribute("aria-pressed", "false");
+        widget.render();
+      };
+      el("s8-treemap").onclick = () => {
+        viewMode = "treemap";
+        el("s8-bars").setAttribute("aria-pressed", "false");
+        el("s8-treemap").setAttribute("aria-pressed", "true");
+        widget.render();
+      };
+      slider.addEventListener("input", () => widget.render());
+
+      document.querySelectorAll("input[name='s8-model']").forEach((radio) => {
+        radio.addEventListener("change", (event) => {
+          el("s8-temperature").value = "0.7";
+          build(event.target.value);
+        });
+      });
     })
     .catch((error) => Models.showLoadError(statusEl, error));
 })();

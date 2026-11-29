@@ -1,7 +1,7 @@
-/* The browser LSTM's core: the library, the data, and nothing else.
+/* Loads the browser LSTM models and keeps each one for the life of the page.
  *
- * Every page loads this once. A model is fetched on first use and kept for the life of the
- * page, so no file is fetched twice however many widgets ask for it.
+ * A model is fetched on first use, so the character and word models are each downloaded
+ * once however many widgets ask for them.
  */
 "use strict";
 

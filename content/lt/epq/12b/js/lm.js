@@ -168,33 +168,6 @@
     return logits;
   }
 
-  function sample(logits, temperature, random) {
-    if (temperature <= 0) {
-      let best = 0;
-      for (let i = 1; i < logits.length; i++) {
-        if (logits[i] > logits[best]) best = i;
-      }
-      return best;
-    }
-
-    let max = -Infinity;
-    for (const value of logits) if (value > max) max = value;
-    const weights = new Float32Array(logits.length);
-    let total = 0;
-    for (let i = 0; i < logits.length; i++) {
-      const weight = Math.exp((logits[i] - max) / temperature);
-      weights[i] = weight;
-      total += weight;
-    }
-    let target = random() * total;
-    for (let i = 0; i < weights.length; i++) {
-      target -= weights[i];
-      if (target <= 0) return i;
-    }
-    return weights.length - 1;
-  }
-
-
   function probabilities(logits, temperature) {
     if (temperature <= 0) {
       const result = new Float32Array(logits.length);
@@ -218,6 +191,16 @@
     return result;
   }
 
+  function sample(logits, temperature, random) {
+    const probs = probabilities(logits, temperature);
+    let target = random();
+    for (let i = 0; i < probs.length; i++) {
+      target -= probs[i];
+      if (target <= 0) return i;
+    }
+    return probs.length - 1;
+  }
+
   function nextDistributionFromIds(model, checkpointIndex, ids, options) {
     const settings = { temperature: 0.7, topK: 10, ...options };
     const snapshot = model.checkpoints[checkpointIndex];
@@ -233,28 +216,6 @@
       .filter((item) => item.id !== BOS_ID)
       .sort((a, b) => b.p - a.p)
       .slice(0, settings.topK);
-  }
-
-  function nextDistribution(model, checkpointIndex, prompt, options) {
-    return nextDistributionFromIds(
-      model,
-      checkpointIndex,
-      encodePrompt(model, prompt),
-      options
-    );
-  }
-
-  function sampleNextId(model, checkpointIndex, ids, options) {
-    const settings = { temperature: 0.7, random: Math.random, ...options };
-    const snapshot = model.checkpoints[checkpointIndex];
-    if (!snapshot) throw new Error(`no checkpoint ${checkpointIndex}`);
-    const context = contextFor(ids, model.architecture.context_width);
-    const logits = forward(snapshot.weights, context, model.architecture);
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const id = sample(logits, settings.temperature, settings.random);
-      if (id !== BOS_ID) return id;
-    }
-    return EOS_ID;
   }
 
   function mulberry32(seed) {
@@ -292,16 +253,11 @@
 
   return {
     BOS_ID,
-    UNK_ID,
     EOS_ID,
     createModel,
     generate,
-    nextDistribution,
     nextDistributionFromIds,
-    sampleNextId,
     mulberry32,
-    splitSentences,
-    segment,
     decodeIds,
     encodePrompt,
   };

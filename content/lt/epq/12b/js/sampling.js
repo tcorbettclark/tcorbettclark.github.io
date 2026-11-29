@@ -135,7 +135,6 @@ window.Sampling = (function () {
 
     function undo() {
       if (ids.length > promptIds.length) ids.pop();
-      else if (ended) ids.pop();
       ended = false;
       last = null;
       render();
