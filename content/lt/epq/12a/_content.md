@@ -1,4 +1,4 @@
-# Image analysis and deep learning
+# 12a - Image analysis and deep learning
 
 ## Recap from Unit 8
 

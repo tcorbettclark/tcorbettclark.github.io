@@ -1,4 +1,4 @@
-# Data Science & AI – Unit on Generative AI
+# 12b - Generative AI
 
 ## Introduction
 

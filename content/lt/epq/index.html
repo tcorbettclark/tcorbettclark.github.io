@@ -13,22 +13,43 @@
 <h1>Source content for AI part of EPQ</h1>
 
 <section>
-<h2><a href="{{ 'generative-ai' | rel_to_abs_path }}/">Generative AI</a></h2>
-<p>How large language models work: self-attention, next-word prediction, fine-tuning, and why they hallucinate.</p>
+<h2><a href="{{ '12a' | rel_to_abs_path }}/">12a - Image analysis and deep learning</a></h2>
+<p>From pixels and hand-built features to a trained classifier, then neurons, convolution and back-propagation.</p>
 <ul>
-  <li><a href="{{ 'generative-ai' | rel_to_abs_path }}/#introduction">Introduction</a></li>
-  <li><a href="{{ 'generative-ai' | rel_to_abs_path }}/#the-transformer-and-the-self-attention-mechanism">The transformer and the self-attention mechanism</a></li>
-  <li><a href="{{ 'generative-ai' | rel_to_abs_path }}/#llms-learn-the-structure-and-statistics-of-the-english-language">LLMs learn the structure and statistics of the English language</a></li>
-  <li><a href="{{ 'generative-ai' | rel_to_abs_path }}/#supervised-fine-tuning">Supervised fine-tuning</a></li>
-  <li><a href="{{ 'generative-ai' | rel_to_abs_path }}/#reinforcement-learning-from-human-feedback">Reinforcement learning from human feedback</a></li>
-  <li><a href="{{ 'generative-ai' | rel_to_abs_path }}/#from-next-token-prediction-to-human-like-cognitive-capabilities">From next-token prediction to human-like cognitive capabilities</a></li>
-  <li><a href="{{ 'generative-ai' | rel_to_abs_path }}/#why-do-hallucinations-occur">Why do hallucinations occur?</a></li>
-  <li><a href="{{ 'generative-ai' | rel_to_abs_path }}/#the-differences-between-human-beings-and-generative-ai">The differences between human beings and generative AI</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#recap-from-unit-8">Recap from Unit 8</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#classifying-facial-expressions-using-machine-learning">Classifying Facial Expressions using machine learning</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#data">Data</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#step-1-feature-selection">Step 1 — Feature selection</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#step-2-feature-visualisation">Step 2 — Feature visualisation</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#step-3-fit-a-classifier-by-hand">Step 3 — Fit a classifier by hand</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#step-4-how-to-find-the-optimal-values-of-w₁-and-w₂">Step 4 — How to find the optimal values of w₁ and w₂</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#extending-to-more-than-2-features">Extending to more than 2 features</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#finding-the-weights-step-by-step-the-lms-algorithm">Finding the weights step by step: the LMS algorithm</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#step-by-step-training-of-the-facial-expression-classifier">Step-by-step training of the facial expression classifier</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#step-5-test-the-classifier">Step 5 — Test the classifier</a></li>
+  <li><a href="{{ '12a' | rel_to_abs_path }}/#from-feature-engineering-to-deep-learning">From feature engineering to deep learning</a></li>
 </ul>
 </section>
 
 <section>
-<h2><a href="{{ 'experimenting-with-llms' | rel_to_abs_path }}/">Experimenting with LLMs</a></h2>
+<h2><a href="{{ '12b' | rel_to_abs_path }}/">12b - Generative AI</a></h2>
+<p>How large language models work: self-attention, next-word prediction, fine-tuning, and why they hallucinate.</p>
+<ul>
+  <li><a href="{{ '12b' | rel_to_abs_path }}/#introduction">Introduction</a></li>
+  <li><a href="{{ '12b' | rel_to_abs_path }}/#the-transformer-and-the-self-attention-mechanism">The transformer and the self-attention mechanism</a></li>
+  <li><a href="{{ '12b' | rel_to_abs_path }}/#llms-learn-the-structure-and-statistics-of-the-english-language">LLMs learn the structure and statistics of the English language</a></li>
+  <li><a href="{{ '12b' | rel_to_abs_path }}/#try-it-a-tiny-next-token-model">Try it: a tiny next-token model</a></li>
+  <li><a href="{{ '12b' | rel_to_abs_path }}/#supervised-fine-tuning">Supervised fine-tuning</a></li>
+  <li><a href="{{ '12b' | rel_to_abs_path }}/#reinforcement-learning-from-human-feedback">Reinforcement learning from human feedback</a></li>
+  <li><a href="{{ '12b' | rel_to_abs_path }}/#data-centres">Data centres</a></li>
+  <li><a href="{{ '12b' | rel_to_abs_path }}/#from-next-token-prediction-to-human-like-cognitive-capabilities">From next-token prediction to human-like cognitive capabilities</a></li>
+  <li><a href="{{ '12b' | rel_to_abs_path }}/#why-do-hallucinations-occur">Why do hallucinations occur?</a></li>
+  <li><a href="{{ '12b' | rel_to_abs_path }}/#the-differences-between-human-beings-and-generative-ai">The differences between human beings and generative AI</a></li>
+</ul>
+</section>
+
+<section>
+<h2><a href="{{ 'experimenting-with-llms' | rel_to_abs_path }}/">SPARE - Experimenting with LLMs</a></h2>
 <p>Running and fine-tuning a small language model on a Mac Mini.</p>
 <ul>
   <li><a href="{{ 'experimenting-with-llms' | rel_to_abs_path }}/#introduction">Introduction</a></li>
@@ -42,23 +63,8 @@
 </section>
 
 <section>
-<h2><a href="{{ 'classifying-facial-expressions' | rel_to_abs_path }}/">Classifying Facial Expressions</a></h2>
-<p>Teaching a computer to recognise a smile, from pixels to a trained classifier.</p>
-<ul>
-  <li><a href="{{ 'classifying-facial-expressions' | rel_to_abs_path }}/#data">Data</a></li>
-  <li><a href="{{ 'classifying-facial-expressions' | rel_to_abs_path }}/#step-1-feature-selection">Step 1 — Feature selection</a></li>
-  <li><a href="{{ 'classifying-facial-expressions' | rel_to_abs_path }}/#step-2-feature-visualisation">Step 2 — Feature visualisation</a></li>
-  <li><a href="{{ 'classifying-facial-expressions' | rel_to_abs_path }}/#step-3-fit-a-classifier-by-hand">Step 3 — Fit a classifier by hand</a></li>
-  <li><a href="{{ 'classifying-facial-expressions' | rel_to_abs_path }}/#step-4-add-a-third-feature">Step 4 — Add a third feature</a></li>
-  <li><a href="{{ 'classifying-facial-expressions' | rel_to_abs_path }}/#step-5-train-the-classifier-with-gradient-descent">Step 5 — Train the classifier with gradient descent</a></li>
-  <li><a href="{{ 'classifying-facial-expressions' | rel_to_abs_path }}/#step-6-test-the-classifier">Step 6 — Test the classifier</a></li>
-  <li><a href="{{ 'classifying-facial-expressions' | rel_to_abs_path }}/#step-7-use-more-features">Step 7 — Use more features</a></li>
-</ul>
-</section>
-
-<section>
 <h2><a href="{{ 'projects' | rel_to_abs_path }}/">Example Projects</a></h2>
-<p>Example projects, each with a possible research question, data source, concepts and an approach.</p>
+<p>Example projects, each with a possible research question, data source, concepts and an approach. The project outlines are standalone and do not link back to the EPQ unit.</p>
 </section>
 
 </main>
