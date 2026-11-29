@@ -56,6 +56,7 @@ window.Sampling = (function () {
         Distribution.renderTreemap(viewEl, all, choose, {
           candidates: all.length,
           unit: model.tokenization === "word" ? "words" : "characters",
+          barCount: VIEW_TOKENS,
         });
       } else {
         Distribution.renderBars(viewEl, distribution(), choose);

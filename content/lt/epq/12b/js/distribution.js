@@ -23,6 +23,8 @@ window.Distribution = (function () {
   }
 
   const svgEl = Svg.el;
+  const treemapRedraws = new WeakMap();
+  const treemapObservers = new WeakMap();
 
   function renderBars(container, items, onChoose) {
     const bars = document.createElement("div");
@@ -49,6 +51,7 @@ window.Distribution = (function () {
       row.append(label, track, pct);
       bars.appendChild(row);
     }
+    treemapRedraws.delete(container);
     container.replaceChildren(bars);
   }
 
@@ -118,22 +121,50 @@ window.Distribution = (function () {
     return rects;
   }
 
-  const TREEMAP_WIDTH = 900;
-  const TREEMAP_HEIGHT = 244;
+  const FALLBACK_WIDTH = 900;
+  const FALLBACK_HEIGHT = 280;
   const TREEMAP_FONT = 13;
   const LABEL_CHARS = 3;
+  const BAR_ROWS = 12;
+
+  /* The treemap is laid out in CSS pixels, one SVG unit per pixel, so a label's font
+   * size and the space it needs agree at every page width. Its height is measured from
+   * the same rows the bars view uses, rather than guessed from the viewBox width. */
+  function barsHeight(container, rows) {
+    const probe = document.createElement("div");
+    probe.className = "bars";
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.position = "absolute";
+    probe.style.visibility = "hidden";
+    probe.style.pointerEvents = "none";
+    probe.style.left = "-10000px";
+    probe.style.top = "0";
+    for (let i = 0; i < rows; i += 1) {
+      const row = document.createElement("div");
+      row.className = "bar";
+      const label = document.createElement("span");
+      label.className = "label";
+      label.textContent = "x";
+      row.appendChild(label);
+      probe.appendChild(row);
+    }
+    container.appendChild(probe);
+    const height = Math.round(probe.getBoundingClientRect().height);
+    probe.remove();
+    return height || FALLBACK_HEIGHT;
+  }
 
   /* The probability below which a tile cannot carry a label: three characters need about
    * 0.62 of their font size per character in width, and one line of it in height. */
-  function tileFloor() {
+  function tileFloor(width, height) {
     const labelWidth = 0.62 * TREEMAP_FONT * LABEL_CHARS + 4;
     const labelHeight = TREEMAP_FONT + 4;
-    return (labelWidth * labelHeight) / (TREEMAP_WIDTH * TREEMAP_HEIGHT);
+    return (labelWidth * labelHeight) / (width * height);
   }
 
   /* How many of the ranked items can be drawn as tiles the reader could read. */
-  function labelableCount(items) {
-    const floor = tileFloor();
+  function labelableCount(items, width, height) {
+    const floor = tileFloor(width, height);
     let count = 0;
     for (const item of items) {
       if (item.p < floor) break;
@@ -147,7 +178,7 @@ window.Distribution = (function () {
   }
 
   /* The layout for the k most likely items plus one tile for the tail. */
-  function layout(items, count, settings) {
+  function layout(items, count, settings, width, height) {
     const shown = items.slice(0, count);
     const rest = 1 - shown.reduce((sum, item) => sum + item.p, 0);
     if (rest > 0.0005) {
@@ -161,82 +192,110 @@ window.Distribution = (function () {
         residual: true,
       });
     }
-    return squarify(shown, 0, 0, TREEMAP_WIDTH, TREEMAP_HEIGHT);
+    return squarify(shown, 0, 0, width, height);
+  }
+
+  function observeTreemap(container, draw) {
+    let observer = treemapObservers.get(container);
+    if (!observer && typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(() => {
+        if (!container.querySelector("svg.treemap")) return;
+        const redraw = treemapRedraws.get(container);
+        if (redraw) redraw();
+      });
+      observer.observe(container);
+      treemapObservers.set(container, observer);
+    }
+    treemapRedraws.set(container, draw);
   }
 
   function renderTreemap(container, items, onChoose, options) {
     const settings = options || {};
-    // Start from the probability a tile needs to hold a label, then let the real layout
-    // correct it: a threshold cannot know how thin squarify will make a tile.
-    let count = Math.max(2, labelableCount(items));
-    let rects = layout(items, count, settings);
-    for (let attempt = 0; attempt < 8 && count > 2; attempt += 1) {
-      const unreadable = rects.filter(
-        (rect) => !rect.item.residual && tileFont(rect, tokenLabel(rect.item.token)) < 10
-      ).length;
-      if (!unreadable) break;
-      count = Math.max(2, count - unreadable);
-      rects = layout(items, count, settings);
-    }
+    let lastWidth = 0;
 
-    const width = TREEMAP_WIDTH;
-    const height = TREEMAP_HEIGHT;
-    const svg = svgEl("svg", {
-      class: "treemap",
-      viewBox: `0 0 ${width} ${height}`,
-      role: "img",
-      "aria-label": "Next-token probability treemap",
-    });
-    let residualLabelled = false;
-    for (const rect of rects) {
-      const item = rect.item;
-      const group = svgEl("g", { class: "cell" });
-      if (onChoose && !item.residual) group.style.cursor = "pointer";
-      if (onChoose) group.addEventListener("click", () => onChoose(item));
+    function draw(force) {
+      const width = Math.max(1, Math.round(container.clientWidth || FALLBACK_WIDTH));
+      if (!force && width === lastWidth) return;
+      lastWidth = width;
+      const height = barsHeight(container, settings.barCount || BAR_ROWS);
 
-      const fill =
-        item.residual ? "#e9eaec" : item.id === EOS_ID ? "#c8ccd4" : colorFor(item.token);
-      const shape = svgEl("rect", {
-        x: rect.x, y: rect.y, width: rect.w, height: rect.h,
-        fill, stroke: "#fff", "stroke-width": 2,
-      });
-      group.appendChild(shape);
-
-      const label = tokenLabel(item.token);
-      const fontSize = tileFont(rect, label);
-      if (fontSize >= (item.residual ? 8 : 10)) {
-        const text = svgEl("text", {
-          x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 + fontSize * 0.35,
-          "text-anchor": "middle", "font-size": fontSize, fill: "#222",
-          "pointer-events": "none",
-        });
-        text.textContent = label;
-        group.appendChild(text);
-        if (item.residual) residualLabelled = true;
+      // Start from the probability a tile needs to hold a label, then let the real layout
+      // correct it: a threshold cannot know how thin squarify will make a tile.
+      let count = Math.max(2, labelableCount(items, width, height));
+      let rects = layout(items, count, settings, width, height);
+      for (let attempt = 0; attempt < 8 && count > 2; attempt += 1) {
+        const unreadable = rects.filter(
+          (rect) => !rect.item.residual && tileFont(rect, tokenLabel(rect.item.token)) < 10
+        ).length;
+        if (!unreadable) break;
+        count = Math.max(2, count - unreadable);
+        rects = layout(items, count, settings, width, height);
       }
-      const title = svgEl("title", {});
-      title.textContent = `${label} — ${(item.p * 100).toFixed(1)}%`;
-      group.appendChild(title);
-      svg.appendChild(group);
+
+      const svg = svgEl("svg", {
+        class: "treemap",
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": "Next-token probability treemap",
+      });
+      let residualLabelled = false;
+      for (const rect of rects) {
+        const item = rect.item;
+        const group = svgEl("g", { class: "cell" });
+        if (onChoose && !item.residual) group.style.cursor = "pointer";
+        if (onChoose) group.addEventListener("click", () => onChoose(item));
+
+        const fill =
+          item.residual ? "#e9eaec" : item.id === EOS_ID ? "#c8ccd4" : colorFor(item.token);
+        const shape = svgEl("rect", {
+          x: rect.x, y: rect.y, width: rect.w, height: rect.h,
+          fill, stroke: "#fff", "stroke-width": 2,
+        });
+        group.appendChild(shape);
+
+        const label = tokenLabel(item.token);
+        const fontSize = tileFont(rect, label);
+        if (fontSize >= (item.residual ? 8 : 10)) {
+          const text = svgEl("text", {
+            x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 + fontSize * 0.35,
+            "text-anchor": "middle", "font-size": fontSize, fill: "#222",
+            "pointer-events": "none",
+          });
+          // The shared `svg text` rule sets its own size and fill, so set these inline
+          // to let the tile's calculated size win.
+          text.style.fontSize = `${fontSize}px`;
+          text.style.fill = "#222";
+          text.textContent = label;
+          group.appendChild(text);
+          if (item.residual) residualLabelled = true;
+        }
+        const title = svgEl("title", {});
+        title.textContent = `${label} — ${(item.p * 100).toFixed(1)}%`;
+        group.appendChild(title);
+        svg.appendChild(group);
+      }
+      // The grey tile can be a sliver, too narrow to carry its count. Then the count is said
+      // under the picture instead, so it is never lost.
+      const shownMass = items
+        .slice(0, count)
+        .reduce((sum, item) => sum + item.p, 0);
+      const rest = 1 - shownMass;
+      if (rest > 0.0005 && !residualLabelled) {
+        const left = settings.candidates ? settings.candidates - count : null;
+        const unit = settings.unit || "tokens";
+        const caption = document.createElement("p");
+        caption.className = "caption";
+        caption.textContent = left
+          ? `${left.toLocaleString()} more ${unit} share ${(rest * 100).toFixed(1)}% of the board.`
+          : `the rest shares ${(rest * 100).toFixed(1)}% of the board.`;
+        container.replaceChildren(svg, caption);
+        return;
+      }
+      container.replaceChildren(svg);
     }
-    // The grey tile can be a sliver, too narrow to carry its count. Then the count is said
-    // under the picture instead, so it is never lost.
-    const shownMass = items
-      .slice(0, count)
-      .reduce((sum, item) => sum + item.p, 0);
-    const rest = 1 - shownMass;
-    if (rest > 0.0005 && !residualLabelled) {
-      const left = settings.candidates ? settings.candidates - count : null;
-      const unit = settings.unit || "tokens";
-      const caption = document.createElement("p");
-      caption.className = "caption";
-      caption.textContent = left
-        ? `${left.toLocaleString()} more ${unit} share ${(rest * 100).toFixed(1)}% of the board.`
-        : `the rest shares ${(rest * 100).toFixed(1)}% of the board.`;
-      container.replaceChildren(svg, caption);
-      return;
-    }
-    container.replaceChildren(svg);
+
+    observeTreemap(container, () => draw(false));
+    draw(true);
   }
 
   return { tokenLabel, renderBars, renderTreemap };
