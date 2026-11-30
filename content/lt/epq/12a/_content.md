@@ -342,11 +342,11 @@ There is another way to find the optimal weights that is closer to how most of A
 
 For each input pattern $(x_1, x_2, y)$ in the training set, do the following:
 
-**Step 1. Predict:** $\hat{y} = b + w_1 x_1 + w_2 x_2$
+**Step (i). Predict:** $\hat{y} = b + w_1 x_1 + w_2 x_2$
 
-**Step 2. Find the error:** $e = y - \hat{y}$
+**Step (ii). Find the error:** $e = y - \hat{y}$
 
-**Step 3. Update the weights:**
+**Step (iii). Update the weights:**
 
 $$\begin{aligned} b &\leftarrow b + \eta \times e \\ w_1 &\leftarrow w_1 + \eta \times e \times x_1 \\ w_2 &\leftarrow w_2 + \eta \times e \times x_2 \end{aligned}$$
 
@@ -369,7 +369,7 @@ One complete pass through all $n$ input patterns is called an **epoch**. Trainin
 
 **Option 1: Update after every pattern** (often called *online*, *sequential* or *stochastic* LMS)
 
-- For each data point in turn, do steps 1–3 and change the weights straight away.
+- For each data point in turn, do steps (i)–(iii) and change the weights straight away.
 - The next output is predicted using the weights just updated.
 - One epoch gives **$n$ small updates**.
 
@@ -394,7 +394,7 @@ One complete pass through all $n$ input patterns is called an **epoch**. Trainin
 
 The step-by-step concept outlined above works for **neural networks with millions or billions of weights, where no mathematical formula exists** to obtain an exact solution. The LMS algorithm is the simplest example of **gradient descent**, the method used to train most modern AI.
 
-## Step-by-step training of the facial expression classifier
+### Step-by-step training of the facial expression classifier
 
 We now go back to the facial expression classifier, start with small random weights and apply the learning rule (using batch learning). This enables us to update the weights gradually and improve the classification score (the percentage of images in the training set correctly classified as ‘smiling’ or ‘neutral’) with every iteration.
 
