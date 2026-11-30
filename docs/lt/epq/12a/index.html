@@ -114,7 +114,7 @@
       <div class="widget widget--flush">
         <div class="row" role="tablist">
           <button id="tabTrain" aria-pressed="true">Training set (115)</button> <button id="tabTest" aria-pressed=
-          "false" title="The test set stays hidden until Step 5 — click to find out why"><span aria-hidden=
+          "false" title="The test set stays hidden until Step 6 — click to find out why"><span aria-hidden=
           "true">🔒</span> Test set (114)</button>
         </div>
         <div class="scroller">
@@ -800,8 +800,8 @@
         following the same pattern as the two we solved by hand. Solving 33 simultaneous equations by elimination would
         take far too long and this is in practice done using matrices.
       </p>
-      <h2 id="finding-the-weights-step-by-step-the-lms-algorithm">
-        Finding the weights step by step: the LMS algorithm
+      <h2 id="step-5-finding-the-weights-step-by-step-the-lms-algorithm">
+        Step 5 — Finding the weights step by step: the LMS algorithm
       </h2>
       <p>
         There is another way to find the optimal weights that is closer to how most of AI works. You <strong>start with
@@ -828,13 +828,13 @@
         For each input pattern <span class="math inline">(x_1, x_2, y)</span> in the training set, do the following:
       </p>
       <p>
-        <strong>Step 1. Predict:</strong> <span class="math inline">\hat{y} = b + w_1 x_1 + w_2 x_2</span>
+        <strong>Step (i). Predict:</strong> <span class="math inline">\hat{y} = b + w_1 x_1 + w_2 x_2</span>
       </p>
       <p>
-        <strong>Step 2. Find the error:</strong> <span class="math inline">e = y - \hat{y}</span>
+        <strong>Step (ii). Find the error:</strong> <span class="math inline">e = y - \hat{y}</span>
       </p>
       <p>
-        <strong>Step 3. Update the weights:</strong>
+        <strong>Step (iii). Update the weights:</strong>
       </p>
       <div class="math block">
         \begin{aligned} b &amp;\leftarrow b + \eta \times e \\ w_1 &amp;\leftarrow w_1 + \eta \times e \times x_1 \\
@@ -882,7 +882,7 @@
         <em>stochastic</em> LMS)
       </p>
       <ul>
-        <li>For each data point in turn, do steps 1–3 and change the weights straight away.
+        <li>For each data point in turn, do steps (i)–(iii) and change the weights straight away.
         </li>
         <li>The next output is predicted using the weights just updated.
         </li>
@@ -993,9 +993,9 @@
         where no mathematical formula exists</strong> to obtain an exact solution. The LMS algorithm is the simplest
         example of <strong>gradient descent</strong>, the method used to train most modern AI.
       </p>
-      <h2 id="step-by-step-training-of-the-facial-expression-classifier">
+      <h3 id="step-by-step-training-of-the-facial-expression-classifier">
         Step-by-step training of the facial expression classifier
-      </h2>
+      </h3>
       <p>
         We now go back to the facial expression classifier, start with small random weights and apply the learning rule
         (using batch learning). This enables us to update the weights gradually and improve the classification score
@@ -1020,8 +1020,8 @@
         <p id="trainNote" class="small muted"></p>
         <div id="trainOut"></div>
       </div>
-      <h2 id="step-5-test-the-classifier">
-        Step 5 — Test the classifier
+      <h2 id="step-6-test-the-classifier">
+        Step 6 — Test the classifier
       </h2>
       <p>
         The unseen test images are classified with the trained model. Rows of the confusion matrix are the
@@ -1301,7 +1301,7 @@
     <script src="/lt/epq/12a/js/montage.js" integrity=
     "sha384-TZgm+e9RkzddRAGqwQsYktQYiscKsUmEbcn22YfyaCt/cMPv9HYb543S8dl3wkal"></script> 
     <script src="/lt/epq/12a/js/data-tabs.js" integrity=
-    "sha384-sU7WatJIsZEKnqwCp0pCXlMNF3UNBd/K1wHNDD9W2EpeXZmvSc9OJvv43e/3NcYZ"></script> 
+    "sha384-tfOTR2GBQhWJ40NbaoZIctoA7DPs1hidSnt8HLEc8GaA/TEwEMxoEWQb+X5y/sVP"></script> 
     <script src="/lt/epq/12a/js/feature-selector.js" integrity=
     "sha384-+mkuTD4KMv/3U3+g5/7C8fdQ53vdRw2pktBcWo1I2Rj4yxXpxB1Bc+QQe8kXhXku"></script> 
     <script src="/lt/epq/12a/js/features.js" integrity=

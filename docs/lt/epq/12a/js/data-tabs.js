@@ -26,7 +26,7 @@
         If you peeked at them now, you might — even without meaning to — pick features
         that suit these particular images, and the accuracy later would look better
         than the classifier really is. You will see every test image, and how your
-        classifier does on each one, when you test in Step 5.</div>`;
+        classifier does on each one, when you test in Step 6.</div>`;
       return;
     }
 
