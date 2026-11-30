@@ -17,6 +17,10 @@
   var nextBtn = document.querySelector("[data-next]");
   var current = 0;
   var dots = [];
+  var challengeTimer = null;
+  var reducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // One dot per slide, in order.
   slides.forEach(function (slide, i) {
@@ -42,6 +46,15 @@
 
   function show(n, updateHash) {
     current = Math.max(0, Math.min(slides.length - 1, n));
+
+    if (challengeTimer) {
+      clearTimeout(challengeTimer);
+      challengeTimer = null;
+    }
+    var challenges = document.querySelectorAll(".challenge");
+    for (var j = 0; j < challenges.length; j += 1) {
+      challenges[j].classList.remove("is-shown");
+    }
 
     slides.forEach(function (slide, i) {
       var on = i === current;
@@ -72,6 +85,17 @@
 
     var panel = slides[current].querySelector(".slide__text");
     if (panel) panel.scrollTop = 0;
+
+    var activeChallenge = slides[current].querySelector(".challenge");
+    if (activeChallenge) {
+      if (reducedMotion) {
+        activeChallenge.classList.add("is-shown");
+      } else {
+        challengeTimer = setTimeout(function () {
+          activeChallenge.classList.add("is-shown");
+        }, 650);
+      }
+    }
   }
 
   function step(delta) {
