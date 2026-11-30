@@ -188,7 +188,7 @@ The next stage shows what changes after the model has been trained. It uses the 
 controls as the previous stage, but the weights come from a separate model trained on TinyStories for
 60 epochs (an epoch is one complete pass through the training text). As described under
 [Learning the attention weights](#learning-the-attention-weights) and in
-[Finding the weights step by step: the LMS algorithm](../12a/#finding-the-weights-step-by-step-the-lms-algorithm),
+[Finding the weights step by step: the LMS algorithm](../12a/#step-5-finding-the-weights-step-by-step-the-lms-algorithm),
 training adjusts the weights so that the distribution assigns most of its probability to a small number
 of characters which are plausible after the prompt.
 

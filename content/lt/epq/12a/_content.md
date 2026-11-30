@@ -40,7 +40,7 @@ The training dataset is shown below with the manually-annotated facial expressio
   <div class="row" role="tablist">
     <button id="tabTrain" aria-pressed="true">Training set (115)</button>
     <button id="tabTest" aria-pressed="false"
-            title="The test set stays hidden until Step 5 — click to find out why">
+            title="The test set stays hidden until Step 6 — click to find out why">
       <span aria-hidden="true">🔒</span> Test set (114)</button>
   </div>
   <div class="scroller"><div id="montageData" class="montage"></div></div>
@@ -329,7 +329,7 @@ where $M$ is the number of features.
 
 The optimal set of weights, given the data, can again be found using the same method. We still choose the weights to make the sum of squared errors as small as possible. As before, the bias works out as $b = \bar{y} - w_1 \bar{x}_1 - w_2 \bar{x}_2 - \cdots - w_M \bar{x}_M$. For each weight, we hold all the others fixed and complete the square, which gives one equation per weight. That means $M$ simultaneous equations to solve for $M$ unknowns, all following the same pattern as the two we solved by hand. Solving 33 simultaneous equations by elimination would take far too long and this is in practice done using matrices.
 
-## Finding the weights step by step: the LMS algorithm
+## Step 5 — Finding the weights step by step: the LMS algorithm
 
 There is another way to find the optimal weights that is closer to how most of AI works. You **start with small random values for the weights and improve them gradually, a small amount of time at a time**. The method is called the **Least-Mean-Squares (LMS) algorithm**.
 
@@ -413,7 +413,7 @@ Press Train and watch the error fall as the classifier is fitted. How does the f
   <div id="trainOut"></div>
 </div>
 
-## Step 5 — Test the classifier
+## Step 6 — Test the classifier
 
 The unseen test images are classified with the trained model. Rows of the confusion matrix are the *desired* class; the diagonal counts correct classifications. For each image, the predicted labels are shown above each image and are <span style="color:#0ca30c">✓</span> green when correct and <span style="color:#d03b3b">✗</span> red when wrong. Examine the misclassified images and try to understand why your features missed them.
 
