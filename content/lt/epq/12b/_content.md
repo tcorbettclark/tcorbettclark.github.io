@@ -388,6 +388,10 @@ We can use a sports analogy to try and understand the implications of this. Imag
 
 ## Why do hallucinations occur?
 
+![AI-generated surrealist image after René Magritte's “The Human Condition”](images/hallucinations.jpg)
+
+*Figure 2: An AI model “sees” a surfboard on the beach rather than the clock actually there — after René Magritte’s “The Human Condition”. Source: [AI Policy Perspectives, “Hallucinations: An Explainer”](https://www.aipolicyperspectives.com/p/hallucinations-an-explainer)*
+
 When you use a trained LLM such as ChatGPT to generate the answer to a prompt, the model calculates a probability score for each possible next word, chooses one of the words with the highest probabilities, adds it to the input prompt, and repeats the entire pipeline to generate response text word-by-word.
 
 In the sentence, “Children draw the sea with a blue {…}”, what do you think are the top three most likely words for the word which follows ‘blue’?
