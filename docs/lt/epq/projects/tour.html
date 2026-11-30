@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="generator" content="HTML Tidy for HTML5 for Linux version 5.8.0">
+    <meta charset="utf-8">
+    <base href="/lt/epq/projects/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Six AI projects · Example EPQ projects
+    </title>
+    <link rel="canonical" href="https://corbettclark.com/lt/epq/projects/tour.html">
+    <link rel="stylesheet" href="/lt/epq/styles.css" integrity=
+    "sha384-KMczKybUotKqWOo7X1xJTdADOhMsSxbG5vPLxzPOlcjY5vmKkS21n/OZLRe8vMPT">
+    <link rel="stylesheet" href="/lt/epq/projects/css/tour.css" integrity=
+    "sha384-EgnxM9twrh2glB90SK3lKgRWdvGPanXaKbypnkxmKkCHaUd7iIGCiFJ1XQo79nda">
+  </head>
+  <body class="tour">
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-think" viewbox="0 0 24 24">
+      <circle cx="9" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+      <path d="M2.5 22c0-3.4 2.9-5.4 6.5-5.4s6.5 2 6.5 5.4" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round"></path>
+      <path d="M15.7 4.6a2.1 2.1 0 0 1 3.9 1.2c0 1.4-2.2 1.5-2.2 2.9" fill="none" stroke="currentColor" stroke-width=
+      "1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="17.4" cy="11" r="1" fill="currentColor"></circle>
+    </symbol></svg>
+    <main class="deck" id="deck">
+      <section class="slide" id="title" data-title="Title" aria-hidden="false">
+        <div class="slide__text">
+          <p class="eyebrow">
+            Example AI EPQ projects
+          </p>
+          <h1>
+            Six AI projects you could do for your EPQ
+          </h1>
+          <p class="lede">
+            Four need no code and two need basic Python skills.
+          </p>
+          <p class="lede">
+            All six follow the same outline: dependencies, data, questions, methods, limitations, and artefacts.
+          </p>
+          <p class="lede">
+            They are intended as inspiration, not as projects to copy.
+          </p>
+          <p class="slide__more">
+            <a href="/lt/epq/projects/index.html">See all six outlines →</a>
+          </p>
+          <p class="hint">
+            Use the arrow keys, or the buttons below.
+          </p>
+        </div>
+        <figure class="slide__media">
+          <img src="/lt/epq/projects/images/deck/title-cern.jpg" alt=
+          "The CERN data centre building, with the sign “Where data becomes knowledge”.">
+          <figcaption>
+            The CERN Data Centre. Photo: Unnerving duck, <a href=
+            "https://commons.wikimedia.org/wiki/File:CERN_data_centre.jpg">Wikimedia Commons</a>, CC BY-SA 4.0.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="slide" id="p1" data-title="Handwritten digits" aria-hidden="true">
+        <div class="slide__text">
+          <p class="eyebrow">
+            Project 1 · Handwritten digits
+          </p>
+          <h2>
+            Can a computer read your handwriting, and can you explain when it gets it wrong?
+          </h2>
+          <ul class="points">
+            <li>Build a classifier in Orange from image features, not raw pixels.
+            </li>
+            <li>Use ablation to find which measurements carry the signal, and which digits get confused.
+            </li>
+            <li>Test it on your own handwriting, and trace each mistake back to its feature values.
+            </li>
+          </ul>
+          <p class="needs">
+            <strong>You would need</strong>No programming · any laptop · Orange and orange3-ai-suite
+          </p>
+          <p class="slide__more">
+            <a href="/lt/epq/projects/p1-mnist-digit-classification">Read the full outline →</a>
+          </p>
+        </div>
+        <figure class="slide__media">
+          <img src="/lt/epq/projects/images/deck/p1-mnist.png" alt=
+          "A grid of handwritten digits from 0 to 9, several examples of each.">
+          <div class="challenge">
+            <svg class="challenge__icon" aria-hidden="true" focusable="false">
+            <use href="#icon-think"></use></svg>
+            <p>
+              Is a model that reaches 92% and whose errors you can explain better than a 98% model you cannot
+              interpret?
+            </p>
+          </div>
+          <figcaption>
+            MNIST handwritten digits. Image: Josef Steppan, <a href=
+            "https://commons.wikimedia.org/wiki/File:MnistExamples.png">Wikimedia Commons</a>, CC BY-SA 4.0.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="slide" id="p2" data-title="Cloud genera" aria-hidden="true">
+        <div class="slide__text">
+          <p class="eyebrow">
+            Project 2 · Cloud genera
+          </p>
+          <h2>
+            Can a model trained on cloud-atlas photographs recognise the sky above your school?
+          </h2>
+          <ul class="points">
+            <li>Train on 191 photographs from the WMO International Cloud Atlas, across five genera.
+            </li>
+            <li>Label your own photographs against the Atlas definitions, then test the model on them.
+            </li>
+            <li>Compare the two confusion matrices and ask which genera and features cause the confusion.
+            </li>
+          </ul>
+          <p class="needs">
+            <strong>You would need</strong>No programming · any laptop and a phone · WMO Cloud Atlas
+          </p>
+          <p class="slide__more">
+            <a href="/lt/epq/projects/p2-cloud-image-classification">Read the full outline →</a>
+          </p>
+        </div>
+        <figure class="slide__media">
+          <img src="/lt/epq/projects/images/deck/p2-clouds.jpg" alt=
+          "A 3 by 3 grid of cloud photographs labelled Cirrus, Cirrocumulus, Altocumulus, Altostratus, Nimbostratus, Stratocumulus, Stratus, Cumulus and Cumulonimbus.">
+          <div class="challenge">
+            <svg class="challenge__icon" aria-hidden="true" focusable="false">
+            <use href="#icon-think"></use></svg>
+            <p>
+              Why might a model perform well in cross-validation but less well on your photos?
+            </p>
+          </div>
+          <figcaption>
+            Cloud genera from the CCSN dataset. Images: <a href=
+            "https://huggingface.co/datasets/aduuuuuu/CCSN">aduuuuuu/CCSN</a>, Hugging Face, MIT licence.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="slide" id="p3" data-title="A local Turing test" aria-hidden="true">
+        <div class="slide__text">
+          <p class="eyebrow">
+            Project 3 · A local Turing test
+          </p>
+          <h2>
+            Can classmates tell BritLLM’s writing from a human’s, when the human is trying to sound like the machine?
+          </h2>
+          <ul class="points">
+            <li>Run BritLLM, a 3B model, on your laptop, so the texts stay private.
+            </li>
+            <li>Write human counterparts that copy its habits, then ask classmates which is which.
+            </li>
+            <li>Change the temperature and ask whether people notice.
+            </li>
+          </ul>
+          <p class="needs">
+            <strong>You would need</strong>No programming · Apple silicon Mac, 16 GB · BritLLM, about 5 GB
+          </p>
+          <p class="slide__more">
+            <a href="/lt/epq/projects/p3-local-turing-test">Read the full outline →</a>
+          </p>
+        </div>
+        <figure class="slide__media">
+          <img src="/lt/epq/projects/images/deck/p3-typewriter.jpg" alt=
+          "A close-up of the keys and typebars of an old mechanical typewriter.">
+          <div class="challenge">
+            <svg class="challenge__icon" aria-hidden="true" focusable="false">
+            <use href="#icon-think"></use></svg>
+            <p>
+              If a human copies the machine’s habits, what is the test actually measuring?
+            </p>
+          </div>
+          <figcaption>
+            Typewriter keys. Photo: Shixart1985, <a href=
+            "https://commons.wikimedia.org/wiki/File:Old_typewriter_analog_keyboard_closeup.jpg">Wikimedia Commons</a>,
+            CC BY 2.0.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="slide" id="p4" data-title="Income and life expectancy" aria-hidden="true">
+        <div class="slide__text">
+          <p class="eyebrow">
+            Project 4 · Income and life expectancy
+          </p>
+          <h2>
+            Can a country’s income explain how long its people live, and what do the exceptions tell us?
+          </h2>
+          <ul class="points">
+            <li>Use Gapminder, a free collection of global development data and charts: richer countries tend to live
+            longer.
+            </li>
+            <li>Examine the countries that sit far above or below the trend.
+            </li>
+            <li>Ask what else might explain the gap: schooling, child mortality, health spending, geography, inequality
+            or conflict.
+            </li>
+          </ul>
+          <p class="needs">
+            <strong>You would need</strong>No programming · any laptop · Gapminder indicators
+          </p>
+          <p class="slide__more">
+            <a href="/lt/epq/projects/p4-income-and-life-expectancy">Read the full outline →</a>
+          </p>
+        </div>
+        <figure class="slide__media">
+          <img src="/lt/epq/projects/images/deck/p4-earth-night.jpg" alt=
+          "City lights along the border between France and Italy, photographed from the International Space Station at night.">
+          <div class="challenge">
+            <svg class="challenge__icon" aria-hidden="true" focusable="false">
+            <use href="#icon-think"></use></svg>
+            <p>
+              What might income leave out that matters for how long people live?
+            </p>
+          </div>
+          <figcaption>
+            City lights at night. Photo: NASA Expedition 23 crew, <a href=
+            "https://commons.wikimedia.org/wiki/File:City_Lights_at_Night_along_the_France-Italy_Border.JPG">Wikimedia
+            Commons</a>, public domain.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="slide" id="p5" data-title="Quantisation" aria-hidden="true">
+        <div class="slide__text">
+          <p class="eyebrow">
+            Project 5 · Quantisation
+          </p>
+          <h2>
+            How much memory, speed and energy does quantisation save, and what does it cost in quality?
+          </h2>
+          <ul class="points">
+            <li>Run the same 3B model at 3, 4, 6 and 8 bits.
+            </li>
+            <li>Measure quality, tokens per second, peak memory, file size and energy per token.
+            </li>
+            <li>Ask whether the cheapest model is also the cheapest per correct answer.
+            </li>
+          </ul>
+          <p class="needs">
+            <strong>You would need</strong>Python · Apple silicon Mac, 16 GB · edu-ai-suite
+          </p>
+          <p class="slide__more">
+            <a href="/lt/epq/projects/p5-quantisation-comparison">Read the full outline →</a>
+          </p>
+        </div>
+        <figure class="slide__media">
+          <img src="/lt/epq/projects/images/deck/p5-racks.jpg" alt=
+          "Rows of servers in a data centre, lit with blue light.">
+          <div class="challenge">
+            <svg class="challenge__icon" aria-hidden="true" focusable="false">
+            <use href="#icon-think"></use></svg>
+            <p>
+              Does quality really barely drop when a model is compressed, and what does that cost in memory and energy?
+            </p>
+          </div>
+          <figcaption>
+            Servers in a data centre. Photo: BalticServers.com, <a href=
+            "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg">Wikimedia Commons</a>, CC BY-SA
+            3.0.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="slide" id="p6" data-title="Calibration" aria-hidden="true">
+        <div class="slide__text">
+          <p class="eyebrow">
+            Project 6 · Calibration
+          </p>
+          <h2>
+            Can a small language model tell you when it is likely to be wrong?
+          </h2>
+          <ul class="points">
+            <li>Ask BritLLM questions with known answers, and read its probabilities.
+            </li>
+            <li>Check whether high confidence means high accuracy, using reliability diagrams and expected calibration
+            error.
+            </li>
+            <li>See how much accuracy it gains, and how many questions it gives up, if it answers only when it is
+            confident.
+            </li>
+          </ul>
+          <p class="needs">
+            <strong>You would need</strong>Python · Apple silicon Mac, 16 GB · edu-ai-suite
+          </p>
+          <p class="slide__more">
+            <a href="/lt/epq/projects/p6-language-model-failure-and-confidence">Read the full outline →</a>
+          </p>
+        </div>
+        <figure class="slide__media">
+          <img src="/lt/epq/projects/images/deck/p6-tightrope.jpg" alt=
+          "Two tightrope walkers balancing on a wire in a circus, under blue stage light.">
+          <div class="challenge">
+            <svg class="challenge__icon" aria-hidden="true" focusable="false">
+            <use href="#icon-think"></use></svg>
+            <p>
+              If a model says it is 90% sure, is it right nine times out of ten?
+            </p>
+          </div>
+          <figcaption>
+            The Flying Wallendas in Circus Flora. Photo: Coalfather, <a href=
+            "https://commons.wikimedia.org/wiki/File:The_Flying_Wallendas_in_Circus_Flora.jpg">Wikimedia Commons</a>,
+            CC BY-SA 4.0.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="slide slide--end" id="end" data-title="End" aria-hidden="true">
+        <div class="slide__text">
+          <h1>
+            End
+          </h1>
+        </div>
+        <figure class="slide__media">
+          <img src="/lt/epq/projects/images/deck/closing-fog-road.jpg" alt="A straight road disappearing into fog.">
+          <figcaption>
+            Fog on Teton Park Road. Photo: GrandTetonNPS, <a href=
+            "https://commons.wikimedia.org/wiki/File:Fog_on_Teton_Park_Road_(55628601533).jpg">Wikimedia Commons</a>,
+            public domain.
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+    <nav class="deck-nav" aria-label="Slide controls">
+      <button class="navbtn" type="button" data-prev="" aria-label="Previous slide">← Previous</button>
+      <div class="dots" id="dots"></div><button class="navbtn" type="button" data-next="" aria-label="Next slide">Next
+      →</button>
+    </nav>
+    <p class="visually-hidden deck-status" id="status" aria-live="polite"></p>
+    <script src="/lt/epq/projects/js/tour.js" integrity=
+    "sha384-Gur2nv5Pb4fpVDcunEXeFePw2+CEioL2t3Ts16lWFugIUT4+ergo5kDfueOTQgCk"></script>
+  </body>
+</html>
