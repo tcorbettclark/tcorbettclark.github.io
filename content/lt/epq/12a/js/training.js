@@ -168,7 +168,8 @@
     } else if (m.stopped) {
       note.textContent = `stopped at iteration ${m.iter} of ${m.iters} — press Train to continue.`;
     } else {
-      note.textContent = `training complete after ${m.iter} iterations.`;
+      const n = m.iter;
+      note.textContent = `training complete after ${n} iteration${n === 1 ? '' : 's'}.`;
     }
 
     out.innerHTML = '';
