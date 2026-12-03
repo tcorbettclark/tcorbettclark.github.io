@@ -1,4 +1,4 @@
-# Example AI EPQ projects
+## Example projects
 
 Below are six example projects with a strong focus on AI:
 

@@ -7,14 +7,14 @@
      build time. -->
 <base href="{{ '.' | rel_to_abs_path }}/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Running a local Turing test</title>
+<title>Quantisation comparison</title>
 <link rel="canonical" href="{{ SITEURL | canonical }}">
-<link rel="stylesheet" href="{{ '../../styles.css' | rel_to_abs_path }}" integrity="sha384-{{ '../../styles.css' | sha }}">
+<link rel="stylesheet" href="{{ '../styles.css' | rel_to_abs_path }}" integrity="sha384-{{ '../styles.css' | sha }}">
 </head>
 <body>
-{% include "../../_header.html" %}
+{% include "../_header.html" %}
 <main>
-{% set needs = project_p3 %}{% include "../_needs.html" %}
+{% set needs = project_p5 %}{% include "../_needs.html" %}
 {{ "_content.md" | markdown }}
 </main>
 </body>

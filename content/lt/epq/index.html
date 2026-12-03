@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="{{ '.' | rel_to_abs_path }}/">
 <title>EPQ</title>
 <link rel="canonical" href="{{ SITEURL | canonical }}">
 <link rel="stylesheet" href="{{ 'styles.css' | rel_to_abs_path }}" integrity="sha384-{{ 'styles.css' | sha }}">
@@ -49,8 +50,7 @@
 </section>
 
 <section>
-<h2><a href="{{ 'projects' | rel_to_abs_path }}/">Example Projects</a></h2>
-<p>Example projects, each with a possible research question, data source, concepts and an approach.</p>
+{{ "_projects.md" | markdown }}
 </section>
 
 
