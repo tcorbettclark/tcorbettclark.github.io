@@ -403,8 +403,8 @@ Press Train and watch the error fall as the classifier is fitted. How does the f
 <div id="trainEmpty" class="placeholder centred">Select two rectangles in Step 1 to begin training.</div>
 <div id="trainWidget" class="widget" hidden>
   <div class="row">
-    <label>learning rate η <input id="eta" type="number" step="0.01" min="0.001" value="0.15"></label>
-    <label>iterations <input id="iters" type="number" step="100" min="100" value="300"></label>
+    <label>learning rate η <input id="eta" type="number" step="0.01" min="0" max="2" value="0.15"></label>
+    <label>iterations <input id="iters" type="number" step="10" value="100"></label>
     <button id="trainBtn" class="primary">Train</button>
     <button id="stopBtn" disabled>Stop</button>
     <button id="resetBtn">Reset</button>
