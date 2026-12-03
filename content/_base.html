@@ -60,22 +60,22 @@
 
         <link rel="stylesheet" type="text/css" href="{{ KATEX_CSS }}" integrity="{{ KATEX_CSS_SHA }}" crossorigin="anonymous">
         <link rel="stylesheet" type="text/css" href="{{ GRUVBOX_CSS }}" integrity="{{ GRUVBOX_CSS_SHA }}" crossorigin="anonymous">
-        <link rel="stylesheet" type="text/css" href="/fontawesome/css/fontawesome.min.css" integrity="sha384-{{ '/fontawesome/css/fontawesome.min.css' | sha() }}">
-        <link rel="stylesheet" type="text/css" href="/fontawesome/css/brands.min.css" integrity="sha384-{{ '/fontawesome/css/brands.min.css' | sha() }}">
-        <link rel="stylesheet" type="text/css" href="/fontawesome/css/regular.min.css" integrity="sha384-{{ '/fontawesome/css/regular.min.css' | sha() }}">
-        <link rel="stylesheet" type="text/css" href="/fontawesome/css/solid.min.css" integrity="sha384-{{ '/fontawesome/css/solid.min.css' | sha() }}">
-        <link rel="stylesheet" type="text/css" href="/main.css" integrity="sha384-{{ '/main.css' | sha() }}">
+        <link rel="stylesheet" type="text/css" href="/fontawesome/css/fontawesome.min.css?v={{ '/fontawesome/css/fontawesome.min.css' | sha() | urlencode }}" integrity="sha384-{{ '/fontawesome/css/fontawesome.min.css' | sha() }}">
+        <link rel="stylesheet" type="text/css" href="/fontawesome/css/brands.min.css?v={{ '/fontawesome/css/brands.min.css' | sha() | urlencode }}" integrity="sha384-{{ '/fontawesome/css/brands.min.css' | sha() }}">
+        <link rel="stylesheet" type="text/css" href="/fontawesome/css/regular.min.css?v={{ '/fontawesome/css/regular.min.css' | sha() | urlencode }}" integrity="sha384-{{ '/fontawesome/css/regular.min.css' | sha() }}">
+        <link rel="stylesheet" type="text/css" href="/fontawesome/css/solid.min.css?v={{ '/fontawesome/css/solid.min.css' | sha() | urlencode }}" integrity="sha384-{{ '/fontawesome/css/solid.min.css' | sha() }}">
+        <link rel="stylesheet" type="text/css" href="/main.css?v={{ '/main.css' | sha() | urlencode }}" integrity="sha384-{{ '/main.css' | sha() }}">
         {% block links_to_extra_css %}{% endblock links_to_extra_css %}
 
         <script defer src="{{ KATEX_JS }}" integrity="{{ KATEX_JS_SHA }}" crossorigin="anonymous"></script>
         <script defer src="{{ HIGHLIGHT_JS }}" integrity="{{ HIGHLIGHT_JS_SHA }}" crossorigin="anonymous"></script>
 
-        <script defer src="/purify.min.js" integrity="sha384-{{ '/purify.min.js' | sha() }}"></script>
-        <script defer src="/hot-reloader.js" integrity="sha384-{{ '/hot-reloader.js' | sha() }}"></script>
-        <script defer src="/render-maths.js" integrity="sha384-{{ '/render-maths.js' | sha() }}"></script>
-        <script defer src="/render-code.js" integrity="sha384-{{ '/render-code.js' | sha() }}"></script>
-        <script defer src="/nav-toggle.js" integrity="sha384-{{ '/nav-toggle.js' | sha() }}"></script>
-        <script defer src="/toc.js" integrity="sha384-{{ '/toc.js' | sha() }}"></script>
+        <script defer src="/purify.min.js?v={{ '/purify.min.js' | sha() | urlencode }}" integrity="sha384-{{ '/purify.min.js' | sha() }}"></script>
+        <script defer src="/hot-reloader.js?v={{ '/hot-reloader.js' | sha() | urlencode }}" integrity="sha384-{{ '/hot-reloader.js' | sha() }}"></script>
+        <script defer src="/render-maths.js?v={{ '/render-maths.js' | sha() | urlencode }}" integrity="sha384-{{ '/render-maths.js' | sha() }}"></script>
+        <script defer src="/render-code.js?v={{ '/render-code.js' | sha() | urlencode }}" integrity="sha384-{{ '/render-code.js' | sha() }}"></script>
+        <script defer src="/nav-toggle.js?v={{ '/nav-toggle.js' | sha() | urlencode }}" integrity="sha384-{{ '/nav-toggle.js' | sha() }}"></script>
+        <script defer src="/toc.js?v={{ '/toc.js' | sha() | urlencode }}" integrity="sha384-{{ '/toc.js' | sha() }}"></script>
         {% block script_tags_to_extra_js %}{% endblock script_tags_to_extra_js %}
     </head>
     <body>

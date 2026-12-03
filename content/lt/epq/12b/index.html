@@ -10,8 +10,8 @@
 <title>Generative AI</title>
 <link rel="canonical" href="{{ SITEURL | canonical }}">
 <link rel="stylesheet" href="{{ KATEX_CSS }}" integrity="{{ KATEX_CSS_SHA }}" crossorigin="anonymous">
-<link rel="stylesheet" href="{{ '../styles.css' | rel_to_abs_path }}" integrity="sha384-{{ '../styles.css' | sha }}">
-<link rel="stylesheet" href="{{ 'widgets.css' | rel_to_abs_path }}" integrity="sha384-{{ 'widgets.css' | sha }}">
+<link rel="stylesheet" href="{{ '../styles.css' | rel_to_abs_path }}?v={{ '../styles.css' | sha | urlencode }}" integrity="sha384-{{ '../styles.css' | sha }}">
+<link rel="stylesheet" href="{{ 'widgets.css' | rel_to_abs_path }}?v={{ 'widgets.css' | sha | urlencode }}" integrity="sha384-{{ 'widgets.css' | sha }}">
 <script defer src="{{ KATEX_JS }}" integrity="{{ KATEX_JS_SHA }}" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -20,21 +20,21 @@
 {{ "_content.md" | markdown_with_jinja }}
 </main>
 <aside class="page-toc" id="toc" aria-label="Table of contents"></aside>
-<script src="{{ 'js/lm.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/lm.js' | sha }}"></script>
-<script src="{{ 'js/svg.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/svg.js' | sha }}"></script>
-<script src="{{ 'js/distribution.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/distribution.js' | sha }}"></script>
-<script src="{{ 'js/loss-chart.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/loss-chart.js' | sha }}"></script>
-<script src="{{ 'js/models.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/models.js' | sha }}"></script>
-<script src="{{ 'js/sampling.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/sampling.js' | sha }}"></script>
-<script src="{{ 'js/stage-sampling.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/stage-sampling.js' | sha }}"></script>
-<script src="{{ 'js/stage-trained.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/stage-trained.js' | sha }}"></script>
-<script src="{{ 'js/stage-window.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/stage-window.js' | sha }}"></script>
-<script src="{{ 'js/stage-words.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/stage-words.js' | sha }}"></script>
-<script src="{{ 'js/stage-treemap.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/stage-treemap.js' | sha }}"></script>
-<script src="{{ 'js/stage-checkpoints.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/stage-checkpoints.js' | sha }}"></script>
-<script src="{{ 'js/stage-temperature.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/stage-temperature.js' | sha }}"></script>
-<script src="{{ 'js/stage-lab.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/stage-lab.js' | sha }}"></script>
-<script src="{{ '../js/toc.js' | rel_to_abs_path }}" integrity="sha384-{{ '../js/toc.js' | sha }}"></script>
-<script src="{{ '../js/render-maths.js' | rel_to_abs_path }}" integrity="sha384-{{ '../js/render-maths.js' | sha }}"></script>
+<script src="{{ 'js/lm.js' | rel_to_abs_path }}?v={{ 'js/lm.js' | sha | urlencode }}" integrity="sha384-{{ 'js/lm.js' | sha }}"></script>
+<script src="{{ 'js/svg.js' | rel_to_abs_path }}?v={{ 'js/svg.js' | sha | urlencode }}" integrity="sha384-{{ 'js/svg.js' | sha }}"></script>
+<script src="{{ 'js/distribution.js' | rel_to_abs_path }}?v={{ 'js/distribution.js' | sha | urlencode }}" integrity="sha384-{{ 'js/distribution.js' | sha }}"></script>
+<script src="{{ 'js/loss-chart.js' | rel_to_abs_path }}?v={{ 'js/loss-chart.js' | sha | urlencode }}" integrity="sha384-{{ 'js/loss-chart.js' | sha }}"></script>
+<script src="{{ 'js/models.js' | rel_to_abs_path }}?v={{ 'js/models.js' | sha | urlencode }}" integrity="sha384-{{ 'js/models.js' | sha }}"></script>
+<script src="{{ 'js/sampling.js' | rel_to_abs_path }}?v={{ 'js/sampling.js' | sha | urlencode }}" integrity="sha384-{{ 'js/sampling.js' | sha }}"></script>
+<script src="{{ 'js/stage-sampling.js' | rel_to_abs_path }}?v={{ 'js/stage-sampling.js' | sha | urlencode }}" integrity="sha384-{{ 'js/stage-sampling.js' | sha }}"></script>
+<script src="{{ 'js/stage-trained.js' | rel_to_abs_path }}?v={{ 'js/stage-trained.js' | sha | urlencode }}" integrity="sha384-{{ 'js/stage-trained.js' | sha }}"></script>
+<script src="{{ 'js/stage-window.js' | rel_to_abs_path }}?v={{ 'js/stage-window.js' | sha | urlencode }}" integrity="sha384-{{ 'js/stage-window.js' | sha }}"></script>
+<script src="{{ 'js/stage-words.js' | rel_to_abs_path }}?v={{ 'js/stage-words.js' | sha | urlencode }}" integrity="sha384-{{ 'js/stage-words.js' | sha }}"></script>
+<script src="{{ 'js/stage-treemap.js' | rel_to_abs_path }}?v={{ 'js/stage-treemap.js' | sha | urlencode }}" integrity="sha384-{{ 'js/stage-treemap.js' | sha }}"></script>
+<script src="{{ 'js/stage-checkpoints.js' | rel_to_abs_path }}?v={{ 'js/stage-checkpoints.js' | sha | urlencode }}" integrity="sha384-{{ 'js/stage-checkpoints.js' | sha }}"></script>
+<script src="{{ 'js/stage-temperature.js' | rel_to_abs_path }}?v={{ 'js/stage-temperature.js' | sha | urlencode }}" integrity="sha384-{{ 'js/stage-temperature.js' | sha }}"></script>
+<script src="{{ 'js/stage-lab.js' | rel_to_abs_path }}?v={{ 'js/stage-lab.js' | sha | urlencode }}" integrity="sha384-{{ 'js/stage-lab.js' | sha }}"></script>
+<script src="{{ '../js/toc.js' | rel_to_abs_path }}?v={{ '../js/toc.js' | sha | urlencode }}" integrity="sha384-{{ '../js/toc.js' | sha }}"></script>
+<script src="{{ '../js/render-maths.js' | rel_to_abs_path }}?v={{ '../js/render-maths.js' | sha | urlencode }}" integrity="sha384-{{ '../js/render-maths.js' | sha }}"></script>
 </body>
 </html>

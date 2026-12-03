@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Six AI projects · Example EPQ projects</title>
 <link rel="canonical" href="{{ SITEURL | canonical }}">
-<link rel="stylesheet" href="{{ 'styles.css' | rel_to_abs_path }}" integrity="sha384-{{ 'styles.css' | sha }}">
-<link rel="stylesheet" href="{{ 'css/tour.css' | rel_to_abs_path }}" integrity="sha384-{{ 'css/tour.css' | sha }}">
+<link rel="stylesheet" href="{{ 'styles.css' | rel_to_abs_path }}?v={{ 'styles.css' | sha | urlencode }}" integrity="sha384-{{ 'styles.css' | sha }}">
+<link rel="stylesheet" href="{{ 'css/tour.css' | rel_to_abs_path }}?v={{ 'css/tour.css' | sha | urlencode }}" integrity="sha384-{{ 'css/tour.css' | sha }}">
 </head>
 <body class="tour">
 {% include "_header.html" %}
@@ -187,6 +187,6 @@
 </nav>
 <p class="visually-hidden deck-status" id="status" aria-live="polite"></p>
 
-<script src="{{ 'js/tour.js' | rel_to_abs_path }}" integrity="sha384-{{ 'js/tour.js' | sha }}"></script>
+<script src="{{ 'js/tour.js' | rel_to_abs_path }}?v={{ 'js/tour.js' | sha | urlencode }}" integrity="sha384-{{ 'js/tour.js' | sha }}"></script>
 </body>
 </html>
