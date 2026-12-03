@@ -1,0 +1,11 @@
+{
+  "name": "epq-smoke-tests",
+  "private": true,
+  "description": "Playwright smoke tests for the EPQ units 12a and 12b.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

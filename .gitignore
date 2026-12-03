@@ -10,3 +10,8 @@ canonical_links.txt
 
 # epq-verifier: derived, rebuilt on demand
 tools/epq-verifier/reports/.judge-cache.json
+
+# epq smoke tests: dependencies and run artifacts
+tests/node_modules/
+tests/test-results/
+tests/playwright-report/
