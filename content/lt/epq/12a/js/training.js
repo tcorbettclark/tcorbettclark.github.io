@@ -208,13 +208,18 @@
   function train() {
     if (!X || !model || model.status === 'training') return;
 
-    if (model.status === 'done' && !model.stopped) {
+    const iters = readIters();
+
+    /* A finished run has no budget left, and a stopped run cannot continue
+     * with a budget at or below the iterations it has already done — either
+     * way we start over, so m.iter can never exceed m.iters. */
+    if ((model.status === 'done' && !model.stopped) || iters <= model.iter) {
       model = freshModel(X.length);
     }
 
     const m = model;
     const eta = readEta();
-    m.iters = readIters();
+    m.iters = iters;
     m.status = 'training';
     m.stop = false;
     m.stopped = false;
