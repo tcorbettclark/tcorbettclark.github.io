@@ -2,8 +2,8 @@
  *
  * Decodes the training and test spritesheets once, recomputes the
  * mean-grey-level features whenever the selected rectangles change, and
- * notifies subscribers. Features.get()/getTest() return null until two
- * rectangles have been selected.
+ * notifies subscribers, who receive null values until two rectangles have
+ * been selected.
  */
 (function (global) {
   const listeners = [];
@@ -70,8 +70,6 @@
   }
 
   global.Features = {
-    get: () => currentTrain,
-    getTest: () => currentTest,
     onChange,
   };
 

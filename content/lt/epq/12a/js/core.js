@@ -1,4 +1,4 @@
-/* ================= CORE (pure math — unit-tested in Node) ================= */
+/* ========================= CORE (pure math) ========================= */
 /** Mean grey level of each rect in each tile of a spritesheet.
  *  gray: Float64Array (sheetW*sheetH), rects: [[x0,y0,x1,y1],...] inclusive. */
 function rectFeats(gray, sheetW, n, cols, size, rects) {
@@ -70,80 +70,4 @@ function confusion(C, q) {
   return m;
 }
 
-/** Intersection polygon of the plane w·p + b = 0 with the box [lo,hi]^3.
- *  Returns vertices ordered around the polygon, or null if no intersection. */
-function planeBoxPolygon(w, b, lo, hi) {
-  const sub = (p, q) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
-  const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-  const cross = (p, q) => [p[1] * q[2] - p[2] * q[1],
-                           p[2] * q[0] - p[0] * q[2],
-                           p[0] * q[1] - p[1] * q[0]];
-  const pts = [];
-  for (let a = 0; a < 3; a++) {              // edges parallel to axis a
-    if (Math.abs(w[a]) < 1e-12) continue;
-    const [u, v] = [0, 1, 2].filter(i => i !== a);
-    for (const cu of [lo[u], hi[u]]) for (const cv of [lo[v], hi[v]]) {
-      const s = -(b + w[u] * cu + w[v] * cv) / w[a];
-      if (s >= lo[a] - 1e-9 && s <= hi[a] + 1e-9) {
-        const p = [0, 0, 0]; p[u] = cu; p[v] = cv; p[a] = s;
-        if (!pts.some(q => dot(sub(p, q), sub(p, q)) < 1e-16)) pts.push(p);
-      }
-    }
-  }
-  if (pts.length < 3) return null;
-  const c = [0, 1, 2].map(i => pts.reduce((s, p) => s + p[i], 0) / pts.length);
-  const nl = Math.hypot(w[0], w[1], w[2]);
-  const n = [w[0] / nl, w[1] / nl, w[2] / nl];
-  let e1 = cross(n, Math.abs(n[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]);
-  const l1 = Math.hypot(...e1); e1 = e1.map(x => x / l1);
-  const e2 = cross(n, e1);
-  return pts.sort((p, q) =>
-    Math.atan2(dot(sub(p, c), e2), dot(sub(p, c), e1)) -
-    Math.atan2(dot(sub(q, c), e2), dot(sub(q, c), e1)));
-}
-/** Least-squares similarity transform (rotation+scale+translation) mapping
- *  src[i] -> dst[i]. Returns {a,b,tx,ty}: u = a*x - b*y + tx, v = b*x + a*y + ty. */
-function similarityTransform(src, dst) {
-  const n = src.length;
-  let mx = 0, my = 0, mu = 0, mv = 0;
-  for (let i = 0; i < n; i++) {
-    mx += src[i][0]; my += src[i][1]; mu += dst[i][0]; mv += dst[i][1];
-  }
-  mx /= n; my /= n; mu /= n; mv /= n;
-  let sxx = 0, sxy = 0, nrm = 0;
-  for (let i = 0; i < n; i++) {
-    const x = src[i][0] - mx, y = src[i][1] - my;
-    const u = dst[i][0] - mu, v = dst[i][1] - mv;
-    sxx += x * u + y * v;
-    sxy += x * v - y * u;
-    nrm += x * x + y * y;
-  }
-  const a = sxx / nrm, b = sxy / nrm;
-  return { a, b, tx: mu - (a * mx - b * my), ty: mv - (b * mx + a * my) };
-}
-
-/** Inverse-warp a grayscale image through a similarity transform with bilinear
- *  sampling: output pixel (ox,oy) samples the source at T^-1 (ox,oy).
- *  gray: Float64Array (w*h). Returns a size*size Float64Array. */
-function warpSimilarity(gray, w, h, T, size) {
-  const { a, b, tx, ty } = T;
-  const det = a * a + b * b;
-  const out = new Float64Array(size * size);
-  for (let oy = 0; oy < size; oy++) for (let ox = 0; ox < size; ox++) {
-    const dx = ox - tx, dy = oy - ty;
-    const sx = (a * dx + b * dy) / det;
-    const sy = (-b * dx + a * dy) / det;
-    const x0 = Math.floor(sx), y0 = Math.floor(sy);
-    let v = 0.5;                                  // out-of-frame -> mid grey
-    if (x0 >= 0 && y0 >= 0 && x0 < w - 1 && y0 < h - 1) {
-      const fx = sx - x0, fy = sy - y0;
-      v = gray[y0 * w + x0] * (1 - fx) * (1 - fy)
-        + gray[y0 * w + x0 + 1] * fx * (1 - fy)
-        + gray[(y0 + 1) * w + x0] * (1 - fx) * fy
-        + gray[(y0 + 1) * w + x0 + 1] * fx * fy;
-    }
-    out[oy * size + ox] = v;
-  }
-  return out;
-}
 /* =============== END CORE =============== */
