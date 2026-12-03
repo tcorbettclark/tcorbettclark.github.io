@@ -269,9 +269,12 @@ body.tour {
   cursor: pointer;
 }
 
-.navbtn:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent);
+@media (hover: hover) {
+  .navbtn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--surface);
+    color: var(--accent);
+  }
 }
 
 .navbtn:disabled {

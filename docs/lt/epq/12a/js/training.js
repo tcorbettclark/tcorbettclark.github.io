@@ -6,6 +6,11 @@
  */
 (function (global) {
   const ANIM_RATE = 10;          // gradient steps per second
+  const DEFAULT_ITERS = 100;
+  const MIN_ITERS = 1;
+  const DEFAULT_ETA = 0.15;
+  const MIN_ETA = 0;
+  const MAX_ETA = 2;             // valid range is [MIN_ETA, MAX_ETA]
 
   const listeners = [];
   let X = null;
@@ -25,15 +30,33 @@
   function freshModel(nf) {
     const w = new Float64Array(nf + 1);
     for (let i = 0; i <= nf; i++) w[i] = randn();
-    return { w, history: [], nf, iter: 0, iters: 300, status: 'init' };
+    return { w, history: [], nf, iter: 0, iters: DEFAULT_ITERS, status: 'init' };
   }
 
+  /* Read the learning rate, writing the effective value back to the input so
+   * the box can never disagree with the run. 0 is deliberately valid: it is a
+   * legitimate part of the lesson even though it trains nothing. Anything
+   * unparseable or outside [MIN_ETA, MAX_ETA] is reset to DEFAULT_ETA. */
   function readEta() {
-    return parseFloat(document.getElementById('eta').value) || 0.15;
+    const input = document.getElementById('eta');
+    const raw = input.value.trim();
+    const eta = raw === '' ? NaN : Number(raw);
+    const valid = Number.isFinite(eta) && eta >= MIN_ETA && eta <= MAX_ETA;
+    input.value = valid ? eta : DEFAULT_ETA;
+    return valid ? eta : DEFAULT_ETA;
   }
 
+  /* Read the iteration budget, writing the effective value back to the input
+   * so the box can never disagree with the run. The valid range is
+   * [MIN_ITERS, infinity); anything unparseable or below it is reset to
+   * DEFAULT_ITERS rather than being clamped to the boundary. */
   function readIters() {
-    return Math.max(10, parseInt(document.getElementById('iters').value, 10) || 300);
+    const input = document.getElementById('iters');
+    const raw = input.value.trim();
+    const n = raw === '' ? NaN : Math.floor(Number(raw));
+    const iters = Number.isFinite(n) && n >= MIN_ITERS ? n : DEFAULT_ITERS;
+    input.value = iters;
+    return iters;
   }
 
   function equation(w, nf) {
@@ -145,7 +168,8 @@
     } else if (m.stopped) {
       note.textContent = `stopped at iteration ${m.iter} of ${m.iters} — press Train to continue.`;
     } else {
-      note.textContent = `training complete after ${m.iter} iterations.`;
+      const n = m.iter;
+      note.textContent = `training complete after ${n} iteration${n === 1 ? '' : 's'}.`;
     }
 
     out.innerHTML = '';
@@ -185,13 +209,18 @@
   function train() {
     if (!X || !model || model.status === 'training') return;
 
-    if (model.status === 'done' && !model.stopped) {
+    const iters = readIters();
+
+    /* A finished run has no budget left, and a stopped run cannot continue
+     * with a budget at or below the iterations it has already done — either
+     * way we start over, so m.iter can never exceed m.iters. */
+    if ((model.status === 'done' && !model.stopped) || iters <= model.iter) {
       model = freshModel(X.length);
     }
 
     const m = model;
     const eta = readEta();
-    m.iters = readIters();
+    m.iters = iters;
     m.status = 'training';
     m.stop = false;
     m.stopped = false;
@@ -206,10 +235,24 @@
       frameCount++;
       const target = Math.min(m.iters, startIter + Math.floor(frameCount * ANIM_RATE / 60));
       while (m.iter < target) {
+        /* sigmoidStep returns the error of the weights *before* applying its
+         * update, so the step that raises iter to n+1 measures w_n: label
+         * that point n, i.e. the state before that iteration. */
+        const label = m.iter;
         m.iter++;
         const sse = sigmoidStep(X, DATA.cTrain, eta, m.w);
-        if (m.iter <= 30 || m.iter % recEvery === 0 || m.iter === m.iters) {
-          m.history.push([m.iter, sse]);
+        if (label <= 30 || label % recEvery === 0) {
+          m.history.push([label, sse]);
+        }
+      }
+
+      /* The loop only ever measures states before an update, so a finished run
+       * would stop at iters-1 — measure the state after the final update once
+       * to close the chart at iters. Idempotent across frames and resumes. */
+      if (m.iter >= m.iters) {
+        const last = m.history.length ? m.history[m.history.length - 1][0] : -1;
+        if (last < m.iters) {
+          m.history.push([m.iters, sigmoidSSE(X, DATA.cTrain, m.w)]);
         }
       }
 

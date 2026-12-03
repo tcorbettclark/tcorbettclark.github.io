@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css" integrity=
     "sha384-vlBdW0r3AcZO/HboRPznQNowvexd3fY8qHOWkBi5q7KGgqJ+F48+DceybYmrVbmB" crossorigin="anonymous">
     <link rel="stylesheet" href="/lt/epq/styles.css" integrity=
-    "sha384-KMczKybUotKqWOo7X1xJTdADOhMsSxbG5vPLxzPOlcjY5vmKkS21n/OZLRe8vMPT">
+    "sha384-RT7dxmOJND/gIUliCXQyoyKUHIwIl404uQSBRDgN71YfhRiQZoLm2tMLDN2OcqVP">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.js" integrity=
     "sha384-AtrdNsnxl/75rvBneBVH7DtOvCxSVahR2zWqle1coBKd8DEmLoviqNeJSx64gNAs" crossorigin="anonymous"></script>
   </head>
@@ -1012,10 +1012,9 @@
       </div>
       <div id="trainWidget" class="widget" hidden="">
         <div class="row">
-          <label>learning rate η <input id="eta" type="number" step="0.01" min="0.001" value="0.15"></label>
-          <label>iterations <input id="iters" type="number" step="100" min="100" value="300"></label> <button id=
-          "trainBtn" class="primary">Train</button> <button id="stopBtn" disabled>Stop</button> <button id=
-          "resetBtn">Reset</button>
+          <label>learning rate η <input id="eta" type="number" step="0.01" min="0" max="2" value="0.15"></label>
+          <label>iterations <input id="iters" type="number" step="10" value="100"></label> <button id="trainBtn" class=
+          "primary">Train</button> <button id="stopBtn" disabled>Stop</button> <button id="resetBtn">Reset</button>
         </div>
         <p id="trainNote" class="small muted"></p>
         <div id="trainOut"></div>
@@ -1297,7 +1296,7 @@
     <script src="/lt/epq/12a/js/data.js" integrity=
     "sha384-gv/BbZ551S148Pt57f94+o5t/GTVI2/tYOBnuFm3xPyigBa2fbf/8fetDW7TsMO1"></script> 
     <script src="/lt/epq/12a/js/core.js" integrity=
-    "sha384-EnfRvnChCEaTsIARdD3EMYfkLgymWsRGH36VehMev7qjgJmgy7HhkcjJ6aQZxtSc"></script> 
+    "sha384-+LiTYOJLDC7tSIprpsKL1SQEmkzqv3twUfVehpzTJ9+OdvgJqXvWp1RXvFGNPkwJ"></script> 
     <script src="/lt/epq/12a/js/montage.js" integrity=
     "sha384-TZgm+e9RkzddRAGqwQsYktQYiscKsUmEbcn22YfyaCt/cMPv9HYb543S8dl3wkal"></script> 
     <script src="/lt/epq/12a/js/data-tabs.js" integrity=
@@ -1305,7 +1304,7 @@
     <script src="/lt/epq/12a/js/feature-selector.js" integrity=
     "sha384-+mkuTD4KMv/3U3+g5/7C8fdQ53vdRw2pktBcWo1I2Rj4yxXpxB1Bc+QQe8kXhXku"></script> 
     <script src="/lt/epq/12a/js/features.js" integrity=
-    "sha384-zf5v9pmjoB0vdHknUV1/60rTSxDtIHKMNkiBC/FHax8Hs3CKhQI077tn5PQ0mSDN"></script> 
+    "sha384-owVSvCN8ha+521oMuRljoC6tuEpeaFPi2KL49zHuOvyc5Ls8N+FEnTdu0FsGDsi5"></script> 
     <script src="/lt/epq/12a/js/scatter.js" integrity=
     "sha384-kQzwliUtXbaF6RjICmQauLc3yeZhUbijYEQKO4t5iQa9V3VuTdxsTszJNumfIwXT"></script> 
     <script src="/lt/epq/12a/js/decision-boundary.js" integrity=
@@ -1315,7 +1314,7 @@
     <script src="/lt/epq/12a/js/manual-classifier.js" integrity=
     "sha384-TpQZIYRGrYzf+gZf8qEujos1nFbnaHQqgCPB9RNk8B14pQ65l+pfezAGAaJ0pbMn"></script> 
     <script src="/lt/epq/12a/js/training.js" integrity=
-    "sha384-SCTd3f737apHyFF+CO73IUfbT3LZpbAUUxAFR4WIrKQS5ZTzpfDZnOUCoFLPi09y"></script> 
+    "sha384-uDJwmeGYPaEldVhQPoWmfbJDqoRBsT/qdW2Y3RgeecQ0uoig+68GW+n6Pj3WuzFH"></script> 
     <script src="/lt/epq/12a/js/test-results.js" integrity=
     "sha384-MP8xbn4vqIsT0pR6uM68FNoslAlLKkJURG6YYjHSmhoV+Eo0d1pO7lTcFZ2YtCP6"></script> 
     <script src="/lt/epq/js/toc.js" integrity=
