@@ -9,10 +9,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Experimenting with LLMs</title>
 <link rel="canonical" href="{{ SITEURL | canonical }}">
-<link rel="stylesheet" href="{{ '../styles.css' | rel_to_abs_path }}" integrity="sha384-{{ '../styles.css' | sha }}">
+<link rel="stylesheet" href="{{ 'styles.css' | rel_to_abs_path }}" integrity="sha384-{{ 'styles.css' | sha }}">
 </head>
 <body class="sidenotes">
-{% include "../_header.html" %}
+<header class="sitebar">
+  <a class="sitebar-back" href="{{ '../epq' | rel_to_abs_path }}/">&#8592; EPQ</a>
+  <span class="sitebar-title">Experimenting with LLMs</span>
+  <span class="sitebar-draft">Draft</span>
+</header>
 <main>
 {{ "_content.md" | markdown }}
 </main>

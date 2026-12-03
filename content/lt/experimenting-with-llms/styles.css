@@ -1,0 +1,746 @@
+/* Styling shared by the EPQ practical pages and unit pages.
+ *
+ * Visual language inspired by adacomputerscience.org: Poppins typography on a
+ * light grey page, a white content sheet, deep magenta (#870d5a) for actions,
+ * pill-shaped buttons with a heavy border, mint/teal focus rings, and thin
+ * grey card borders.
+ *
+ * The fonts are pulled from jsDelivr (the same CDN the page already uses for
+ * KaTeX), so they remain within the CDN allowed by the site's CSP.
+ */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/latin-400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/latin-500.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/latin-600.css");
+
+:root {
+  color-scheme: light dark;
+
+  --page: #f5f5f5;
+  --surface: #ffffff;
+  --surface-2: #f5f5f5;
+  --ink: #000000;
+  --ink-2: #333333;
+  --muted: #4d575c;
+  --border: #d6d6d6;
+  --border-soft: #e6e6e6;
+
+  --accent: #870d5a;
+  --accent-dark: #6c0a48;
+  --accent-pale: #ffd2f0;
+  --teal: #00a8a6;
+  --on-accent: #ffffff;
+
+  --c-neutral: #0b63a8;
+  --c-smiling: #c2185b;
+  --good: #0b7a3b;
+  --bad: #c8102e;
+  --boundary: #0e7c4a;
+
+  --font: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 4px;
+  /* One content width for prose, figures, maths and expanders. It is exactly
+   * as wide as the 11-tile face montage, so nothing overhangs. */
+  --tile-size: 66px;
+  --tile-gap: 6px;
+  --measure: calc(11 * var(--tile-size) + 10 * var(--tile-gap));
+  /* Height of the fixed EPQ bar. */
+  --sitebar: 2.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --page: #121212;
+    --surface: #1b1b1b;
+    --surface-2: #242424;
+    --ink: #ffffff;
+    --ink-2: #e4e4e4;
+    --muted: #b5b5b5;
+    --border: #3a3a3a;
+    --border-soft: #2f2f2f;
+
+    --accent: #f07dd2;
+    --accent-dark: #ff9fe0;
+    --accent-pale: #43102f;
+    --teal: #05ffe7;
+    --on-accent: #161616;
+
+    --c-neutral: #6fb0e6;
+    --c-smiling: #ff8fa3;
+    --good: #57d38c;
+    --bad: #ff8fa3;
+    --boundary: #57d38c;
+  }
+}
+
+:root[data-theme="dark"] {
+  --page: #121212;
+  --surface: #1b1b1b;
+  --surface-2: #242424;
+  --ink: #ffffff;
+  --ink-2: #e4e4e4;
+  --muted: #b5b5b5;
+  --border: #3a3a3a;
+  --border-soft: #2f2f2f;
+
+  --accent: #f07dd2;
+  --accent-dark: #ff9fe0;
+  --accent-pale: #43102f;
+  --teal: #05ffe7;
+  --on-accent: #161616;
+
+  --c-neutral: #6fb0e6;
+  --c-smiling: #ff8fa3;
+  --good: #57d38c;
+  --bad: #ff8fa3;
+  --boundary: #57d38c;
+}
+
+* { box-sizing: border-box; }
+
+/* The hidden attribute must win over component display rules such as
+ * .legend { display: flex; }, which would otherwise keep hidden elements
+ * visible. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  /* Leaves room for the fixed .sitebar at the top of every EPQ page. */
+  padding-top: var(--sitebar);
+  background: var(--page);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  /* Anchored headings should not end up underneath the fixed bar. */
+  scroll-padding-top: calc(var(--sitebar) + 0.5rem);
+}
+
+/* ---------- fixed bar ---------- */
+.sitebar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--sitebar);
+  padding: 0 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+.sitebar-back {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.sitebar-back:hover { text-decoration: underline; }
+.sitebar-title { font-weight: 600; }
+.sitebar-draft {
+  padding: 0.05em 0.6em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- floating table of contents ---------- */
+.page-toc {
+  position: fixed;
+  top: calc(var(--sitebar) + 1.5rem);
+  right: 1.5rem;
+  z-index: 5;
+  width: 220px;
+  max-height: calc(100vh - var(--sitebar) - 3rem);
+  overflow-y: auto;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 1280px) {
+  .page-toc {
+    width: 190px;
+    right: 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 1120px) {
+  .page-toc {
+    width: 170px;
+    right: 0.75rem;
+    padding: 0.75rem 0.8rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 1020px) {
+  .page-toc { display: none; }
+}
+
+.page-toc .toc-title {
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-variant: small-caps;
+  color: var(--muted);
+}
+
+.page-toc .toc-list,
+.page-toc .toc-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page-toc .toc-list li { margin: 0 0 0.35rem; }
+
+.page-toc .toc-h3 {
+  padding-left: 0.8rem;
+  font-size: 0.8rem;
+}
+
+.page-toc .toc-sublist { margin-top: 0.25rem; }
+
+.page-toc .toc-list a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.page-toc .toc-list a:hover { color: var(--accent); }
+
+.page-toc .toc-active > a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 2px;
+}
+
+/* A white sheet on the grey page, as on the Ada site. */
+main {
+  max-width: 1040px;
+  margin: 2rem auto;
+  padding: 2.5rem 3rem 3rem;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+::selection { background: var(--accent-pale); color: var(--ink); }
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+h1, h2, h3, h4, p, li, footer, details, .placeholder, .widget, table.mat,
+.eqline, blockquote, pre {
+  max-width: var(--measure);
+}
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin: 0 0 1.25rem;
+}
+h2 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin: 3.25rem 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 2.5rem 0 0.6rem;
+}
+h4 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 2rem 0 0.5rem;
+}
+
+p, li {
+  color: var(--ink);
+}
+p { margin: 0 0 1rem; }
+li { margin-bottom: 0.25rem; }
+li::marker { color: var(--accent); }
+strong { font-weight: 600; }
+
+a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+a:hover { color: var(--accent); }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+/* Display equations: left-aligned with a fixed indent (LaTeX "fleqn" style),
+ * ending on the same right edge as the prose. */
+.katex-display {
+  margin: 1rem 0 1rem 2.5em;
+  max-width: calc(var(--measure) - 2.5em);
+  text-align: left;
+}
+
+code, kbd {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.05em 0.35em;
+  font-size: 0.85em;
+  font-family: var(--font-mono);
+}
+
+/* Terminal transcripts and ASCII diagrams from the markdown. */
+pre {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  font-family: var(--font-mono);
+}
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+blockquote {
+  margin: 1rem 0;
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 3px solid var(--border);
+  color: var(--ink-2);
+}
+
+/* ---------- controls ----------
+ * Ada-style pill buttons: heavy magenta border, bold magenta label, white
+ * fill, inverting to a solid magenta fill on hover.
+ */
+button {
+  font: 600 0.95rem/1.3 var(--font);
+  color: var(--accent);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.5em 1.35em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
+}
+/* Hover states are gated on a hover-capable pointer: on touch screens
+ * :hover sticks to the last tapped button, leaving it stuck in the
+ * inverted state until something else is tapped. */
+@media (hover: hover) {
+  button:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+button.primary,
+button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+@media (hover: hover) {
+  button.primary:hover,
+  button[aria-pressed="true"]:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+}
+button:disabled {
+  color: var(--muted);
+  background: var(--surface);
+  border-color: var(--border);
+  cursor: not-allowed;
+}
+
+input[type=number] {
+  font: 400 0.95rem/1.3 var(--font);
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--ink-2);
+  border-radius: 8px;
+  padding: 0.35em 0.6em;
+  width: 6.5em;
+}
+input[type=number]:focus { border-color: var(--accent); }
+
+label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ---------- layout helpers ---------- */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+.scroller { overflow-x: auto; padding-bottom: 0.5rem; }
+
+.placeholder,
+.widget {
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.placeholder {
+  color: var(--muted);
+  border: 1px dashed var(--border);
+}
+
+.widget {
+  border: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+.widget > :first-child { margin-top: 0; }
+.widget > :last-child { margin-bottom: 0; }
+
+/* The face montage is exactly one measure wide, so let it use the full box
+ * width while the tab row keeps the usual inset. */
+.widget--flush { padding-inline: 0; }
+.widget--flush > .row,
+.widget--flush .widget-inset { padding-inline: 1.25rem; }
+
+.placeholder.centred {
+  margin: 1.5rem 0;
+  text-align: center;
+  font-style: italic;
+}
+
+/* The "what this project needs" block at the top of an outline: machine,
+   software, downloads, and whether code is involved. Python is the one that
+   changes what a student has to learn, so it takes the accent colour. */
+.needs {
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface-2);
+  font-size: 0.9rem;
+}
+.needs.python { border-left-color: var(--accent); }
+.needs-title { margin: 0 0 0.65rem; font-weight: 600; }
+.needs dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.1rem;
+}
+.needs dt { color: var(--muted); }
+.needs dd { margin: 0; }
+.needs-more { margin: 0.75rem 0 0; color: var(--muted); }
+
+@media (max-width: 34rem) {
+  .needs dl { grid-template-columns: 1fr; gap: 0.1rem 0; }
+  .needs dt { margin-top: 0.45rem; }
+}
+
+/* ---------- montages ---------- */
+.montage {
+  display: grid;
+  grid-template-columns: repeat(11, var(--tile-size));
+  gap: var(--tile-gap);
+  width: max-content;
+}
+.tile { width: var(--tile-size); }
+.tile .lbl {
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tile .img {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  background-repeat: no-repeat;
+}
+.lbl.neutral { color: var(--c-neutral); }
+.lbl.smiling { color: var(--c-smiling); }
+.lbl.ok { color: var(--good); }
+.lbl.err { color: var(--bad); font-weight: 600; }
+
+/* ---------- feature selector ---------- */
+canvas[id^="selCanvas"] {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  touch-action: none;
+  cursor: crosshair;
+  display: block;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.75em;
+  font-size: 0.9rem;
+}
+.chip .sw {
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 2px;
+  border: 1px solid rgba(128, 128, 128, 0.55);
+}
+.chip .clear { margin-left: 0.1em; opacity: 0.6; }
+.chip .clear:hover { opacity: 1; }
+.chip.empty .sw { opacity: 0.3; }
+.eqline {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  margin: 0.5rem 0;
+}
+
+/* ---------- fit-a-line sliders ---------- */
+.sliders { gap: 1.6rem; }
+.sliders label { display: inline-flex; align-items: center; gap: 0.5em; }
+.sliders input[type="range"] {
+  width: 170px;
+  accent-color: var(--accent);
+}
+.slval {
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2em;
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- charts ---------- */
+.panelgrid { display: flex; flex-wrap: wrap; gap: 12px; }
+svg text {
+  fill: var(--muted);
+  font: 400 11px var(--font);
+}
+svg .axisline { stroke: var(--border); stroke-width: 1; }
+svg .gridline { stroke: var(--border-soft); stroke-width: 0.5; opacity: 0.8; }
+svg .neutral { stroke: var(--c-neutral); stroke-width: 1.4; fill: none; }
+svg .smiling { stroke: var(--c-smiling); stroke-width: 1.4; fill: none; }
+svg text.arrowlabel { stroke: none; font-weight: 600; }
+svg text.arrowlabel.neutral { fill: var(--c-neutral); }
+svg text.arrowlabel.smiling { fill: var(--c-smiling); }
+svg .sse { stroke: var(--accent); stroke-width: 2; fill: none; }
+svg .boundary { stroke: var(--boundary); stroke-width: 1.6; }
+
+.legend {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.4rem 0;
+}
+.legend .mark { font-weight: 700; }
+
+/* ---------- tables & statistics ---------- */
+table.mat { margin: 0.75rem 0; }
+table.mat th, table.mat td {
+  padding: 0.45em 1em;
+  text-align: right;
+}
+table.mat th { text-align: center; color: var(--ink-2); font-size: 0.85rem; }
+table.mat td.diag { font-weight: 600; color: var(--accent); }
+
+.stat {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.5rem;
+  margin: 0.75rem 1rem 0.75rem 0;
+  vertical-align: top;
+}
+.stat .big {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent);
+}
+.stat .sub { font-size: 0.82rem; color: var(--muted); }
+
+/* ---------- expanders ---------- */
+details {
+  margin: 1.5rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0 1.25rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ink);
+  padding: 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  margin-left: auto;
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+details[open] summary::after { transform: rotate(225deg); }
+details[open] summary {
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 1rem;
+}
+details > *:last-child { margin-bottom: 1rem; }
+details img {
+  max-width: 100%;
+  border-radius: var(--radius);
+  margin-top: 0.6rem;
+}
+
+/* ---------- editorial marks ----------
+ * Word comments arrive as <span class="sidenote"> markers sitting exactly where
+ * the comment was anchored. Where there is room (a wide window) the note is
+ * floated out into the right margin beside the sentence it refers to, in the
+ * manner of a Tufte sidenote; in a narrow window it falls back to an inline
+ * callout so that nothing is hidden.
+ */
+.sidenote {
+  display: block;
+  margin: 0.7rem 0 1.1rem;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  border-left: 3px solid var(--accent-pale);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.sidenote strong { color: var(--ink-2); font-weight: 600; }
+.sidenote a { word-break: break-word; }
+
+@media (min-width: 1220px) {
+  /* Widen the sheet so that the notes have a margin to live in. The prose
+   * keeps its --measure width; the notes sit in the space to the right of it,
+   * so they never shorten a line of text. */
+  body.sidenotes main { max-width: 1180px; }
+
+  body.sidenotes .sidenote {
+    float: right;
+    clear: right;
+    width: 16.5rem;
+    /* The note's containing block is the paragraph, which is only --measure
+     * wide, so the negative right margin is what lifts the note out of the
+     * text column and into the margin. 18rem = 16.5rem note + 1.5rem gap. */
+    margin: 0.15rem -18rem 1.25rem 0;
+    padding: 0.35rem 0 0;
+    border-left: none;
+    border-top: 2px solid var(--accent-pale);
+    font-size: 0.8rem;
+  }
+}
+
+/* Nothing may push the sheet sideways: an image never exceeds its container.
+ * This is the only rule that reaches an <img> inside a table cell. */
+img { max-width: 100%; height: auto; }
+
+/* All tables share the same basic look, including tables nested inside
+ * expanders. The .doc variant below only changes layout-specific details. */
+main table {
+  border-collapse: collapse;
+  max-width: 100%;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+main table th,
+main table td {
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.6rem;
+  vertical-align: top;
+  text-align: left;
+}
+main table th { background: var(--surface-2); }
+
+/* Laid-out tables from the Word sources (screenshots side by side, etc.).
+ * Fixed layout and a definite width are both needed: with automatic layout
+ * the browser sizes the columns from the images' natural width, so two 1200px
+ * screenshots would make the table 2400px wide and overflow the page. */
+table.doc {
+  width: 100%;
+  max-width: var(--measure);
+  table-layout: fixed;
+  font-size: 1rem;
+}
+table.doc th, table.doc td { padding: 0.4rem 0.6rem; }
+table.doc p:last-child { margin-bottom: 0; }
+table.doc img { margin: 0; }
+
+/* ---------- figures ---------- */
+main > img, main > p > img {
+  display: block;
+  max-width: min(100%, var(--measure));
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: var(--radius);
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  main {
+    margin: 0;
+    padding: 1.5rem 1.25rem 2.5rem;
+    border: none;
+    border-radius: 0;
+  }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.4rem; }
+}
