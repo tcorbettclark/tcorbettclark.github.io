@@ -1,0 +1,15 @@
+/* Deliberately has the *wrong* rule set for the reproduction: this file is
+ * loaded with a hash that belongs to cache-test-applied.css, so the browser
+ * refuses it. If you can see the red box on /cache-test.html, the fix has
+ * broken and the stale sheet somehow loaded. */
+.probe-stale {
+  background: #fdecea;
+  border-left: 6px solid #c62828;
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+}
+.probe-stale::after {
+  content: " ✗ this stylesheet was applied, which should be impossible";
+  color: #c62828;
+  font-weight: 600;
+}

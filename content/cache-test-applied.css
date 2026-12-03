@@ -1,0 +1,12 @@
+/* The control: this file is loaded with its own correct hash, so it applies. */
+.probe-applied {
+  background: #eaf7ef;
+  border-left: 6px solid #2e7d32;
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+}
+.probe-applied::after {
+  content: " ✓ this stylesheet was applied";
+  color: #2e7d32;
+  font-weight: 600;
+}
