@@ -38,18 +38,18 @@ function sigmoidStep(X, t, eta, w) {
   return sse;
 }
 
-/** Full gradient-descent run (reference implementation built on sigmoidStep).
- *  randn: () => standard-normal sample. Returns {w, history:[[iter,sse],...]}. */
-function sigmoidLearn(X, t, eta, iters, randn) {
-  const w = new Float64Array(X.length + 1);
-  for (let i = 0; i < w.length; i++) w[i] = randn();
-  const history = [];
-  const step = Math.max(Math.floor(iters / 20), 1);
-  for (let iter = 1; iter <= iters; iter++) {
-    const sse = sigmoidStep(X, t, eta, w);
-    if (iter % step === 0) history.push([iter, sse]);
+/** Half-sum-of-squares error of w on (X, t). Does not modify w. */
+function sigmoidSSE(X, t, w) {
+  const nf = X.length, n = t.length;
+  let sse = 0;
+  for (let k = 0; k < n; k++) {
+    let a = w[nf];
+    for (let f = 0; f < nf; f++) a += w[f] * X[f][k];
+    const q = 1 / (1 + Math.exp(-a));
+    const delta = t[k] - q;
+    sse += 0.5 * delta * delta;
   }
-  return { w, history };
+  return sse;
 }
 
 /** Threshold the linear discriminant at zero. Returns Uint8Array of 0/1. */

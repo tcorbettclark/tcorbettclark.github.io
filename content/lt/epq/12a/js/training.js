@@ -234,10 +234,24 @@
       frameCount++;
       const target = Math.min(m.iters, startIter + Math.floor(frameCount * ANIM_RATE / 60));
       while (m.iter < target) {
+        /* sigmoidStep returns the error of the weights *before* applying its
+         * update, so the step that raises iter to n+1 measures w_n: label
+         * that point n, i.e. the state before that iteration. */
+        const label = m.iter;
         m.iter++;
         const sse = sigmoidStep(X, DATA.cTrain, eta, m.w);
-        if (m.iter <= 30 || m.iter % recEvery === 0 || m.iter === m.iters) {
-          m.history.push([m.iter, sse]);
+        if (label <= 30 || label % recEvery === 0) {
+          m.history.push([label, sse]);
+        }
+      }
+
+      /* The loop only ever measures states before an update, so a finished run
+       * would stop at iters-1 — measure the state after the final update once
+       * to close the chart at iters. Idempotent across frames and resumes. */
+      if (m.iter >= m.iters) {
+        const last = m.history.length ? m.history[m.history.length - 1][0] : -1;
+        if (last < m.iters) {
+          m.history.push([m.iters, sigmoidSSE(X, DATA.cTrain, m.w)]);
         }
       }
 
