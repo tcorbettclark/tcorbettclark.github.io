@@ -1,8 +1,0 @@
-{# The back link is relative to this file's own directory (projects/), so the
-   same href is right whichever page includes it: the projects index includes
-   it as "_header.html", the six outlines as "../_header.html". #}
-<header class="sitebar">
-  {% if not hide_back %}<a class="sitebar-back" href="{{ '.' | rel_to_abs_path }}">&#8592; Example AI EPQ Projects</a>{% endif %}
-  {% if hide_back %}<span class="sitebar-title">Example AI EPQ Projects</span>{% endif %}
-  <span class="sitebar-draft">Draft</span>
-</header>

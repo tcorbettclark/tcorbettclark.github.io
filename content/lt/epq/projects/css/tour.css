@@ -11,7 +11,9 @@ body.tour {
   height: 100vh;
   height: 100dvh;
   margin: 0;
-  padding-top: 0;
+  /* Leaves room for the fixed .sitebar, as on every other EPQ page: the deck
+   * then fills exactly the rest of the viewport. */
+  padding-top: var(--sitebar);
   background: var(--page);
   color: var(--ink);
   font-family: var(--font);
