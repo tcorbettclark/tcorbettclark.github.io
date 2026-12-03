@@ -350,9 +350,14 @@ button {
   transition: background-color 0.15s ease, color 0.15s ease,
     border-color 0.15s ease;
 }
-button:hover {
-  background: var(--accent);
-  color: var(--on-accent);
+/* Hover states are gated on a hover-capable pointer: on touch screens
+ * :hover sticks to the last tapped button, leaving it stuck in the
+ * inverted state until something else is tapped. */
+@media (hover: hover) {
+  button:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
 }
 button.primary,
 button[aria-pressed="true"] {
@@ -360,10 +365,12 @@ button[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--on-accent);
 }
-button.primary:hover,
-button[aria-pressed="true"]:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
+@media (hover: hover) {
+  button.primary:hover,
+  button[aria-pressed="true"]:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
 }
 button:disabled {
   color: var(--muted);
