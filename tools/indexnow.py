@@ -3,26 +3,34 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Submit URLs to IndexNow (Bing, Yandex, Seznam, Naver).
+"""Submit changed URLs to IndexNow (Bing, Yandex, Seznam, Naver).
 
-With no arguments, submits every URL in the sitemap. Pass URLs to submit
-just those. This is only a crawl hint: it does not guarantee indexing, and
-Google does not take part in IndexNow.
+With no arguments, submits the sitemap URLs whose published files changed in
+docs/ since the submission recorded in tools/indexnow-state.json. Pass URLs to
+submit just those, or --all for the whole sitemap.
 
-Run it after the site has actually published, because the engines fetch the
-key file over HTTPS before they will believe the submission.
+This is only a crawl hint: it does not guarantee indexing, and Google does not
+take part in IndexNow.
+
+Run it after the site has published, because the engines fetch the key file
+over HTTPS before they will believe the submission.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import tomllib
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
-CONTENT = Path(__file__).resolve().parent.parent / "content"
+REPO = Path(__file__).resolve().parent.parent
+CONTENT = REPO / "content"
+STATE = REPO / "tools/indexnow-state.json"
+LOG = REPO / "tools/indexnow-log.jsonl"
 
 # The key is public by design: it is published at <SITE>/<KEY>.txt and the
 # engines fetch that file to prove we control the host. Keep the two in step.
@@ -41,16 +49,77 @@ STATUSES = {
 }
 
 
+def git(*args: str) -> str:
+    """Run one git command in the repository, returning its stdout."""
+    result = subprocess.run(
+        ["git", *args], cwd=REPO, capture_output=True, text=True, check=False
+    )
+    if result.returncode != 0:
+        raise SystemExit(f"git {' '.join(args)} failed: {result.stderr.strip()}")
+    return result.stdout
+
+
 def site_url() -> str:
     """The site's base URL, from the template data."""
     config = tomllib.loads((CONTENT / "_config.toml").read_text(encoding="utf-8"))
     return config["SITEURL"].rstrip("/")
 
 
-def sitemap_urls(site: str) -> list[str]:
-    """Every URL listed in the sitemap, in file order."""
+def sitemap_paths() -> list[str]:
+    """Every path the sitemap lists, in file order."""
     data = tomllib.loads((CONTENT / "_sitemap.toml").read_text(encoding="utf-8"))
-    return [f"{site}{path}" for path in data["SITEMAP_FILENAMES"]]
+    return data["SITEMAP_FILENAMES"]
+
+
+def url_for_path(path: str) -> str:
+    """The URL a published file is served at. Only called with docs/-relative paths."""
+    if path == "index.html":
+        return "/"
+    if path.endswith("/index.html"):
+        return "/" + path[: -len("index.html")]
+    return f"/{path}"
+
+
+def changed_paths(since: str, until: str) -> list[str]:
+    """Files under docs/ added or modified between two commits."""
+    output = git("diff", "--name-only", "--diff-filter=d", since, until, "--", "docs/")
+    return [line[len("docs/") :] for line in output.splitlines() if line.startswith("docs/")]
+
+
+def changed_urls(site: str, since: str, until: str) -> list[str]:
+    """Changed pages, in sitemap order, so that assets and excluded pages never go."""
+    changed = {url_for_path(path) for path in changed_paths(since, until)}
+    return [f"{site}{path}" for path in sitemap_paths() if path in changed]
+
+
+def load_state() -> dict:
+    """What the last submission recorded, or an empty state on the first run."""
+    if not STATE.exists():
+        return {}
+    return json.loads(STATE.read_text(encoding="utf-8"))
+
+
+def record(commit: str, urls: list[str], status: int | str) -> None:
+    """Log the attempt, and remember the commit to diff against next time."""
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    with LOG.open("a", encoding="utf-8") as log:
+        log.write(
+            json.dumps({"at": now, "commit": commit, "status": status, "urls": urls})
+            + "\n"
+        )
+    accepted = status in (200, 202, "marked")
+    if accepted:
+        STATE.write_text(
+            json.dumps({"last_submit": now, "commit": commit, "status": status}, indent=2)
+            + "\n",
+            encoding="utf-8",
+        )
+    stamp = now[:19].replace("T", " ")
+    message = f"IndexNow: record {status} for {len(urls)} URL(s) at {stamp}"
+    git("add", "--", str(STATE.relative_to(REPO)), str(LOG.relative_to(REPO)))
+    git("commit", "-m", message)
+    print(f"committed: {message}")
+    print(f"next run diffs docs/ from {commit[:12] if accepted else 'the same commit'}")
 
 
 def check_key_file() -> None:
@@ -77,7 +146,7 @@ def check_key_live(key_location: str) -> str:
     return "key file is live but does not contain the key: check what is published"
 
 
-def submit(site: str, urls: list[str], *, dry_run: bool) -> None:
+def submit(site: str, urls: list[str], *, dry_run: bool) -> int:
     """POST one batch of URLs, and explain the response."""
     if len(urls) > MAX_URLS:
         raise SystemExit(f"{len(urls)} URLs exceeds the {MAX_URLS} per request limit")
@@ -95,7 +164,7 @@ def submit(site: str, urls: list[str], *, dry_run: bool) -> None:
     print(body)
     if dry_run:
         print("(dry run: nothing sent)")
-        return
+        return 0
 
     request = urllib.request.Request(
         ENDPOINT,
@@ -111,21 +180,55 @@ def submit(site: str, urls: list[str], *, dry_run: bool) -> None:
     print(f"HTTP {status}: {STATUSES.get(status, 'unexpected response')}")
     if status == 202:
         print(check_key_live(key_location))
-    if status not in (200, 202):
-        raise SystemExit(1)
+    return status
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("urls", nargs="*", help="URLs to submit (default: the whole sitemap)")
+    parser.add_argument("urls", nargs="*", help="URLs to submit (default: what changed)")
+    parser.add_argument("--all", action="store_true", help="submit the whole sitemap")
+    parser.add_argument(
+        "--mark",
+        action="store_true",
+        help="record HEAD as the baseline without submitting anything",
+    )
     parser.add_argument("--dry-run", action="store_true", help="print the request, send nothing")
     args = parser.parse_args()
 
     site = site_url()
-    urls = args.urls or sitemap_urls(site)
-    print(f"{len(urls)} URL(s) for {site}")
+    head = git("rev-parse", "HEAD").strip()
+    state = load_state()
+
+    if args.mark:
+        if args.urls or args.all:
+            raise SystemExit("--mark submits nothing, so drop the URLs and --all")
+        record(head, [], "marked")
+        return
+
+    if args.urls:
+        urls = args.urls
+        print(f"{len(urls)} URL(s) given")
+    elif args.all or not state.get("commit"):
+        urls = [f"{site}{path}" for path in sitemap_paths()]
+        reason = "--all" if args.all else "no recorded submission, so the whole sitemap"
+        print(f"{len(urls)} URL(s) for {site} ({reason})")
+    else:
+        urls = changed_urls(site, state["commit"], head)
+        print(f"{site}: docs/ changed since {state['commit'][:12]} ({state['last_submit']})")
+        if not urls:
+            print("nothing to submit")
+            return
+        print(f"{len(urls)} changed URL(s)")
+        for url in urls:
+            print(f"  {url}")
+
     check_key_file()
-    submit(site, urls, dry_run=args.dry_run)
+    status = submit(site, urls, dry_run=args.dry_run)
+    if args.dry_run:
+        return
+    record(head, urls, status)
+    if status not in (200, 202):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
