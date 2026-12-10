@@ -12,7 +12,6 @@ SITEMAP_FILENAMES = [
     "/interests/maths-problems/problem-3/",
     "/interests/maths-problems/problem-3/solution.pdf",
     "/interests/skiing.html",
-    "/lt/",
     "/lt/epq/",
     "/lt/epq/12a/",
     "/lt/epq/12b/",
@@ -43,11 +42,13 @@ SITEMAP_FILENAMES = [
 ]
 
 # Published, but deliberately not indexed: error and draft pages, a scratch page,
-# and a redirect stub. Listed here so that tools/indexnow.py --check can tell a
-# deliberate omission from an oversight.
+# a redirect stub, and the /lt/ hub, which exists only so that a crawler meeting
+# the intermediate directory finds a page instead of a 404. Listed here so that
+# tools/indexnow.py --check can tell a deliberate omission from an oversight.
 SITEMAP_EXCLUDED = [
     "/404.html",
     "/cache-test.html",
+    "/lt/",
     "/lt/limerick.html",
     "/wip.html",
 ]
