@@ -389,11 +389,7 @@ Hence it is a template:
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     {%- for p in SITEMAP_FILENAMES %}
     <url>
-        <loc>{{ SITEURL }}/{{ p.name }}</loc>
-        <changefreq>{{ p.change_frequency or "monthly" }}</changefreq>
-        {%- if p.last_mod %}
-        <lastmod>{{ p.last_mod }}</lastmod>
-        {%- endif %}
+        <loc>{{ SITEURL }}{{ p }}</loc>
     </url>
     {%- endfor %}
 </urlset>
@@ -401,20 +397,61 @@ Hence it is a template:
 
 (Unlike HTML, XML is not automatically tidied by AWG, hence the few "`{%-`" [whitespace control](https://jinja.palletsprojects.com/en/stable/templates/#whitespace-control) indicators to indent the output.)
 
-The data describing the set of URLs which should be indexed is kept in `_sitemap.toml`. For example:
+The data is a plain list of paths in `_sitemap.toml`, which is merged into the template data like any other TOML file:
 
 ```toml
-[[SITEMAP_FILENAMES]]
-name = "index.html"
-change_frequency = "monthly"
-
-[[SITEMAP_FILENAMES]]
-name = "/index.html"
-change_frequency = "weekly"
+SITEMAP_FILENAMES = [
+    "/",
+    "/about.html",
+    "/lt/",
+]
 ```
 
-This isn't too cumbersomb to maintain (e.g. by listing all candidates with `ls -1 **.html`).
-It is also possible to put the different entries in different `.toml` files in respective directories.
+There are no `changefreq` or `priority` elements: Google ignores both, and it only trusts `lastmod` when it is consistently accurate, so a list of bare URLs is the honest option.
+
+The list is maintained by hand, which makes it the one thing here that can drift silently: a page can exist without being listed, and nothing complains.
+Because AWG merges every `.toml` file in the content tree (and aborts if a key repeats), such a list could also move alongside the pages it describes, with a distinct name in each file.
+
+## Telling search engines that pages changed
+
+A sitemap lists URLs, but it says nothing about *when* one of them changed.
+[IndexNow](https://www.indexnow.org/) fills that gap, for the engines which take part.
+
+There is no account and no API key: the key is a file you publish.
+Choose a string (32 hex characters, here), serve it as `<key>.txt` at the root with the key itself as the file's content, and the engines fetch it to check that you control the host.
+
+```text
+https://corbettclark.com/2a5166ff6de219dd89cb3326b50e178d.txt
+```
+
+Then a single POST says which URLs to look at:
+
+```JSON
+{
+  "host": "corbettclark.com",
+  "key": "2a5166ff6de219dd89cb3326b50e178d",
+  "keyLocation": "https://corbettclark.com/2a5166ff6de219dd89cb3326b50e178d.txt",
+  "urlList": [
+    "https://corbettclark.com/lt/",
+    "https://corbettclark.com/lt/epq/12b/"
+  ]
+}
+```
+
+`tools/indexnow.py` sends it.
+With no arguments it submits every URL in `_sitemap.toml`; pass URLs to submit just those.
+The shared endpoint `api.indexnow.org` fans the request out to Bing, Yandex, Seznam, and Naver.
+
+**Google does not take part in IndexNow**, so this is an addition rather than a replacement: the sitemap and [Search Console](https://search.google.com/search-console) remain how Google is told.
+
+Three things I learned the hard way:
+
+- Submit only the URLs which changed. Repeating the same list does not help, and eventually earns a `429`.
+- Run it *after* the deploy. The engines check the key file over HTTPS, so a ping during publishing earns a `403`.
+- Treat `202` as pending rather than done: the URL was accepted, but the key had not been validated yet.
+
+One request carries at most 10,000 URLs, which is far more than this site has.
+The key is public by design, and it proves control of the host only for as long as `<key>.txt` keeps serving it.
 
 ## Validation
 
