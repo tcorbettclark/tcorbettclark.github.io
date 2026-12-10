@@ -86,10 +86,19 @@ def changed_paths(since: str, until: str) -> list[str]:
     return [line[len("docs/") :] for line in output.splitlines() if line.startswith("docs/")]
 
 
-def changed_urls(site: str, since: str, until: str) -> list[str]:
-    """Changed pages, in sitemap order, so that assets and excluded pages never go."""
-    changed = {url_for_path(path) for path in changed_paths(since, until)}
-    return [f"{site}{path}" for path in sitemap_paths() if path in changed]
+def changed_pages(since: str, until: str) -> dict[str, list[str]]:
+    """Changed sitemap paths, in sitemap order, with the docs/ files behind each."""
+    grouped: dict[str, list[str]] = {}
+    for path in changed_paths(since, until):
+        url = url_for_path(path)
+        grouped.setdefault(url, []).append(f"docs/{path}")
+    return {path: grouped[path] for path in sitemap_paths() if path in grouped}
+
+
+def doc_commits(since: str, until: str) -> list[str]:
+    """The commits in a range which changed published files."""
+    output = git("log", "--oneline", "--no-decorate", f"{since}..{until}", "--", "docs/")
+    return output.splitlines()
 
 
 def check_sitemap() -> None:
@@ -239,14 +248,20 @@ def main() -> None:
         reason = "--all" if args.all else "no recorded submission, so the whole sitemap"
         print(f"{len(urls)} URL(s) for {site} ({reason})")
     else:
-        urls = changed_urls(site, state["commit"], head)
+        pages = changed_pages(state["commit"], head)
         print(f"{site}: docs/ changed since {state['commit'][:12]} ({state['last_submit']})")
-        if not urls:
+        if not pages:
             print("nothing to submit")
             return
-        print(f"{len(urls)} changed URL(s)")
-        for url in urls:
-            print(f"  {url}")
+        urls = [f"{site}{path}" for path in pages]
+        print(f"{len(urls)} changed URL(s), from:")
+        for line in doc_commits(state["commit"], head):
+            print(f"  {line}")
+        print()
+        for path, files in pages.items():
+            print(f"  {site}{path}")
+            for file in files:
+                print(f"    {file}")
 
     check_key_file()
     status = submit(site, urls, dry_run=args.dry_run)
