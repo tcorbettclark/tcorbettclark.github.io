@@ -628,9 +628,11 @@ $$
             </p>
             <p>
               The list is maintained by hand, which makes it the one thing here that can drift silently: a page can
-              exist without being listed, and nothing complains. Because AWG merges every <code>.toml</code> file in
-              the content tree (and aborts if a key repeats), such a list could also move alongside the pages it
-              describes, with a distinct name in each file.
+              exist without being listed, and nothing complains. <code>SITEMAP_EXCLUDED</code> in the same file names
+              the pages which are published but deliberately not indexed (the 404 page, a scratch page, a redirect
+              stub), so <code>tools/indexnow.py --check</code> can report a real omission without also reporting those.
+              Because AWG merges every <code>.toml</code> file in the content tree (and aborts if a key repeats), such
+              a list could also move alongside the pages it describes, with a distinct name in each file.
             </p>
             <h2 id="telling-search-engines-that-pages-changed">
               Telling search engines that pages changed
