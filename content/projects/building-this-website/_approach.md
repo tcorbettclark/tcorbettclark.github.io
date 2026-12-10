@@ -439,14 +439,19 @@ Then a single POST says which URLs to look at:
 ```
 
 `tools/indexnow.py` sends it.
-With no arguments it submits every URL in `_sitemap.toml`; pass URLs to submit just those.
+With no arguments it works out what changed: it diffs `docs/` against the commit in `tools/indexnow-state.json`, then keeps only the paths the sitemap lists, so assets, deleted pages and the deliberately unlisted pages cannot be submitted.
+Pass URLs to submit just those, or `--all` for the whole sitemap.
 The shared endpoint `api.indexnow.org` fans the request out to Bing, Yandex, Seznam, and Naver.
+
+After each attempt the script appends a line to `tools/indexnow-log.jsonl` (time, commit, status, URLs), records the commit in `tools/indexnow-state.json` when the submission was accepted, and commits both.
+So the record of what was announced lives with the repository, and the next run has a marker to diff against.
+`--mark` sets that marker without sending anything, which is what to use after announcing a batch by hand.
 
 **Google does not take part in IndexNow**, so this is an addition rather than a replacement: the sitemap and [Search Console](https://search.google.com/search-console) remain how Google is told.
 
 Three things I learned the hard way:
 
-- Submit only the URLs which changed. Repeating the same list does not help, and eventually earns a `429`.
+- Submit only the URLs which changed. Repeating the same list does not help, and eventually earns a `429`, which is why the script diffs rather than replays.
 - Run it *after* the deploy. The engines check the key file over HTTPS, so a ping during publishing earns a `403`.
 - Treat `202` as pending rather than done: the URL was accepted, but the key had not been validated yet.
 
