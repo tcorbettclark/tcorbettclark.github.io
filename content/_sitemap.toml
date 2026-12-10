@@ -35,7 +35,19 @@ SITEMAP_FILENAMES = [
     "/projects/site-sweeper/",
     "/projects/ski-tripper.html",
     "/research/",
+    "/research/binary_classification_metrics.pdf",
     "/research/ica_extensions_pt1.pdf",
     "/research/ica_introduction.pdf",
+    "/research/model_for_novelty_detection.pdf",
     "/research/thesis.pdf",
+]
+
+# Published, but deliberately not indexed: error and draft pages, a scratch page,
+# and a redirect stub. Listed here so that tools/indexnow.py --check can tell a
+# deliberate omission from an oversight.
+SITEMAP_EXCLUDED = [
+    "/404.html",
+    "/cache-test.html",
+    "/lt/limerick.html",
+    "/wip.html",
 ]
