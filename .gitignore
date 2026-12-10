@@ -8,6 +8,10 @@ __pycache__/
 screenshots/
 canonical_links.txt
 
+# awg.py writes <page>.tidy.html beside any page html-tidy complains about.
+# They are review artifacts, not pages, so keep them out of the published site.
+*.tidy.html
+
 # epq-verifier: derived, rebuilt on demand
 tools/epq-verifier/reports/.judge-cache.json
 
