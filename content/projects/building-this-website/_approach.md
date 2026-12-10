@@ -410,6 +410,7 @@ SITEMAP_FILENAMES = [
 There are no `changefreq` or `priority` elements: Google ignores both, and it only trusts `lastmod` when it is consistently accurate, so a list of bare URLs is the honest option.
 
 The list is maintained by hand, which makes it the one thing here that can drift silently: a page can exist without being listed, and nothing complains.
+`SITEMAP_EXCLUDED` in the same file names the pages which are published but deliberately not indexed (the 404 page, a scratch page, a redirect stub), so `tools/indexnow.py --check` can report a real omission without also reporting those.
 Because AWG merges every `.toml` file in the content tree (and aborts if a key repeats), such a list could also move alongside the pages it describes, with a distinct name in each file.
 
 ## Telling search engines that pages changed
