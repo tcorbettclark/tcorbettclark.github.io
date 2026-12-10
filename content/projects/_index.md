@@ -8,8 +8,13 @@ I document [my setup](my-setup.html) so I can maintain and rebuild my computer m
 
 ## Parliamentary Research Assistant work
 
-I also help to create material on artificial intelligence for schools, collected under [learning and teaching material](/lt/):
+I also help to create material on artificial intelligence for schools:
 
 * [AI content for EPQ](/lt/epq/) - units on image analysis and deep learning, and on generative AI, with worked exercises and project briefs.
 * [Experimenting with LLMs](/lt/experimenting-with-llms/) - draft notes on using language models.
 * [N-gram tool](/lt/sampling.html) - sample text the way a language model does.
+
+### Relevant Python packages
+
+* [edu-ai-suite](https://github.com/tcorbettclark/edu-ai-suite) - a plain-Python teaching library for image features, tiny language models and LoRA fine-tuning.
+* [orange3-ai-suite](https://github.com/tcorbettclark/orange3-ai-suite) - ten [Orange](https://orangedatamining.com/) widgets over edu-ai-suite's features, language models and LoRA fine-tuning.
