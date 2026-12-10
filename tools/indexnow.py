@@ -92,6 +92,24 @@ def changed_urls(site: str, since: str, until: str) -> list[str]:
     return [f"{site}{path}" for path in sitemap_paths() if path in changed]
 
 
+def check_sitemap() -> None:
+    """Report drift between the sitemap and what docs/ actually publishes."""
+    data = tomllib.loads((CONTENT / "_sitemap.toml").read_text(encoding="utf-8"))
+    listed = data["SITEMAP_FILENAMES"]
+    excluded = set(data.get("SITEMAP_EXCLUDED", []))
+    published = git("ls-files", "docs").splitlines()
+    files = {url_for_path(path[len("docs/") :]) for path in published}
+    missing = [path for path in listed if path not in files]
+    unlisted = sorted(
+        url
+        for url in files - set(listed) - excluded
+        if url.endswith((".html", ".pdf")) or url.endswith("/")
+    )
+    print(f"{len(listed)} sitemap entries, {len(files)} published URLs")
+    print("listed but not published:", missing or "none")
+    print("published but not listed: ", unlisted or "none")
+
+
 def load_state() -> dict:
     """What the last submission recorded, or an empty state on the first run."""
     if not STATE.exists():
@@ -193,9 +211,17 @@ def main() -> None:
         help="record HEAD as the baseline without submitting anything",
     )
     parser.add_argument("--dry-run", action="store_true", help="print the request, send nothing")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="report sitemap drift against docs/, and submit nothing",
+    )
     args = parser.parse_args()
 
     site = site_url()
+    if args.check:
+        check_sitemap()
+        return
     head = git("rev-parse", "HEAD").strip()
     state = load_state()
 
