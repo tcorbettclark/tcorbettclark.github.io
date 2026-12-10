@@ -660,9 +660,18 @@ $$
 }
 </code></pre>
             <p>
-              <code>tools/indexnow.py</code> sends it. With no arguments it submits every URL in
-              <code>_sitemap.toml</code>; pass URLs to submit just those. The shared endpoint
-              <code>api.indexnow.org</code> fans the request out to Bing, Yandex, Seznam, and Naver.
+              <code>tools/indexnow.py</code> sends it. With no arguments it works out what changed: it diffs
+              <code>docs/</code> against the commit in <code>tools/indexnow-state.json</code>, then keeps only the
+              paths the sitemap lists, so assets, deleted pages and the deliberately unlisted pages cannot be
+              submitted. Pass URLs to submit just those, or <code>--all</code> for the whole sitemap. The shared
+              endpoint <code>api.indexnow.org</code> fans the request out to Bing, Yandex, Seznam, and Naver.
+            </p>
+            <p>
+              After each attempt the script appends a line to <code>tools/indexnow-log.jsonl</code> (time, commit,
+              status, URLs), records the commit in <code>tools/indexnow-state.json</code> when the submission was
+              accepted, and commits both. So the record of what was announced lives with the repository, and the next
+              run has a marker to diff against. <code>--mark</code> sets that marker without sending anything, which is
+              what to use after announcing a batch by hand.
             </p>
             <p>
               <strong>Google does not take part in IndexNow</strong>, so this is an addition rather than a replacement:
@@ -674,7 +683,7 @@ $$
             </p>
             <ul>
               <li>Submit only the URLs which changed. Repeating the same list does not help, and eventually earns a
-              <code>429</code>.
+              <code>429</code>, which is why the script diffs rather than replays.
               </li>
               <li>Run it <em>after</em> the deploy. The engines check the key file over HTTPS, so a ping during
               publishing earns a <code>403</code>.
