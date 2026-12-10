@@ -601,11 +601,7 @@ $$
 &lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
     {%- for p in SITEMAP_FILENAMES %}
     &lt;url&gt;
-        &lt;loc&gt;{{ SITEURL }}/{{ p.name }}&lt;/loc&gt;
-        &lt;changefreq&gt;{{ p.change_frequency or "monthly" }}&lt;/changefreq&gt;
-        {%- if p.last_mod %}
-        &lt;lastmod&gt;{{ p.last_mod }}&lt;/lastmod&gt;
-        {%- endif %}
+        &lt;loc&gt;{{ SITEURL }}{{ p }}&lt;/loc&gt;
     &lt;/url&gt;
     {%- endfor %}
 &lt;/urlset&gt;
@@ -616,21 +612,81 @@ $$
               indicators to indent the output.)
             </p>
             <p>
-              The data describing the set of URLs which should be indexed is kept in <code>_sitemap.toml</code>. For
-              example:
+              The data is a plain list of paths in <code>_sitemap.toml</code>, which is merged into the template data
+              like any other TOML file:
             </p>
-            <pre><code class="language-toml">[[SITEMAP_FILENAMES]]
-name = "index.html"
-change_frequency = "monthly"
-
-[[SITEMAP_FILENAMES]]
-name = "/index.html"
-change_frequency = "weekly"
+            <pre><code class="language-toml">SITEMAP_FILENAMES = [
+    "/",
+    "/about.html",
+    "/lt/",
+]
 </code></pre>
             <p>
-              This isn’t too cumbersomb to maintain (e.g. by listing all candidates with <code>ls -1 **.html</code>).
-              It is also possible to put the different entries in different <code>.toml</code> files in respective
-              directories.
+              There are no <code>changefreq</code> or <code>priority</code> elements: Google ignores both, and it only
+              trusts <code>lastmod</code> when it is consistently accurate, so a list of bare URLs is the honest
+              option.
+            </p>
+            <p>
+              The list is maintained by hand, which makes it the one thing here that can drift silently: a page can
+              exist without being listed, and nothing complains. Because AWG merges every <code>.toml</code> file in
+              the content tree (and aborts if a key repeats), such a list could also move alongside the pages it
+              describes, with a distinct name in each file.
+            </p>
+            <h2 id="telling-search-engines-that-pages-changed">
+              Telling search engines that pages changed
+            </h2>
+            <p>
+              A sitemap lists URLs, but it says nothing about <em>when</em> one of them changed. <a href=
+              "https://www.indexnow.org/">IndexNow</a> fills that gap, for the engines which take part.
+            </p>
+            <p>
+              There is no account and no API key: the key is a file you publish. Choose a string (32 hex characters,
+              here), serve it as <code>&lt;key&gt;.txt</code> at the root with the key itself as the file’s content,
+              and the engines fetch it to check that you control the host.
+            </p>
+            <pre><code class="language-text">https://corbettclark.com/2a5166ff6de219dd89cb3326b50e178d.txt
+</code></pre>
+            <p>
+              Then a single POST says which URLs to look at:
+            </p>
+            <pre><code class="language-JSON">{
+  "host": "corbettclark.com",
+  "key": "2a5166ff6de219dd89cb3326b50e178d",
+  "keyLocation": "https://corbettclark.com/2a5166ff6de219dd89cb3326b50e178d.txt",
+  "urlList": [
+    "https://corbettclark.com/lt/",
+    "https://corbettclark.com/lt/epq/12b/"
+  ]
+}
+</code></pre>
+            <p>
+              <code>tools/indexnow.py</code> sends it. With no arguments it submits every URL in
+              <code>_sitemap.toml</code>; pass URLs to submit just those. The shared endpoint
+              <code>api.indexnow.org</code> fans the request out to Bing, Yandex, Seznam, and Naver.
+            </p>
+            <p>
+              <strong>Google does not take part in IndexNow</strong>, so this is an addition rather than a replacement:
+              the sitemap and <a href="https://search.google.com/search-console">Search Console</a> remain how Google
+              is told.
+            </p>
+            <p>
+              Three things I learned the hard way:
+            </p>
+            <ul>
+              <li>Submit only the URLs which changed. Repeating the same list does not help, and eventually earns a
+              <code>429</code>.
+              </li>
+              <li>Run it <em>after</em> the deploy. The engines check the key file over HTTPS, so a ping during
+              publishing earns a <code>403</code>.
+              </li>
+              <li>Treat <code>202</code> as pending rather than done: the URL was accepted, but the key had not been
+              validated yet.
+              </li>
+            </ul>
+            <p>
+              One request carries at most 10,000 URLs, which is far more than this site has. The key is public by
+              design, and it proves control of the host only for as long as <code>&lt;key&gt;.txt</code> keeps serving
+              it.
             </p>
             <h2 id="validation">
               Validation
