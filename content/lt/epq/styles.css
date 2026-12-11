@@ -135,22 +135,16 @@ html {
   color: var(--ink-2);
 }
 .sitebar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
 }
 .sitebar-back:hover { text-decoration: underline; }
+.sitebar-icon { display: block; }
 .sitebar-title { font-weight: 600; }
-.sitebar-draft {
-  padding: 0.05em 0.6em;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
 
 /* ---------- floating table of contents ---------- */
 .page-toc {

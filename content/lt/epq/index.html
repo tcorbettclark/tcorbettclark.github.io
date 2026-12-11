@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="{{ 'styles.css' | rel_to_abs_path }}?v={{ 'styles.css' | sha | urlencode }}" integrity="sha384-{{ 'styles.css' | sha }}">
 </head>
 <body>
-{% set hide_back = true %}{% include "_header.html" %}
+{% set is_root = true %}{% include "_header.html" %}
 <main>
 <h1>AI content for an EPQ</h1>
 

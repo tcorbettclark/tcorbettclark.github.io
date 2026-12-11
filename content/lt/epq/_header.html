@@ -1,11 +1,13 @@
 {# Fixed bar shared by every EPQ page. The pages are standalone, so this is
-   included rather than inherited. Set hide_back before including it on the
-   index page, where the back link would point at itself.
+   included rather than inherited. Set is_root before including it on the index
+   page, where the icon becomes a house pointing at the page you are already on
+   (a reload) instead of a back arrow.
 
-   The back link is relative to this file's own directory (lt/epq/), so the
-   same href is right whichever page includes it. #}
+   The href is relative to this file's own directory (lt/epq/), so the same
+   value is right whichever page includes it. #}
 <header class="sitebar">
-  {% if not hide_back %}<a class="sitebar-back" href="{{ '.' | rel_to_abs_path }}/">&#8592; EPQ</a>{% endif %}
-  <span class="sitebar-title">EPQ on AI</span>
-  <span class="sitebar-draft">Draft</span>
+  <a class="sitebar-back" href="{{ '.' | rel_to_abs_path }}/"{% if is_root %} aria-current="page"{% endif %}>
+    {% if is_root %}<svg class="sitebar-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9h13v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% else %}<svg class="sitebar-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M19 12H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}
+    <span class="sitebar-title">AI content for an EPQ</span>
+  </a>
 </header>
