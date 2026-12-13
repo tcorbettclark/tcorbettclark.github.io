@@ -61,7 +61,7 @@ It is easy for us to look at an image and identify features such as whether teet
 
 We will use a simple method to calculate features of an image that are correlated with smiling. To do this, we will select different rectangles within the image, and use the average pixel value within each rectangle as a feature to our model.
 
-#### Task
+### Task: choose your features
 
 Select a set of rectangles for the features: each rectangle should identify a face region which *differs* between the two classes. The feature computed from each rectangle is its **mean grey level**.
 
@@ -111,7 +111,7 @@ $$w_1 x_1 + w_2 x_2 + b = 0$$
 
 This line is called the *decision boundary*, because it is where the classification flips from one class to the other. On one side of the line the expression is positive (the red arrow), on the other side it is negative (the blue arrow).
 
-#### Task
+### Task: fit the boundary by hand
 
 Move the sliders to change $w_1$, $w_2$ and $b$, and try to find the line that classifies as much of the training set correctly as possible.
 

@@ -114,6 +114,12 @@ body.tour {
   font-size: clamp(2rem, 4.4vw, 3.6rem);
 }
 
+/* The closing slide's "End" is a section heading (there is only one h1),
+ * but keeps the title size. */
+.slide--end h2 {
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+}
+
 .lede {
   margin: 0;
   font-size: clamp(1rem, 1.5vw, 1.25rem);
