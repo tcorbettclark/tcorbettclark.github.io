@@ -443,6 +443,9 @@
     .site-name a {
         color: #fff;
         text-decoration: none;
+        /* One name: never break it after the hyphen. ASCII hyphen in the data,
+           so the same string is what readers type and search engines index. */
+        white-space: nowrap;
     }
 
     .site-name a:hover {
