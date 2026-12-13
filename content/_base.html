@@ -49,7 +49,7 @@
         <meta name="theme-color" content="#fafaf8">
         {% block extra_meta %}{% endblock extra_meta %}
 
-        <title>{{ SITENAME }}</title>
+        <title>{% block doc_title %}{{ self.title()|trim }} · {{ SITENAME }}{% endblock doc_title %}</title>
 
         <link rel="canonical" href="{{ SITEURL | canonical }}">
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">

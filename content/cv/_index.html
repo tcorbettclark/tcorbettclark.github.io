@@ -1,9 +1,14 @@
 {% extends "../_base.html" %}
 
+
 {% block content %}
 <div class="page-layout">
     <main class="page-main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+        </nav>
         <article>
+            <h1 class="page-title">{% block title %}Curriculum vitae{% endblock title %}</h1>
             <div class="content">
                 {% include "_career-profile.html" %}
                 {% include "_experience.html" %}
