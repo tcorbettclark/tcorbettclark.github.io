@@ -7,6 +7,8 @@
      absolute path at build time. -->
     <base href="/lt/epq/12a/">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content=
+    "Unit 12a: build a linear classifier that tells a smiling face from a neutral one, then follow the same idea through to neurons and back-propagation.">
     <title>
       Image analysis and deep learning
     </title>
@@ -157,9 +159,9 @@
         will select different rectangles within the image, and use the average pixel value within each rectangle as a
         feature to our model.
       </p>
-      <h4>
-        Task
-      </h4>
+      <h3 id="task-choose-your-features">
+        Task: choose your features
+      </h3>
       <p>
         Select a set of rectangles for the features: each rectangle should identify a face region which
         <em>differs</em> between the two classes. The feature computed from each rectangle is its <strong>mean grey
@@ -261,9 +263,9 @@
         to the other. On one side of the line the expression is positive (the red arrow), on the other side it is
         negative (the blue arrow).
       </p>
-      <h4>
-        Task
-      </h4>
+      <h3 id="task-fit-the-boundary-by-hand">
+        Task: fit the boundary by hand
+      </h3>
       <p>
         Move the sliders to change <span class="math inline">w_1</span>, <span class="math inline">w_2</span> and
         <span class="math inline">b</span>, and try to find the line that classifies as much of the training set
