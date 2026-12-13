@@ -348,8 +348,14 @@ class Builder:
         @jinja2.pass_context
         def rel_to_abs_path(context, value):
             template_dir = pathlib.Path(context.name).parent
+            # normpath drops a trailing slash, so remember an explicit one and
+            # restore it: the slash is meaningful in a URL.
+            trailing_slash = value.endswith("/")
             resolved = os.path.normpath(pathlib.Path(template_dir) / value)
-            return "/" + resolved
+            path = "/" + resolved
+            if trailing_slash and not path.endswith("/"):
+                path += "/"
+            return path
 
         env.filters["rel_to_abs_path"] = rel_to_abs_path
 
