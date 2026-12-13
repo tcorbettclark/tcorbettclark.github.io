@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sample the next word the way a language model does: pick a corpus, a context of one to four words, and a temperature, and watch the text change.">
+<meta name="description" content="Choose a corpus, a context of one to four words and a temperature, then sample the next word. No neural network: the counts come straight from the text.">
 <style>
   body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background:#f4f5f7; color:#222; margin:0; }
   main { max-width: 920px; margin: 0 auto; padding: 18px 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
@@ -35,6 +35,8 @@
            border-radius:10px; padding:14px 18px; min-height:50px; margin-top:14px; }
   #story em { color:#999; }
   #story .w { white-space:nowrap; }
+  .page-head h1 { font-size: clamp(1.2rem, 2.4vw, 1.4rem); margin: 0; text-wrap: balance; }
+  .page-head p { margin: 2px 0 18px; font-size: 15px; color: #555; max-width: 62ch; }
   #tooltip { position:fixed; background:#222; color:#fff; font-size:13px; padding:4px 9px;
              border-radius:6px; pointer-events:none; z-index:10;
              max-width:min(280px, calc(100vw - 16px)); }
@@ -74,6 +76,11 @@
 </head>
 <body>
 <main>
+  <header class="page-head">
+    <h1>N-gram tool</h1>
+    <p>Choose a corpus and a context of one to four words, then press “Sample next word”. Raise the temperature to watch the text become less predictable. There is no neural network and no training: the counts come straight from the text.</p>
+  </header>
+
   <div id="controls">
     <div class="row" id="corpusRow">
       <div class="ctl" id="corpusCtl">
@@ -118,7 +125,7 @@
 <div id="tooltip" hidden></div>
 <div id="veil" hidden>
   <div id="buildCard">
-    <h3 id="buildTitle">Counting words…</h3>
+    <h2 id="buildTitle">Counting words…</h2>
     <p id="buildStatus">Building the Markov chain for <b id="buildCorpus"></b></p>
     <dl id="buildStats" hidden></dl>
     <button id="buildClose" hidden>Continue</button>
